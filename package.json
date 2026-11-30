@@ -1,0 +1,29 @@
+{
+  "name": "skills-competition-ppt",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@fontsource/hanken-grotesk": "^5.3.0",
+    "@fontsource/noto-sans-sc": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.0",
+    "@slidev/cli": "^53.1.0",
+    "@slidev/theme-default": "^0.25.0",
+    "echarts": "^6.1.0",
+    "katex": "^0.16.47",
+    "slidev-theme-tahta": "^0.13.4",
+    "vue": "^3.5.46"
+  },
+  "scripts": {
+    "dev": "slidev graphic.md --port 3031",
+    "build": "slidev build graphic.md",
+    "export": "python scripts/sync_export_entry.py && slidev export graphic-export.md",
+    "dev:graphic": "slidev graphic.md --port 3031",
+    "build:graphic": "slidev build graphic.md",
+    "export:graphic": "python scripts/sync_export_entry.py && slidev export graphic-export.md --output \"exports/侦火驰援-graphic.pdf\"",
+    "export:pptx": "python scripts/sync_export_entry.py && slidev export graphic-export.md --format pptx --output exports/_img-raw.pptx && python scripts/collapse_pptx.py --src exports/_img-raw.pptx --dst \"exports/侦火驰援-图片版-46.pptx\"",
+    "export:pptx-editable": "python scripts/sync_export_entry.py && slidev export graphic-export.md --format pptx-editable --output exports/_ed-raw.pptx && python scripts/collapse_pptx.py --src exports/_ed-raw.pptx --dst \"exports/侦火驰援-editable-46.pptx\""
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.65.1"
+  }
+}

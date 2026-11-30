@@ -1,0 +1,866 @@
+/* ============================================================
+   Graphic Realism layer on top of tahta brutalist.
+   Hard edges, flat blocks, restrained real light, mono labels.
+   ============================================================ */
+
+:root[data-variant='brutalist'] {
+  --ink: #07090a;
+  --ink-2: #0e1114;
+  --line: #242a2f;
+  --fg: #eef1f2;
+  --fg-dim: #8b959c;
+  --accent-base: #ff5a1f;
+  --accent-l-lo: 0.60;
+  --accent-l-hi: 0.72;
+  --accent-c-hi: 0.21;
+  --on-accent: #08090a;
+  --bad: #ff4d1c;
+  --good: #c8f135;
+  --font-display: 'Space Mono', 'Noto Sans SC', monospace;
+  --font-body: 'Hanken Grotesk', 'Noto Sans SC', system-ui, sans-serif;
+  --font-mono: 'Space Mono', 'Noto Sans SC', monospace;
+  --pad-x: 3.5rem;
+}
+
+/* keep the exact safety orange instead of clamping it to the acid-lime band */
+:root[data-accent='custom'] {
+  --accent: var(--brand);
+  --accent-soft: color-mix(in oklab, var(--accent) 26%, var(--ink));
+  --accent-deep: color-mix(in oklab, var(--accent) 74%, #000);
+}
+
+/* ---------- page frame ---------- */
+.slidev-layout.gr {
+  padding: 0;
+  background: var(--ink);
+  color: var(--fg);
+  font-family: var(--font-body);
+}
+.slidev-layout.gr::before {
+  opacity: 0.55;
+}
+
+.gr-ticks {
+  position: absolute;
+  inset: 22px;
+  z-index: 4;
+  pointer-events: none;
+}
+.gr-ticks i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--accent);
+}
+.gr-ticks i:nth-child(1) { left: 0; top: 0; border-left-width: 2px; border-top-width: 2px; }
+.gr-ticks i:nth-child(2) { right: 0; top: 0; border-right-width: 2px; border-top-width: 2px; }
+.gr-ticks i:nth-child(3) { left: 0; bottom: 0; border-left-width: 2px; border-bottom-width: 2px; }
+.gr-ticks i:nth-child(4) { right: 0; bottom: 0; border-right-width: 2px; border-bottom-width: 2px; }
+
+.gr-topbar {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  top: 34px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font: 600 0.62rem/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+.gr-topbar .gr-kicker { color: var(--accent); }
+.gr-topmeta { display: flex; align-items: center; gap: 9px; }
+.gr-online {
+  width: 6px;
+  height: 6px;
+  background: var(--good);
+  box-shadow: 0 0 10px rgba(200, 241, 53, 0.55);
+}
+
+.gr-body {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.gr-chrome .gr-body { top: 86px; bottom: 48px; }
+
+/* ---------- shared type ---------- */
+.gr-eyebrow {
+  font: 700 0.66rem/1 var(--font-mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.gr-title {
+  margin: 0.55rem 0 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.45rem;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+.gr-title-dot { color: var(--accent); }
+.gr-sub {
+  font: 500 0.68rem/1.5 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+/* ============================================================
+   TEAM PAGE
+   ============================================================ */
+.gr-team .gr-team-head {
+  position: absolute;
+  left: 56px;
+  top: 46px;
+}
+.gr-team-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 196px;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+}
+.gr-member {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 26px 26px;
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+}
+.gr-team.is-active .gr-member {
+  animation: gr-col-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(160ms + var(--i) * 110ms);
+}
+.gr-member:last-child { border-right: 0; }
+.gr-member::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 0 42%, rgba(255, 90, 31, 0.14) 50%, transparent 58%);
+  transform: translateX(-130%);
+}
+.gr-team.is-active .gr-member::after {
+  animation: gr-sweep 1.05s ease-out calc(320ms + var(--i) * 110ms) both;
+}
+@keyframes gr-col-in {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(16px); }
+  to { clip-path: inset(0 0 0 0); transform: none; }
+}
+@keyframes gr-sweep {
+  to { transform: translateX(130%); }
+}
+
+.gr-ghost {
+  position: absolute;
+  right: 14px;
+  top: 2px;
+  font: 700 5.4rem/1 var(--font-display);
+  color: rgba(255, 255, 255, 0.045);
+  letter-spacing: -0.06em;
+  pointer-events: none;
+}
+
+.gr-name {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.32rem;
+  letter-spacing: -0.02em;
+}
+.gr-role {
+  margin-top: 5px;
+  font: 700 0.62rem/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.gr-tasks {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font: 500 0.64rem/1.95 var(--font-mono);
+  color: var(--fg-dim);
+}
+.gr-tasks li { border-top: 1px solid var(--line); padding-top: 2px; }
+.gr-tasks li:first-child { border-top: 0; }
+
+/* portrait placeholder — geometric silhouette, hard shadow, rim light */
+.gr-figure {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.gr-figure::after {
+  content: '';
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+}
+.gr-fig-body {
+  position: relative;
+  width: 74%;
+  height: 86%;
+  margin: 0 auto;
+}
+.gr-fig-shadow,
+.gr-fig-head,
+.gr-fig-torso {
+  position: absolute;
+  background: #11161a;
+  border: 1px solid #2b3339;
+}
+.gr-fig-shadow {
+  inset: 0;
+  background: #000;
+  border: 0;
+  transform: translate(12px, 12px);
+  opacity: 0.9;
+}
+.gr-fig-head,
+.gr-fig-torso {
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 9px);
+}
+.gr-fig-head {
+  left: 50%;
+  top: 2%;
+  width: 32%;
+  aspect-ratio: 0.92;
+  transform: translateX(-50%);
+  clip-path: polygon(26% 0, 74% 0, 100% 24%, 100% 78%, 74% 100%, 26% 100%, 0 78%, 0 24%);
+}
+.gr-fig-torso {
+  left: 6%;
+  right: 6%;
+  top: 36%;
+  bottom: 0;
+  clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%);
+}
+.gr-fig-rim {
+  position: absolute;
+  right: 6%;
+  top: 36%;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(255, 90, 31, 0.45);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.gr-fig-tag {
+  align-self: flex-start;
+  margin-bottom: 7px;
+  font: 500 0.48rem/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.26);
+}
+
+/* ============================================================
+   LAYERS PAGE
+   ============================================================ */
+.gr-layers {
+  display: grid;
+  grid-template-columns: 1.22fr 0.95fr;
+  height: 100%;
+  padding: 26px 56px 22px;
+  gap: 26px;
+}
+.gr-layers-stage {
+  position: relative;
+  min-width: 0;
+}
+.gr-layers-stage svg { width: 100%; height: 100%; display: block; }
+.gr-iso-slab {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.gr-layers.is-active .gr-iso-slab {
+  animation: gr-iso-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(140ms + var(--i) * 130ms);
+}
+@keyframes gr-iso-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+
+.gr-layer-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--line);
+  padding-left: 26px;
+}
+.gr-layer-title {
+  margin: 8px 0 18px;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.gr-layer-item {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  opacity: 0.45;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+.gr-layer-item.on { opacity: 1; }
+.gr-layer-no {
+  font: 700 0.62rem/1.6 var(--font-mono);
+  color: var(--fg-dim);
+}
+.gr-layer-item.on .gr-layer-no { color: var(--accent); }
+.gr-layer-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+}
+.gr-layer-en {
+  font: 500 0.56rem/1.6 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: var(--fg-dim);
+}
+.gr-layer-desc {
+  max-height: 0;
+  overflow: hidden;
+  font: 500 0.66rem/1.55 var(--font-body);
+  color: var(--fg-dim);
+  transition: max-height 0.24s ease, margin 0.24s ease;
+}
+.gr-layer-item.on .gr-layer-desc { max-height: 60px; margin-top: 6px; }
+
+/* ============================================================
+   ALGORITHM PAGE
+   ============================================================ */
+.gr-algo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  height: 100%;
+  padding: 22px 56px 54px;
+  gap: 26px;
+}
+.gr-formula { min-width: 0; }
+.gr-formula-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.gr-formula-title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+}
+.gr-formula-total {
+  font: 500 0.62rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--fg-dim);
+}
+.gr-term {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-left: 2px solid transparent;
+  opacity: 0.3;
+  transition: opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.gr-term.on { opacity: 0.85; }
+.gr-term.cur {
+  opacity: 1;
+  border-left-color: var(--accent);
+  background: linear-gradient(90deg, rgba(255, 90, 31, 0.1), transparent 70%);
+}
+.gr-term-no {
+  font: 700 0.56rem/1 var(--font-mono);
+  color: var(--fg-dim);
+}
+.gr-term.cur .gr-term-no { color: var(--accent); }
+.gr-term-tex { font-size: 0.98rem; }
+.gr-term-label {
+  grid-column: 2;
+  font: 500 0.54rem/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+.gr-term.cur .gr-term-label { color: var(--fg); }
+
+/* IDE panel */
+.gr-ide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #0a0c0e;
+  border: 1px solid var(--line);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55);
+}
+.gr-ide-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+  font: 600 0.54rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+.gr-ide-bar i {
+  width: 6px;
+  height: 6px;
+  background: var(--line);
+}
+.gr-ide-bar i:first-child { background: var(--accent); }
+.gr-ide-file { margin-left: 6px; color: var(--fg); }
+.gr-ide-body {
+  flex: 1;
+  padding: 10px 12px 12px;
+  font: 500 0.6rem/1.78 var(--font-mono);
+  overflow: hidden;
+}
+.gr-code-line {
+  display: grid;
+  grid-template-columns: 20px 1fr 118px;
+  gap: 8px;
+  white-space: pre;
+}
+.gr-code-no { color: rgba(255, 255, 255, 0.18); text-align: right; }
+.gr-code-text { color: #cfd6da; }
+.gr-code-note {
+  color: rgba(200, 241, 53, 0.55);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.gr-code-line.done .gr-code-note { opacity: 1; transform: none; }
+.gr-caret {
+  display: inline-block;
+  width: 6px;
+  height: 0.85em;
+  margin-left: 2px;
+  vertical-align: -1px;
+  background: var(--accent);
+  animation: gr-blink 1s steps(1) infinite;
+}
+@keyframes gr-blink { 50% { opacity: 0; } }
+
+/* ASCII telemetry strip */
+.gr-ascii {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+  font: 500 0.52rem/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(200, 241, 53, 0.32);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.gr-ascii b { color: rgba(200, 241, 53, 0.62); font-weight: 500; }
+
+/* ---------- print / reduced motion ---------- */
+@media print {
+  .gr-member,
+  .gr-member::after,
+  .gr-iso-slab,
+  .gr-code-note {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gr-member,
+  .gr-member::after,
+  .gr-iso-slab {
+    animation: none !important;
+  }
+}
+
+/* formula total is KaTeX too — keep it in the mono scale */
+.gr-formula-total .katex { font-size: 0.78rem; color: var(--fg-dim); }
+
+/* ============================================================
+   GLOBAL NAV — 1 bar ⇄ 6 tabs, accent sweep on act change
+   ============================================================ */
+.gr-nav {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  top: 30px;
+  z-index: 6;
+  border-bottom: 1px solid var(--line);
+}
+.gr-nav-track {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 30px;
+  overflow: hidden;
+}
+.gr-nav-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  max-width: 170px;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--fg-dim);
+  font: 600 0.58rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  transition: max-width 0.34s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease, padding 0.34s ease;
+}
+.gr-nav-tab b { font-weight: 700; opacity: 0.55; }
+.gr-nav-tab em { font-style: normal; }
+.gr-nav-tab.on { color: var(--accent); }
+.gr-nav-tab.on b { opacity: 1; }
+.gr-nav-tab.on::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+.gr-nav:not(.is-expanded) .gr-nav-tab.is-other {
+  max-width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  opacity: 0;
+}
+.gr-nav-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 22%;
+  background: linear-gradient(90deg, transparent, rgba(255, 90, 31, 0.3), transparent);
+  transform: translateX(-120%);
+  pointer-events: none;
+  opacity: 0;
+}
+.gr-nav.is-expanded .gr-nav-sweep {
+  opacity: 1;
+  animation: gr-nav-sweep 1.05s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes gr-nav-sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(480%); }
+}
+
+/* ============================================================
+   SECTION PAGE
+   ============================================================ */
+.gr-section { position: absolute; inset: 0; }
+.gr-section-body {
+  position: absolute;
+  left: 64px;
+  top: 42%;
+  max-width: 74%;
+}
+.gr-section-title {
+  margin: 0.55rem 0 0.85rem;
+  font: 700 3.7rem/1.02 var(--font-display);
+  letter-spacing: -0.04em;
+}
+.gr-section-ghost {
+  position: absolute;
+  right: 24px;
+  bottom: -52px;
+  font: 700 22rem/0.72 var(--font-display);
+  letter-spacing: -0.08em;
+  color: rgba(255, 255, 255, 0.035);
+  pointer-events: none;
+}
+.gr-section-line {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  bottom: 44px;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ============================================================
+   COVER
+   ============================================================ */
+.gr-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 44px 56px 38px;
+}
+.gr-cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.gr-cover-main { margin: auto 0; }
+.gr-cover-kicker {
+  font: 600 0.66rem/1 var(--font-mono);
+  letter-spacing: 0.18em;
+  color: var(--fg-dim);
+}
+.gr-cover-title {
+  margin: 0.7rem 0 0;
+  font: 700 5.4rem/0.94 var(--font-display);
+  letter-spacing: -0.06em;
+}
+.gr-cover-title .accent { color: var(--accent); }
+.gr-cover-bar {
+  width: 300px;
+  height: 3px;
+  margin: 22px 0 20px;
+  background: var(--accent);
+}
+.gr-cover-sub {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.gr-cover-en {
+  margin-top: 8px;
+  font: 500 0.6rem/1.5 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: var(--fg-dim);
+}
+.gr-cover-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font: 600 0.66rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--fg);
+}
+.gr-cover-foot i { width: 4px; height: 4px; background: var(--accent); }
+.gr-cover-ascii { position: absolute; left: 56px; right: 56px; bottom: 30px; }
+.gr-cover-ghost {
+  position: absolute;
+  right: 36px;
+  top: 64px;
+  font: 700 9rem/1 var(--font-display);
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.03);
+}
+
+/* ============================================================
+   AGENDA
+   ============================================================ */
+.gr-agenda {
+  position: absolute;
+  inset: 0;
+  padding: 38px 56px 44px;
+}
+.gr-agenda-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.gr-agenda-total {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font: 600 0.56rem/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: var(--fg-dim);
+}
+.gr-agenda-total b {
+  font: 700 2.2rem/1 var(--font-display);
+  color: var(--accent);
+}
+.gr-agenda-list { margin-top: 16px; }
+.gr-agenda-row {
+  display: grid;
+  grid-template-columns: 44px 1.25fr 2fr 86px;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(8px);
+}
+.gr-agenda.is-active .gr-agenda-row {
+  animation: gr-agenda-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(100ms + var(--i) * 65ms);
+}
+@keyframes gr-agenda-in {
+  to { opacity: 1; transform: none; }
+}
+.gr-agenda-no {
+  font: 700 0.6rem/1 var(--font-mono);
+  color: var(--accent);
+}
+.gr-agenda-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.gr-agenda-desc {
+  font: 500 0.68rem/1.4 var(--font-body);
+  color: var(--fg-dim);
+}
+.gr-agenda-time {
+  font: 500 0.6rem/1 var(--font-mono);
+  text-align: right;
+  color: var(--fg-dim);
+}
+.gr-agenda-foot {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  font: 500 0.54rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--fg-dim);
+}
+
+/* ============================================================
+   END
+   ============================================================ */
+.gr-end {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 56px;
+}
+.gr-end-mark {
+  font: 600 0.6rem/1 var(--font-mono);
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+.gr-end-title {
+  margin: 18px 0 0;
+  font: 700 3.6rem/1.05 var(--font-display);
+  letter-spacing: -0.04em;
+}
+.gr-end-bar { width: 120px; height: 3px; margin: 22px 0; background: var(--accent); }
+.gr-end-sub {
+  font: 600 0.9rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  color: var(--fg);
+}
+.gr-end-project {
+  margin-top: 10px;
+  font: 500 0.64rem/1.5 var(--font-mono);
+  letter-spacing: 0.1em;
+  color: var(--fg-dim);
+}
+.gr-end-ascii { position: absolute; left: 56px; right: 56px; bottom: 10px; }
+
+/* ---------- global static fallback (print / export / reduced motion) ---------- */
+@media print {
+  .slidev-layout.gr *,
+  .slidev-layout.gr *::before,
+  .slidev-layout.gr *::after {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slidev-layout.gr *,
+  .slidev-layout.gr *::before,
+  .slidev-layout.gr *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+/* Slidev export adds <html class="print">; show the finished build, not click 0 */
+.print .slidev-layout.gr *,
+.print .slidev-layout.gr *::before,
+.print .slidev-layout.gr *::after {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+}
+
+/* ---------- export/print fixes for the editable PPTX exporter ---------- */
+.print .gr-nav-tab.is-other,
+.slidev-print .gr-nav-tab.is-other {
+  opacity: 0 !important;
+  max-width: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.print .gr-nav-sweep,
+.slidev-print .gr-nav-sweep { display: none !important; }
+
+.print .gr-layer-item:not(.on) .gr-layer-desc { display: none !important; }
+.print .gr-layer-item.on .gr-layer-desc { max-height: none !important; }
+
+@media print {
+  .gr-nav-tab.is-other { opacity: 0 !important; max-width: 0 !important; padding: 0 !important; }
+  .gr-layer-item:not(.on) .gr-layer-desc { display: none !important; }
+  .gr-layer-item.on .gr-layer-desc { max-height: none !important; }
+}
+
+/* gantt bars live on scaleX(0) until their entrance animation; export snapshots
+   must show the finished bars, not the pre-animation state */
+.print .gr-gantt-lane,
+.print .gr-gantt-bar {
+  animation: none !important;
+  clip-path: none !important;
+}
+.print .gr-gantt-seg i { transform: scaleX(1) !important; }
+.print .gr-gantt-merge { display: none !important; }
+.print .gr-gantt-total { border-color: var(--accent) !important; }
+
+.slidev-print .gr-gantt-bar,
+.slidev-print .gr-gantt-seg i { animation: none !important; transform: scaleX(1) !important; }
+
+/* specificity fix: .gr-ascii (algorithm page) must not override the cover/end strips */
+.gr-cover .gr-cover-ascii { bottom: 32px; }
+.gr-end .gr-end-ascii { bottom: 32px; }
+
+/* cover: give the bottom telemetry strip its own band below the footer line */
+.gr-cover { padding-bottom: 84px; }
+.gr-cover .gr-cover-ascii { bottom: 16px; }

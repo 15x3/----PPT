@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.tmp/
+
+# local archives / large source decks
+*.rar
+*.zip
+/侦火驰援可编辑版*.pptx
+
+# export intermediates
+exports/_*-raw.pptx
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# local-only source materials (large binaries; kept outside git)
+/assets/
