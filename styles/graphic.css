@@ -89,6 +89,32 @@
 }
 .gr-chrome .gr-body { top: 86px; bottom: 48px; }
 
+/* ---------- per-page entrance motion (rise / slide / wipe) ----------
+   The variant is picked from the slide number in layouts/gr.vue, so each page
+   enters with one of three generic motions instead of a single pop highlight. */
+.slidev-layout.gr.is-active[data-reveal='rise'] .gr-body {
+  animation: gr-page-rise 0.52s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.slidev-layout.gr.is-active[data-reveal='slide'] .gr-body {
+  animation: gr-page-slide 0.52s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.slidev-layout.gr.is-active[data-reveal='wipe'] .gr-body {
+  animation: gr-page-wipe 0.56s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes gr-page-rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.996); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes gr-page-slide {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes gr-page-wipe {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
 /* ---------- shared type ---------- */
 .gr-eyebrow {
   font: 700 0.66rem/1 var(--font-mono);
@@ -804,6 +830,10 @@
     transition: none !important;
     opacity: 1 !important;
   }
+  .slidev-layout.gr .gr-body {
+    transform: none !important;
+    clip-path: none !important;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .slidev-layout.gr *,
@@ -821,6 +851,10 @@
   animation: none !important;
   transition: none !important;
   opacity: 1 !important;
+}
+.print .slidev-layout.gr .gr-body {
+  transform: none !important;
+  clip-path: none !important;
 }
 
 /* ---------- export/print fixes for the editable PPTX exporter ---------- */

@@ -1,7 +1,7 @@
 """Collapse a build-style editable PPTX (one slide per click step) to final states.
 
 Slidev's `pptx-editable` export renders every click step as its own slide.
-For a 46-page handoff deck we keep only the LAST slide of each page's group,
+For a 47-page handoff deck we keep only the LAST slide of each page's group,
 which is the fully revealed state, and drop the intermediate steps.
 """
 
@@ -20,7 +20,7 @@ ORDER = [
     None,  # cover lives in graphic.md
     "01-agenda.md", "03-position.md", "act1.md", "05-system.md", "team.md",
     "act2.md", "08-data.md", "09-pain3.md", "10-research.md", "11-cost.md",
-    "act3.md", "02-layers.md", "14-sim.md", "15-edge.md", "16-data.md",
+    "act3.md", "02-layers.md", "14-sim.md", "14b-policy.md", "15-edge.md", "16-data.md",
     "17-frame.md", "act4.md", "19-stages.md", "20-gantt.md", "act5.md",
     "22-network.md", "23-urdf.md", "24-ik.md", "25-limit.md", "03-algorithm.md",
     "27-yolo.md", "28-dash.md", "29-curves.md", "30-mujoco.md", "31-gait.md",
@@ -49,7 +49,7 @@ def main() -> None:
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default="exports/侦火驰援-editable2.pptx")
-    ap.add_argument("--dst", default="exports/侦火驰援-editable-46.pptx")
+    ap.add_argument("--dst", default="exports/侦火驰援-editable-47.pptx")
     args = ap.parse_args()
     src = ROOT / args.src
     dst = ROOT / args.dst

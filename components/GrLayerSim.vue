@@ -17,7 +17,7 @@
       <template v-for="(n, i) in nodes" :key="n.code">
         <article
           class="gr-sim-node"
-          :class="{ on: i <= active }"
+          :class="{ on: i <= active, cur: i === active }"
           :style="{ '--i': i }"
         >
           <div class="gr-sim-node-top">
@@ -194,7 +194,11 @@ const loopStops = [
   background: #0e1114;
   border: 1px solid var(--line);
   border-top: 0;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.26s ease,
+    transform 0.26s ease;
 }
 
 .gr-sim-node::before {
@@ -216,6 +220,28 @@ const loopStops = [
 
 .gr-sim-node.on::before {
   opacity: 1;
+}
+
+/* popup: the current node lifts off the row with a hard pop */
+.gr-sim-node.cur {
+  z-index: 3;
+  background: #151a1e;
+  border-color: var(--accent);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(255, 90, 31, 0.28);
+  transform: translateY(-7px) scale(1.025);
+  animation: gr-sim-pop 0.38s cubic-bezier(0.2, 0.9, 0.25, 1.1) both;
+}
+.gr-sim-node.cur::before {
+  height: 4px;
+  opacity: 1;
+}
+
+@keyframes gr-sim-pop {
+  0% { transform: translateY(0) scale(0.94); }
+  62% { transform: translateY(-10px) scale(1.035); }
+  100% { transform: translateY(-7px) scale(1.025); }
 }
 
 .gr-sim-node-top {
@@ -315,19 +341,9 @@ const loopStops = [
   border-bottom: 3px solid transparent;
 }
 
-.gr-sim.is-active .gr-sim-node {
-  animation: gr-sim-node-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(90ms + var(--i) * 110ms);
-}
-
 .gr-sim.is-active .gr-sim-arrow {
   animation: gr-sim-arrow-in 0.3s ease-out both;
   animation-delay: calc(150ms + var(--i) * 110ms);
-}
-
-@keyframes gr-sim-node-in {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
 }
 
 @keyframes gr-sim-arrow-in {

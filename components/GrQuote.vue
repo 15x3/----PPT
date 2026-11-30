@@ -29,7 +29,7 @@
 
     <div class="gr-qt-foot">
       <span class="gr-qt-slogan">足智多谋护安全，智能巡检向未来</span>
-      <span class="gr-qt-footmeta">SLOGAN / 45</span>
+      <span class="gr-qt-footmeta">SLOGAN / 46</span>
     </div>
   </div>
 </template>

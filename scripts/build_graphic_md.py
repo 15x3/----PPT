@@ -1,4 +1,4 @@
-"""Assemble graphic.md from the approved 46-page order.
+"""Assemble graphic.md from the approved 47-page order.
 
 Each entry is a page file; the first slide (cover) lives in the headmatter.
 Run after page files exist; missing files are reported and skipped.
@@ -21,6 +21,7 @@ PAGES = [
     "act3.md",
     "02-layers.md",
     "14-sim.md",
+    "14b-policy.md",
     "15-edge.md",
     "16-data.md",
     "17-frame.md",

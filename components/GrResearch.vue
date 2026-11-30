@@ -28,9 +28,9 @@
           <span>OBSERVED / 03</span>
         </div>
 
-        <div class="gr-research-sites" aria-label="三家企业走访信息占位">
+        <div class="gr-research-sites" aria-label="三家企业走访信息">
           <span class="gr-research-sites-label">三家企业 / ENTERPRISES</span>
-          <span class="gr-research-sites-note">待补充企业名称与走访记录</span>
+          <span class="gr-research-sites-note">企业名称以 A / B / C 代称</span>
           <div class="gr-research-slots">
             <span>企业 A</span>
             <span>企业 B</span>
@@ -402,6 +402,72 @@ const findings = [
 @keyframes gr-research-rise {
   from { opacity: 0; transform: translateY(9px); }
   to { opacity: 1; transform: none; }
+}
+
+/* ---------- hover states: every block responds ---------- */
+.gr-research-row,
+.gr-research-slots span,
+.gr-research-photo img,
+.gr-research-photo-tag,
+.gr-research-caption,
+.gr-research-panel-head,
+.gr-research-conclusion {
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease,
+    filter 0.28s ease;
+}
+.gr-research-panel-head h2 { transition: color 0.18s ease; }
+.gr-research-mark::before,
+.gr-research-mark::after { transition: width 0.18s ease, background 0.18s ease, transform 0.18s ease; }
+
+@media (hover: hover) {
+  .gr-research-row:hover {
+    background: #111518;
+    border-color: #39444b;
+    transform: translateX(5px);
+  }
+  .gr-research-row:hover .gr-research-no,
+  .gr-research-row:hover h3 {
+    color: var(--accent);
+  }
+  .gr-research-row:hover .gr-research-mark::before {
+    width: 22px;
+    background: var(--accent);
+  }
+  .gr-research-row:hover .gr-research-mark::after {
+    transform: rotate(45deg) translate(2px, -2px);
+  }
+
+  .gr-research-slots span:hover {
+    color: var(--accent);
+    background: #111518;
+  }
+
+  .gr-research-photo:hover img {
+    transform: scale(1.035);
+    filter: saturate(0.86) contrast(1.1) brightness(0.82);
+  }
+  .gr-research-photo:hover .gr-research-photo-tag {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .gr-research-photo:hover .gr-research-caption {
+    background: #0b0e10;
+  }
+
+  .gr-research-panel-head:hover {
+    border-bottom-color: #39444b;
+  }
+  .gr-research-panel-head:hover h2 {
+    color: var(--accent);
+  }
+
+  .gr-research-conclusion:hover {
+    background: #111518;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
