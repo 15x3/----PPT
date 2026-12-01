@@ -27,6 +27,20 @@
             src="/media/s37-2cde30d9bc.png"
             alt="厂房内放置火焰标识，队员进行巡检与火情确认"
           >
+          <div class="fire-box">
+            <AsciiFire
+              v-for="(f, i) in fires"
+              :key="i"
+              class="gr-fire"
+              :style="{
+                left: f.left,
+                bottom: f.bottom,
+                fontSize: `${f.fs}px`,
+                opacity: f.opacity,
+                animationDelay: f.delay,
+              }"
+            />
+          </div>
           <span class="gr-night-corner c1" />
           <span class="gr-night-corner c2" />
           <span class="gr-night-corner c3" />
@@ -38,26 +52,7 @@
         </figure>
       </section>
 
-      <section class="gr-roster" aria-label="四人分工">
-        <div class="gr-roster-head">
-          <h3>四人就位</h3>
-          <span>04 POSITIONS</span>
-        </div>
 
-        <div
-          v-for="(p, i) in people"
-          :key="p.role"
-          class="gr-person"
-          :class="{ lead: i === 0 }"
-          :style="{ '--i': i }"
-        >
-          <span class="gr-person-no">0{{ i + 1 }}</span>
-          <div>
-            <div class="gr-person-role">{{ p.role }}</div>
-            <p>{{ p.duty }}</p>
-          </div>
-        </div>
-      </section>
     </div>
 
     <div class="gr-timeline" aria-label="演练时间线">
@@ -80,6 +75,7 @@
 
 <script setup lang="ts">
 import { useIsSlideActive } from '@slidev/client'
+import AsciiFire from './AsciiFire.vue'
 
 interface Person {
   role: string
@@ -106,6 +102,15 @@ const timeline: TimelineStep[] = [
 ]
 
 const isActive = useIsSlideActive()
+
+const fires = [
+  { left: '4%', bottom: '22%', fs: 6.5, opacity: 0.62, delay: '0.35s' },
+  { left: '18%', bottom: '21%', fs: 9, opacity: 0.78, delay: '0.15s' },
+  { left: '35%', bottom: '22%', fs: 12, opacity: 0.95, delay: '0.3s' },
+  { left: '53%', bottom: '23%', fs: 7.5, opacity: 0.7, delay: '0.55s' },
+  { left: '68%', bottom: '21.5%', fs: 10, opacity: 0.85, delay: '0.2s' },
+  { left: '84%', bottom: '23%', fs: 6, opacity: 0.6, delay: '0.75s' },
+]
 </script>
 
 <style scoped>
@@ -151,7 +156,7 @@ const isActive = useIsSlideActive()
 /* ---------- two columns ---------- */
 .gr-scenario-grid {
   display: grid;
-  grid-template-columns: 0.96fr 1.04fr;
+  grid-template-columns: 1fr;
   gap: 24px;
   min-height: 0;
 }
@@ -313,6 +318,29 @@ const isActive = useIsSlideActive()
 }
 @keyframes gr-person-in {
   to { opacity: 1; transform: none; }
+}
+
+/* ---------- ascii fire ---------- */
+.fire-box {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  aspect-ratio: 1536 / 864;
+  transform: translateY(-50%);
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.gr-fire {
+  position: absolute;
+  transform-origin: 50% 100%;
+  filter: contrast(1.1);
+  animation: gr-fire-in 1.1s ease both;
+}
+@keyframes gr-fire-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 0.92; transform: none; }
 }
 
 /* ---------- timeline ---------- */

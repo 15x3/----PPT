@@ -8,7 +8,8 @@
       <span class="gr-data-count">04 DATA POINTS / FIELD</span>
     </header>
 
-    <div class="gr-data-matrix">
+    <div class="gr-data-body">
+      <div class="gr-data-matrix">
       <div
         v-for="(d, i) in items"
         :key="d.label"
@@ -36,6 +37,24 @@
       <div class="gr-data-source">
         数据来源：国家消防救援局通报
       </div>
+    </div>
+
+      <aside class="gr-data-doc">
+        <div class="doc-cover">
+          <div class="doc-org">国务院办公厅文件</div>
+          <div class="doc-rule" />
+          <div class="doc-no">国办发〔2026〕6 号</div>
+          <h2 class="doc-title">国务院办公厅<br>关于加强基层消防工作的意见</h2>
+          <div class="doc-foot">
+            <span class="doc-date">2026 年 3 月 3 日</span>
+            <span class="doc-org-small">国务院办公厅</span>
+          </div>
+        </div>
+        <div class="gr-data-doc-cap">
+          <span>POLICY / 基层消防</span>
+          <p>科技赋能：建设火灾风险监测预警网络，推行非现场监管</p>
+        </div>
+      </aside>
     </div>
   </div>
 </template>
@@ -291,6 +310,96 @@ onBeforeUnmount(() => {
   background: var(--accent);
 }
 
+/* ---------- body split: data matrix + policy cover ---------- */
+.gr-data-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 294px;
+}
+
+/* ---------- policy document cover ---------- */
+.gr-data-doc {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 4px 0 0 24px;
+  border-left: 1px solid var(--line);
+}
+
+.doc-cover {
+  position: relative;
+  padding: 18px 16px 14px;
+  background: #ece6d7;
+  color: #1b1b1b;
+  border: 1px solid #cfc6b2;
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.5);
+}
+
+.doc-org {
+  text-align: center;
+  font: 700 1.02rem/1.1 var(--font-body);
+  letter-spacing: 0.08em;
+  color: #b3161f;
+}
+
+.doc-rule {
+  height: 2px;
+  margin: 9px 0 8px;
+  background: #b3161f;
+}
+
+.doc-no {
+  text-align: center;
+  font: 500 0.55rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: #8a2a2f;
+}
+
+.doc-title {
+  margin: 24px 0 0;
+  text-align: center;
+  font: 700 0.92rem/1.6 var(--font-body);
+  letter-spacing: 0;
+  color: #141414;
+}
+
+.doc-foot {
+  margin-top: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.doc-date {
+  font: 500 0.58rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: #3a3a3a;
+}
+.doc-org-small {
+  font: 700 0.78rem/1.2 var(--font-body);
+  letter-spacing: 0.1em;
+  color: #b3161f;
+}
+
+.gr-data-doc-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gr-data-doc-cap span {
+  font: 700 0.52rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.gr-data-doc-cap p {
+  margin: 0;
+  font: 500 0.62rem/1.45 var(--font-body);
+  color: var(--fg-dim);
+}
+
 /* ---------- entrance ---------- */
 .gr-data.is-active .gr-data-title,
 .gr-data.is-active .gr-data-count {
@@ -304,6 +413,12 @@ onBeforeUnmount(() => {
 }
 .gr-data.is-active .gr-data-source {
   animation: gr-data-fade 0.4s ease 480ms both;
+}
+.gr-data.is-active .doc-cover {
+  animation: gr-data-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 300ms both;
+}
+.gr-data.is-active .gr-data-doc-cap {
+  animation: gr-data-fade 0.4s ease 520ms both;
 }
 
 @keyframes gr-data-in {
@@ -320,7 +435,9 @@ onBeforeUnmount(() => {
   .gr-data-title,
   .gr-data-count,
   .gr-data-cell,
-  .gr-data-source {
+  .gr-data-source,
+  .doc-cover,
+  .gr-data-doc-cap {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -333,7 +450,9 @@ onBeforeUnmount(() => {
   .gr-data-title,
   .gr-data-count,
   .gr-data-cell,
-  .gr-data-source {
+  .gr-data-source,
+  .doc-cover,
+  .gr-data-doc-cap {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

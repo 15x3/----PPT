@@ -24,7 +24,7 @@ import katex from 'katex'
 
 const props = defineProps({
   active: { type: Number, default: 0 },
-  title: { type: String, default: '多目标奖励塑形' },
+  title: { type: String, default: 'PPO奖励机制代码编写与训练' },
   total: { type: String, default: 'R=\\Big(\\sum_i w_i\\,f_i(s,a)\\Big)\\cdot\\Delta t' },
   terms: {
     type: Array,

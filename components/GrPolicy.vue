@@ -7,7 +7,7 @@
       </div>
       <div class="gr-policy-index">
         <span>从政策语境到项目落点</span>
-        <b>15</b>
+        <b>{{ $page }}</b>
       </div>
     </header>
 
@@ -58,9 +58,10 @@
 </template>
 
 <script setup lang="ts">
-import { useIsSlideActive } from '@slidev/client'
+import { useIsSlideActive, useSlideContext } from '@slidev/client'
 
 const isActive = useIsSlideActive()
+const { $page } = useSlideContext()
 </script>
 
 <style scoped>

@@ -7,7 +7,7 @@
       </div>
       <div class="gr-research-index">
         <span>WALK / LISTEN / RECORD</span>
-        <b>10</b>
+        <b>{{ $page }}</b>
       </div>
     </header>
 
@@ -65,9 +65,10 @@
 </template>
 
 <script setup lang="ts">
-import { useIsSlideActive } from '@slidev/client'
+import { useIsSlideActive, useSlideContext } from '@slidev/client'
 
 const isActive = useIsSlideActive()
+const { $page } = useSlideContext()
 
 const findings = [
   {

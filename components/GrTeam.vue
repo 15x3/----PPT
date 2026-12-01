@@ -32,22 +32,22 @@ const isActive = useIsSlideActive()
 
 const members = [
   {
-    name: '主讲人',
+    name: '主讲人兼\n机械狗算法工程师',
     role: 'DOG ALGORITHM ENGINEER',
     tasks: ['IK 值编写', 'MuJoCo 仿真测试', '整体统筹与串场'],
   },
   {
-    name: '二号队员',
+    name: '强化学习训练工程师',
     role: 'RL ALGORITHM ENGINEER',
     tasks: ['PPO 奖励机制', '强化学习训练', 'Sim2Real 实机修正'],
   },
   {
-    name: '三号队员',
+    name: '人工智能模型训练师',
     role: 'AI MODEL TRAINER',
     tasks: ['URDF 模型编写', '数据标注与 YOLO', 'RDK 边缘算力接入'],
   },
   {
-    name: '四号队员',
+    name: '项目集成管理工程师',
     role: 'INTEGRATION ENGINEER',
     tasks: ['交换机配置', '看板编写与数据接入', '最终呈现与测试'],
   },
