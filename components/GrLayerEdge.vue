@@ -2,14 +2,14 @@
   <div class="gr-edge" :class="{ 'is-active': isActive }" :data-active="active">
     <header class="gr-edge-head">
       <div>
-        <div class="gr-eyebrow">PERCEPTION / EDGE LAYER</div>
+        <div class="gr-eyebrow">EDGE COMPUTING / FIRE EARLY-WARNING</div>
         <h1 class="gr-edge-title">
-          边缘感知层<span class="gr-edge-dot">·</span><em>让画面就地变成结论</em>
+          边缘算力检测<span class="gr-edge-dot">·</span><em>巡检与救援一体</em>
         </h1>
       </div>
       <div class="gr-edge-gate">
-        <span class="gr-edge-gate-k">DUAL VIEW / NO DEAD ANGLE</span>
-        <p>固定摄像头防控 + 机器狗移动巡检</p>
+        <span class="gr-edge-gate-k">PATROL + RESCUE / ONE DOG</span>
+        <p>摄像头常态防控，危险时机器狗代替人员进入火场</p>
       </div>
     </header>
 
@@ -110,7 +110,7 @@
         </div>
 
         <div class="gr-edge-caption">
-          多边缘端并行推理，检测框与置信度随视频流一起回传
+          边缘算力就地推理，检测框与置信度随视频流一起回传
         </div>
       </section>
 
@@ -159,24 +159,24 @@ const lit = computed(() => Math.min(props.active + 2, 4))
 
 const nodes = [
   {
-    cn: '厂区 / 机器狗摄像头',
+    cn: '厂区摄像头 + 机器狗',
     en: 'CAMERA / DUAL VIEW',
-    desc: '固定摄像头防控 + 机器狗移动巡检，互补无死角',
+    desc: '摄像头守住常态防控，机器狗补上移动巡检视角',
   },
   {
     cn: 'ROS2 视频流',
     en: 'ROS2 / VIDEO STREAM',
-    desc: '厂区与机器狗画面，统一进入 ROS2 视频流',
+    desc: '厂区与机器狗两路画面，统一进入 ROS2 视频流',
   },
   {
-    cn: '边缘端逐帧推理',
+    cn: '边缘算力逐帧推理',
     en: 'RDK / FRAME INFERENCE',
-    desc: 'RDK 边缘算力板承载模型，画面不出厂区',
+    desc: 'RDK 边缘算力板承载自训练模型，画面不出厂区',
   },
   {
     cn: 'YOLO 火焰检测',
     en: 'YOLOv26 / STREAM OUT',
-    desc: '自训练模型，检测框 + 置信度并发布检测流',
+    desc: '检测框 + 置信度回传；危险时机械狗代替人员进入火场',
   },
 ]
 </script>

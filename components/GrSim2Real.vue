@@ -7,7 +7,7 @@
     <header class="gr-sim-head">
       <div>
         <div class="gr-eyebrow">TASK 09 / SIM2REAL</div>
-        <h2 class="gr-sim-title">任务九 · 量到实数、修到参数<span>.</span></h2>
+        <h2 class="gr-sim-title">任务九 · Sim to Real 实机测试与修正<span>.</span></h2>
       </div>
       <div class="gr-sim-spec">
         <span>FEEDBACK PARAMS</span>

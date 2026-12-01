@@ -3,7 +3,7 @@ layout: gr
 chrome: true
 kicker: '05 / 07 · 核心技能'
 meta: 'TASK 05 · DATASET & YOLO'
-clicks: 2
+clicks: 3
 ---
 
 <GrYolo :active="$clicks" />

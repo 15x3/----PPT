@@ -19,3 +19,8 @@ Thumbs.db
 
 # local-only source materials (large binaries; kept outside git)
 /assets/
+
+# local deploy artifacts
+.serve.pid
+.serve.log
+.npmrc

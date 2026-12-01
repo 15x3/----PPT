@@ -29,15 +29,16 @@
 
     <div class="gr-qt-foot">
       <span class="gr-qt-slogan">足智多谋护安全，智能巡检向未来</span>
-      <span class="gr-qt-footmeta">SLOGAN / 46</span>
+      <span class="gr-qt-footmeta">SLOGAN / {{ $page }}</span>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { useIsSlideActive } from '@slidev/client'
+import { useIsSlideActive, useSlideContext } from '@slidev/client'
 
 const isActive = useIsSlideActive()
+const { $page } = useSlideContext()
 </script>
 
 <style scoped>

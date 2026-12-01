@@ -21,18 +21,19 @@
         </figcaption>
       </figure>
 
-      <div class="gr-why">
-        <div class="gr-why-head">
-          <span>为什么先仿真</span>
-          <span class="en">WHY SIM FIRST</span>
+      <div class="gr-term">
+        <div class="gr-term-head">
+          <span>TERMINAL / CONDA</span>
+          <em>puppypi-mujoco</em>
         </div>
-        <div v-for="(r, i) in reasons" :key="r.term" class="gr-why-row" :style="{ '--i': i }">
-          <span class="no">{{ String(i + 1).padStart(2, '0') }}</span>
-          <div class="body">
-            <div class="term">{{ r.term }}</div>
-            <div class="desc">{{ r.desc }}</div>
-          </div>
-          <span class="tick" />
+        <div class="gr-term-body">
+          <p class="note"># 把笔记本环境切到机器狗专用虚拟仿真环境</p>
+          <p class="cmd"><span>$</span> conda activate puppypi-mujoco</p>
+          <p class="note"># 在虚拟环境命令行下启动仿真入口</p>
+          <p class="cmd"><span>$</span> python .\run_github_puppy.py</p>
+        </div>
+        <div class="gr-term-foot">
+          <i />切换环境 <b>→</b> 启动脚本 <b>→</b> 工厂场景与步态模型载入
         </div>
       </div>
     </div>
@@ -50,12 +51,6 @@ import { useIsSlideActive } from '@slidev/client'
 
 const isActive = useIsSlideActive()
 
-const reasons = [
-  { term: '成本', desc: '舵机烧坏、结构损坏代价高' },
-  { term: '精度', desc: '2ms 步长还原接触、摩擦、力矩' },
-  { term: '复现', desc: '摔倒等极限工况零成本反复跑' },
-  { term: '效率', desc: '验证效率较真机提升数十倍' },
-]
 </script>
 
 <style scoped>
@@ -231,6 +226,68 @@ const reasons = [
   background: var(--accent);
   opacity: 0.55;
 }
+
+/* ---------- terminal ---------- */
+.gr-term {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  align-self: stretch;
+  background: #0a0d0f;
+  border: 1px solid #39434a;
+}
+.gr-term-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 11px;
+  border-bottom: 1px solid #242c31;
+  background: #101518;
+  font: 600 0.46rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--fg-dim);
+}
+.gr-term-head em {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+.gr-term-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 13px;
+  font: 500 0.6rem/1.5 var(--font-mono);
+}
+.gr-term-body .note {
+  margin: 6px 0 0;
+  color: #5d6a72;
+}
+.gr-term-body .note:first-child { margin-top: 0; }
+.gr-term-body .cmd {
+  margin: 0;
+  color: #d7dde1;
+  font-size: 0.66rem;
+}
+.gr-term-body .cmd span { color: var(--accent); margin-right: 6px; }
+.gr-term-foot {
+  padding: 7px 11px;
+  border-top: 1px solid #242c31;
+  font: 500 0.52rem/1 var(--font-mono);
+  color: var(--fg-dim);
+}
+.gr-term-foot i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 6px;
+  background: var(--accent);
+}
+.gr-term-foot b { color: var(--accent); padding: 0 3px; }
 
 /* ---------- footer ---------- */
 .gr-mj-foot {

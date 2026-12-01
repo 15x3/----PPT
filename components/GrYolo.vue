@@ -18,7 +18,12 @@
             <span class="gr-node-no">{{ n.no }}</span>
             <span class="gr-node-stage">{{ n.stage }}</span>
           </div>
-          <div class="gr-node-name">{{ n.name }}</div>
+          <div class="gr-node-name">
+            <svg class="gr-node-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path v-for="d in n.icon" :key="d" :d="d" />
+            </svg>
+            {{ n.name }}
+          </div>
           <div class="gr-node-desc">{{ n.desc }}</div>
         </div>
         <div v-if="i < nodes.length - 1" class="gr-arrow" :class="{ on: i < active || (active === 2 && i === 2) }" aria-hidden="true">
@@ -56,10 +61,22 @@ const props = defineProps({ active: { type: Number, default: 0 } })
 const isActive = useIsSlideActive()
 
 const nodes = [
-  { no: '01', stage: 'DATASET', name: '建目录', desc: 'images / labels 下分 train 与 val', end: false },
-  { no: '02', stage: 'LABEL', name: '做标注', desc: '框选火焰，生成 classes.txt 与 txt 坐标', end: false },
-  { no: '03', stage: 'TRAIN', name: '跑训练', desc: '产出模型文件', end: false },
-  { no: '04', stage: 'DEPLOY', name: 'RDK 开发板', desc: '模型文件备用部署', end: true },
+  {
+    no: '01', stage: 'DATASET', name: '建目录', desc: 'images / labels 下分 train 与 val', end: false,
+    icon: ['M3 7h6l2 2h10v10H3z'],
+  },
+  {
+    no: '02', stage: 'LABEL', name: '做标注', desc: '框选火焰，生成 classes.txt 与 txt 坐标', end: false,
+    icon: ['M4 4h16v16H4z', 'M4 9h16', 'M11 4v5'],
+  },
+  {
+    no: '03', stage: 'TRAIN', name: '跑训练', desc: '产出模型文件', end: false,
+    icon: ['M4 19V5', 'M4 19h16', 'M7 15l4-5 3 3 5-7'],
+  },
+  {
+    no: '04', stage: 'DEPLOY', name: 'RDK 开发板', desc: '模型文件备用部署', end: true,
+    icon: ['M7 7h10v10H7z', 'M10 10h4v4h-4z', 'M12 3v4', 'M12 17v4', 'M3 12h4', 'M17 12h4'],
+  },
 ]
 
 const points = [
@@ -70,7 +87,7 @@ const points = [
 ]
 
 // three states: draw the tree → label it → ship the weights
-const isHot = (i: number) => (props.active >= 2 ? i >= 2 : i === props.active)
+const isHot = (i: number) => i === props.active
 </script>
 
 <style scoped>
@@ -178,7 +195,20 @@ const isHot = (i: number) => (props.active >= 2 ? i >= 2 : i === props.active)
 }
 .gr-node.hot .gr-node-stage { color: rgba(255, 154, 118, 0.85); }
 
+.gr-node-icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  opacity: 0.8;
+}
 .gr-node-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   margin-top: auto;
   padding-top: 9px;
   border-top: 1px solid #242a2f;
@@ -193,7 +223,10 @@ const isHot = (i: number) => (props.active >= 2 ? i >= 2 : i === props.active)
   color: var(--accent);
   border-top-color: rgba(255, 90, 31, 0.55);
 }
-.gr-node.past .gr-node-name { border-top-color: #6a3320; }
+.gr-node.past .gr-node-name {
+  color: #939ea5;
+  border-top-color: #39434a;
+}
 .gr-node-desc {
   margin-top: 6px;
   font: 500 0.63rem/1.55 var(--font-body);

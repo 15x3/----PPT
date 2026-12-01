@@ -1,7 +1,7 @@
 """Collapse a build-style editable PPTX (one slide per click step) to final states.
 
 Slidev's `pptx-editable` export renders every click step as its own slide.
-For a 47-page handoff deck we keep only the LAST slide of each page's group,
+For a 44-page handoff deck we keep only the LAST slide of each page's group,
 which is the fully revealed state, and drop the intermediate steps.
 """
 
@@ -18,12 +18,12 @@ ROOT = Path(__file__).resolve().parent.parent
 # page order as assembled in graphic.md; cover first, then src imports
 ORDER = [
     None,  # cover lives in graphic.md
-    "01-agenda.md", "03-position.md", "act1.md", "05-system.md", "team.md",
-    "act2.md", "08-data.md", "09-pain3.md", "10-research.md", "11-cost.md",
-    "act3.md", "02-layers.md", "14-sim.md", "14b-policy.md", "15-edge.md", "16-data.md",
-    "17-frame.md", "act4.md", "19-stages.md", "20-gantt.md", "act5.md",
+    "03-position.md", "team.md",
+    "act2.md", "08-data.md", "09-pain-field.md", "11-cost.md",
+    "act3.md", "14b-policy.md", "02-layers.md", "15-edge.md",
+    "act4.md", "19-stages.md", "20-gantt.md", "act5.md",
     "22-network.md", "23-urdf.md", "24-ik.md", "25-limit.md", "03-algorithm.md",
-    "27-yolo.md", "28-dash.md", "29-curves.md", "30-mujoco.md", "31-gait.md",
+    "03b-ppo-end.md", "27-yolo.md", "28-dash.md", "30-mujoco.md",
     "32-board.md", "33-sim2real.md", "34-stream.md", "35-chain.md", "act6.md",
     "37-scenario.md", "38-loop.md", "act7.md", "40-outcomes.md", "41-score.md",
     "42-answer.md", "43-future.md", "44-craft.md", "45-quote.md", "99-end.md",
@@ -49,7 +49,7 @@ def main() -> None:
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default="exports/侦火驰援-editable2.pptx")
-    ap.add_argument("--dst", default="exports/侦火驰援-editable-47.pptx")
+    ap.add_argument("--dst", default="exports/侦火驰援-editable-39.pptx")
     args = ap.parse_args()
     src = ROOT / args.src
     dst = ROOT / args.dst

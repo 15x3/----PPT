@@ -343,9 +343,9 @@ const isActive = useIsSlideActive()
 .gr-limit-foot {
   margin-top: auto;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
   padding-top: 9px;
   border-top: 1px solid var(--line);
   font: 500 0.56rem/1.4 var(--font-mono);
@@ -362,6 +362,8 @@ const isActive = useIsSlideActive()
 .gr-foot-q {
   color: #7d878e;
   text-align: right;
+  font-size: 1.12rem;
+  line-height: 1.45;
 }
 .gr-limit-foot.cur .gr-foot-q {
   color: var(--fg);

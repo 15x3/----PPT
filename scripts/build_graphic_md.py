@@ -1,4 +1,4 @@
-"""Assemble graphic.md from the approved 47-page order.
+"""Assemble graphic.md from the approved 39-page order.
 
 Each entry is a page file; the first slide (cover) lives in the headmatter.
 Run after page files exist; missing files are reported and skipped.
@@ -8,23 +8,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = [
-    "01-agenda.md",
     "03-position.md",
-    "act1.md",
-    "05-system.md",
     "team.md",
     "act2.md",
     "08-data.md",
-    "09-pain3.md",
-    "10-research.md",
+    "09-pain-field.md",
     "11-cost.md",
     "act3.md",
-    "02-layers.md",
-    "14-sim.md",
     "14b-policy.md",
+    "02-layers.md",
     "15-edge.md",
-    "16-data.md",
-    "17-frame.md",
     "act4.md",
     "19-stages.md",
     "20-gantt.md",
@@ -34,11 +27,10 @@ PAGES = [
     "24-ik.md",
     "25-limit.md",
     "03-algorithm.md",
+    "03b-ppo-end.md",
     "27-yolo.md",
     "28-dash.md",
-    "29-curves.md",
     "30-mujoco.md",
-    "31-gait.md",
     "32-board.md",
     "33-sim2real.md",
     "34-stream.md",
