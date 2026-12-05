@@ -94,18 +94,12 @@
 
     <aside class="gr-gantt-rules">
       <div class="gr-gantt-rules-head">
-        <div class="gr-eyebrow">HANDOFF / 03</div>
-        <h2>接力规则</h2>
+        <div class="gr-eyebrow">HANDOFF / COUNTDOWN</div>
+        <h2>项目总倒计时</h2>
         <i />
       </div>
 
-      <ol class="gr-gantt-rule-list">
-        <li v-for="(r, i) in rules" :key="r.title">
-          <span class="gr-gantt-rule-no">0{{ i + 1 }}</span>
-          <b>{{ r.title }}</b>
-          <p>{{ r.desc }}</p>
-        </li>
-      </ol>
+      <CountdownTimer />
 
       <div class="gr-gantt-legend">
         <span v-for="l in lanes" :key="l.id"><i :style="{ background: l.color }" />{{ l.name }}</span>
@@ -118,6 +112,7 @@
 
 <script setup lang="ts">
 import { useIsSlideActive } from '@slidev/client'
+import CountdownTimer from './CountdownTimer.vue'
 
 const isActive = useIsSlideActive()
 
@@ -142,11 +137,6 @@ const tasks = [
   { no: '11', name: '数据看板的最终呈现与测试', laneId: 'four' },
 ]
 
-const rules = [
-  { title: '顺序一致', desc: '十一项任务严格按出场顺序图推进' },
-  { title: '统一交接', desc: '报告成果——交给下一任务' },
-  { title: '应答确认', desc: '接手队员应答「收到」' },
-]
 
 const laneMap = new Map(lanes.map(l => [l.id, l]))
 const placed = tasks.map((t, i) => ({ ...t, slot: i, lane: laneMap.get(t.laneId)! }))
@@ -157,7 +147,7 @@ const laneRows = lanes.map(l => ({ ...l, tasks: placed.filter(t => t.laneId === 
 .gr-gantt {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 158px;
+  grid-template-columns: minmax(0, 1fr) 232px;
   gap: 18px;
   height: 100%;
   padding: 14px 56px 12px;
