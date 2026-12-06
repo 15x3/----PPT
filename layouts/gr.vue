@@ -7,10 +7,8 @@
     <SlideBg />
     <div class="gr-ticks" aria-hidden="true"><i /><i /><i /><i /></div>
 
-    <header v-if="showChrome" class="gr-topbar">
-      <span class="gr-kicker">{{ kicker }}</span>
-      <span class="gr-topmeta"><i class="gr-online" />{{ meta }}</span>
-    </header>
+
+    <GrTopBar v-if="showChrome" :kicker="kicker" />
 
     <main class="gr-body">
       <slot />
@@ -33,6 +31,7 @@ const props = defineProps({
 const showChrome = computed(() => !(props.chrome === false || props.chrome === 'false'))
 
 const { $page } = useSlideContext()
+
 const isActive = useIsSlideActive()
 
 // Three generic page-entrance motions, chosen deterministically per page so

@@ -1,5 +1,7 @@
 <template>
   <div class="gr-position" :class="{ 'is-active': isActive }">
+    <div class="gr-position-bg" :style="{ backgroundImage: `url(${bg})` }" aria-hidden="true" />
+    <div class="gr-position-veil" aria-hidden="true" />
     <div class="gr-position-grid" aria-hidden="true" />
 
     <div class="gr-position-reticle" aria-hidden="true">
@@ -7,11 +9,6 @@
       <span class="gr-position-cross" />
       <span class="gr-position-dot" />
     </div>
-
-    <header class="gr-position-head">
-      <span class="gr-position-brand">侦火驰援 · 项目定位</span>
-      <span class="gr-position-tag">POSITION STATEMENT</span>
-    </header>
 
     <div class="gr-position-main">
       <h1 class="gr-position-line gr-position-line-a"><span>摄像头作第一道防线</span></h1>
@@ -23,26 +20,15 @@
         防控 — 巡检 — 救灾一体化，让数据从像素直达决策
       </p>
     </div>
-
-    <footer class="gr-position-foot">
-      <span class="gr-position-flow">PIXEL <em>→</em> DECISION</span>
-      <span class="gr-position-hair" aria-hidden="true" />
-      <span class="gr-position-page">{{ pageNo }}</span>
-    </footer>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, toValue } from 'vue'
-import { useIsSlideActive, useSlideContext } from '@slidev/client'
+import { useIsSlideActive } from '@slidev/client'
+
+const bg = `${import.meta.env.BASE_URL}media/position-fire.jpg`
 
 const isActive = useIsSlideActive()
-const { $page } = useSlideContext()
-
-const pageNo = computed(() => {
-  const n = Number(toValue($page))
-  return String(Number.isFinite(n) && n > 0 ? n : 3).padStart(2, '0')
-})
 </script>
 
 <style scoped>
@@ -120,38 +106,6 @@ const pageNo = computed(() => {
   transform: translate(-50%, -50%);
 }
 
-/* ---------- header ---------- */
-.gr-position-head {
-  position: absolute;
-  left: 64px;
-  right: 64px;
-  top: 38px;
-  z-index: 3;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 24px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-  font: 600 0.62rem/1 var(--font-mono);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
-}
-.gr-position-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--fg);
-}
-.gr-position-brand::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  background: var(--accent);
-}
-.gr-position-tag { color: var(--fg-dim); }
-
 /* ---------- statement ---------- */
 .gr-position-main {
   position: absolute;
@@ -198,35 +152,6 @@ const pageNo = computed(() => {
   background: var(--accent);
 }
 
-/* ---------- footer ---------- */
-.gr-position-foot {
-  position: absolute;
-  right: 56px;
-  bottom: 28px;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font: 500 0.6rem/1 var(--font-mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
-}
-.gr-position-flow em {
-  font-style: normal;
-  color: var(--accent);
-  margin: 0 2px;
-}
-.gr-position-hair {
-  width: 26px;
-  height: 1px;
-  background: var(--line);
-}
-.gr-position-page {
-  font-size: 0.68rem;
-  color: var(--fg);
-}
-
 /* ---------- entrance: hard mask wipe, 400ms per line, 120ms apart ---------- */
 .gr-position.is-active .gr-position-line-a span {
   animation: gr-pos-wipe 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) 200ms both;
@@ -239,9 +164,6 @@ const pageNo = computed(() => {
 }
 .gr-position.is-active .gr-position-sub {
   animation: gr-pos-fade 0.42s ease 620ms both;
-}
-.gr-position.is-active .gr-position-foot {
-  animation: gr-pos-fade 0.42s ease 740ms both;
 }
 .gr-position.is-active .gr-position-reticle {
   animation: gr-pos-frame 0.5s ease 520ms both;
@@ -265,7 +187,6 @@ const pageNo = computed(() => {
   .gr-position-line span,
   .gr-position-rule,
   .gr-position-sub,
-  .gr-position-foot,
   .gr-position-reticle {
     animation: none !important;
     clip-path: none !important;
@@ -277,12 +198,28 @@ const pageNo = computed(() => {
   .gr-position-line span,
   .gr-position-rule,
   .gr-position-sub,
-  .gr-position-foot,
   .gr-position-reticle {
     animation: none !important;
     clip-path: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+.gr-position-bg {
+  position: absolute;
+  inset: 0;
+  background-position: center 42%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: saturate(0.92) brightness(0.88);
+}
+.gr-position-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(7, 9, 10, 0.95) 0%, rgba(7, 9, 10, 0.82) 46%, rgba(7, 9, 10, 0.4) 78%, rgba(7, 9, 10, 0.2) 100%),
+    linear-gradient(180deg, rgba(7, 9, 10, 0.7) 0%, rgba(7, 9, 10, 0) 30%, rgba(7, 9, 10, 0) 66%, rgba(7, 9, 10, 0.88) 100%);
 }
 </style>

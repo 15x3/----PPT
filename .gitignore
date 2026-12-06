@@ -24,3 +24,7 @@ Thumbs.db
 .serve.pid
 .serve.log
 .npmrc
+
+# local preview / audit captures
+preview/
+scripts/__pycache__/

@@ -175,7 +175,7 @@ const findings = [
   top: 12px;
   left: 12px;
   padding: 5px 8px 4px;
-  background: #07090a;
+  background: #08090a;
   border: 1px solid #46525b;
   font: 600 0.58rem/1 var(--font-mono);
   letter-spacing: 0.14em;
@@ -193,7 +193,7 @@ const findings = [
   align-items: center;
   gap: 11px;
   padding: 0 14px;
-  background: #07090a;
+  background: #08090a;
   border-top: 1px solid #46525b;
   font: 500 0.68rem/1.35 var(--font-mono);
   letter-spacing: 0.05em;

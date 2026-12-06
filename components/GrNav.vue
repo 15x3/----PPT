@@ -24,7 +24,7 @@ const props = defineProps({
   animate: { type: Boolean, default: false },
 })
 
-const acts = ['项目亮相', '痛点分析', '方案架构', '工作流程', '核心技能', '整体演示', '成果总结']
+const acts = ['项目亮相', '情景导入', '方案架构', '工作流程', '核心技能', '整体演示', '成果总结']
 
 const expanded = ref(false)
 let timer: ReturnType<typeof setTimeout> | null = null
