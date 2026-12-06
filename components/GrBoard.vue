@@ -124,7 +124,7 @@
           </div>
 
           <div class="panel p-rdk">
-            <div class="p-k">RDK 摄像头 <span>192.168.31.92: MJPG</span><i class="bad">未连接</i></div>
+            <div class="p-k">RDK 相机 <span>192.168.31.92</span><i class="bad">未连接</i></div>
             <div class="cam-box"><span>视频未连接</span></div>
             <div class="p-badges"><span>重连</span><span>全屏</span></div>
           </div>
@@ -336,7 +336,7 @@ const checks = [
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: 1.05fr 0.92fr 1.18fr;
+  grid-template-rows: 1fr 0.9fr 1.28fr;
   gap: 5px;
   padding: 5px 6px 6px;
 }

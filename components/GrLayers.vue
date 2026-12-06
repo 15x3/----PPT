@@ -105,7 +105,6 @@
           </div>
         </div>
       </div>
-      <div class="gr-sub" style="margin-top: 18px;">CLICK TO INSPECT · 单层展开 → 内容 → 收回</div>
     </div>
   </div>
 </template>

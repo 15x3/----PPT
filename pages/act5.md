@@ -1,6 +1,7 @@
 ---
 layout: gr
 chrome: false
+kicker: '05 / 07 · 核心技能'
 ---
 
 <GrSection :act="5" title="核心技能" subtitle="十一项任务逐一实操，全链条开发" />

@@ -86,33 +86,19 @@
       </div>
 
       <div class="gr-gantt-foot">
-        任务顺序与出场顺序图一致，每项交接都是一次成果确认
+        <span>任务顺序与出场顺序图一致，每项交接都是一次成果确认</span>
+        <span class="gr-gantt-legend">
+          <span v-for="l in lanes" :key="l.id"><i :style="{ background: l.color }" />{{ l.name }}</span>
+        </span>
       </div>
 
       <div class="gr-gantt-merge" aria-hidden="true" />
     </div>
-
-    <aside class="gr-gantt-rules">
-      <div class="gr-gantt-rules-head">
-        <div class="gr-eyebrow">HANDOFF / COUNTDOWN</div>
-        <h2>项目总倒计时</h2>
-        <i />
-      </div>
-
-      <CountdownTimer />
-
-      <div class="gr-gantt-legend">
-        <span v-for="l in lanes" :key="l.id"><i :style="{ background: l.color }" />{{ l.name }}</span>
-      </div>
-
-      <div class="gr-gantt-rules-foot">11 TASKS / 4 PEOPLE / 1 CHAIN</div>
-    </aside>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useIsSlideActive } from '@slidev/client'
-import CountdownTimer from './CountdownTimer.vue'
 
 const isActive = useIsSlideActive()
 
@@ -147,7 +133,7 @@ const laneRows = lanes.map(l => ({ ...l, tasks: placed.filter(t => t.laneId === 
 .gr-gantt {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 232px;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   height: 100%;
   padding: 14px 56px 12px;
@@ -448,6 +434,26 @@ const laneRows = lanes.map(l => ({ ...l, tasks: placed.filter(t => t.laneId === 
 }
 
 /* ---------- footer ---------- */
+.gr-gantt-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.gr-gantt-foot .gr-gantt-legend {
+  display: flex;
+  gap: 12px;
+  margin-top: 0;
+}
+.gr-gantt-foot .gr-gantt-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.gr-gantt-foot .gr-gantt-legend i {
+  width: 7px;
+  height: 7px;
+}
 .gr-gantt-foot {
   display: flex;
   align-items: flex-end;

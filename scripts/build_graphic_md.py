@@ -1,4 +1,4 @@
-"""Assemble graphic.md from the approved 39-page order.
+"""Assemble graphic.md from the approved 43-page order.
 
 Each entry is a page file; the first slide (cover) lives in the headmatter.
 Run after page files exist; missing files are reported and skipped.
@@ -11,11 +11,12 @@ PAGES = [
     "03-position.md",
     "team.md",
     "act2.md",
-    "08-data.md",
-    "09-pain-field.md",
-    "11-cost.md",
+    "04-video.md",
+    "07-memorial.md",
+    "07b-pivot.md",
+    "07c-fieldwork.md",
+    "09-pains.md",
     "act3.md",
-    "14b-policy.md",
     "02-layers.md",
     "15-edge.md",
     "act4.md",
@@ -46,6 +47,7 @@ PAGES = [
     "44-craft.md",
     "45-quote.md",
     "99-end.md",
+    "99-gantt-focus.md",
 ]
 
 HEAD = """---

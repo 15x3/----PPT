@@ -1,5 +1,7 @@
 <template>
   <div class="gr-quote" :class="{ 'is-active': isActive }">
+    <div class="gr-quote-bg" aria-hidden="true" />
+    <div class="gr-quote-veil" aria-hidden="true" />
     <div class="gr-qt-grid" aria-hidden="true" />
     <div class="gr-qt-ghost" aria-hidden="true">07</div>
 
@@ -48,7 +50,7 @@ const { $page } = useSlideContext()
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 44px 64px 34px;
+  padding: 30px 64px 10px;
   background: var(--ink);
 }
 
@@ -153,7 +155,7 @@ const { $page } = useSlideContext()
 .gr-qt-line .inner {
   display: block;
   transform: none;
-  font: 700 6rem/1.02 var(--font-display);
+  font: 700 3.1rem/1.08 var(--font-display);
   letter-spacing: -0.055em;
   color: var(--fg);
 }
@@ -185,7 +187,7 @@ const { $page } = useSlideContext()
   align-items: baseline;
   justify-content: space-between;
   gap: 24px;
-  padding-top: 13px;
+  padding-top: 6px;
   border-top: 1px solid var(--line);
 }
 .gr-qt-slogan {
@@ -267,4 +269,21 @@ const { $page } = useSlideContext()
     animation: none !important;
   }
 }
+
+.gr-quote-bg {
+  position: absolute;
+  inset: 0;
+  background: url('/media/section-fire.jpg') center 55% / cover no-repeat;
+  filter: saturate(0.92) brightness(0.86);
+  z-index: 0;
+}
+.gr-quote-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(7, 9, 10, 0.95) 0%, rgba(7, 9, 10, 0.76) 52%, rgba(7, 9, 10, 0.32) 100%),
+    linear-gradient(180deg, rgba(7, 9, 10, 0.7) 0%, rgba(7, 9, 10, 0) 32%, rgba(7, 9, 10, 0.82) 100%);
+}
+.gr-quote > *:not(.gr-quote-bg):not(.gr-quote-veil) { position: relative; z-index: 2; }
 </style>

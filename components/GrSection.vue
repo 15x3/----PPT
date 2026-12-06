@@ -1,6 +1,10 @@
 <template>
   <div class="gr-section">
-    <GrNav :act="act" animate />
+    <template v-if="bg">
+      <div class="gr-section-bg" :style="{ backgroundImage: `url(${bgUrl})` }" aria-hidden="true" />
+      <div class="gr-section-veil" aria-hidden="true" />
+    </template>
+    <GrTopBar :act="act" />
     <div class="gr-section-ghost">{{ pad(act) }}</div>
     <div class="gr-section-body">
       <div class="gr-eyebrow">ACT {{ pad(act) }} / 07</div>
@@ -18,7 +22,10 @@ const props = defineProps({
   act: { type: Number, required: true },
   title: { type: String, required: true },
   subtitle: { type: String, default: '' },
+  bg: { type: String, default: '' },
 })
+
+const bgUrl = computed(() => props.bg ? `${import.meta.env.BASE_URL}media/${props.bg}` : '')
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const act = computed(() => props.act)

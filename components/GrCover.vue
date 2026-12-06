@@ -1,8 +1,9 @@
 <template>
   <div class="gr-cover">
+    <div class="gr-cover-bg" :style="{ backgroundImage: `url(${bg})` }" aria-hidden="true" />
+    <div class="gr-cover-veil" aria-hidden="true" />
     <div class="gr-cover-top">
       <span class="gr-eyebrow">NATIONAL VOCATIONAL SKILLS COMPETITION · 2026</span>
-      <span class="gr-sub">SYSTEM / 01</span>
     </div>
 
     <div class="gr-cover-main">
@@ -17,13 +18,33 @@
       <span>摄像头防控</span><i /><span>机器狗巡检</span><i /><span>火场先锋</span>
     </div>
 
-    <div class="gr-ascii gr-cover-ascii">
-      <span>SYS <b>ONLINE</b></span>
-      <span>MODE <b>PREVENTION / RESCUE</b></span>
-      <span>TEAM <b>04</b></span>
-      <span>YEAR <b>2026</b></span>
-    </div>
-
-    <div class="gr-cover-ghost" aria-hidden="true">2026</div>
   </div>
 </template>
+
+<script setup lang="ts">
+const bg = `${import.meta.env.BASE_URL}media/cover-hero.jpg`
+</script>
+
+<style scoped>
+.gr-cover-bg {
+  position: absolute;
+  inset: 0;
+  background-position: center 45%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: saturate(0.9) brightness(0.9);
+}
+.gr-cover-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 9, 10, 0.96) 0%, rgba(7, 9, 10, 0.86) 42%, rgba(7, 9, 10, 0.42) 74%, rgba(7, 9, 10, 0.18) 100%),
+    linear-gradient(180deg, rgba(7, 9, 10, 0.8) 0%, rgba(7, 9, 10, 0) 25%, rgba(7, 9, 10, 0) 68%, rgba(7, 9, 10, 0.9) 100%);
+}
+.gr-cover > .gr-cover-top,
+.gr-cover > .gr-cover-main,
+.gr-cover > .gr-cover-foot {
+  position: relative;
+  z-index: 2;
+}
+</style>

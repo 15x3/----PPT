@@ -31,7 +31,7 @@ start_server() {
   build
   stop_server
   echo "==> 启动静态服务器 :$PORT"
-  nohup python3 -m http.server "$PORT" --bind 0.0.0.0 --directory dist >"$LOGFILE" 2>&1 &
+  nohup python3 scripts/serve.py >"$LOGFILE" 2>&1 &
   echo $! >"$PIDFILE"
   sleep 1
   curl -fsS -o /dev/null "http://127.0.0.1:$PORT/" && echo "==> 就绪: http://localhost:$PORT/"

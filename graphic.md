@@ -33,23 +33,27 @@ src: ./pages/act2.md
 ---
 
 ---
-src: ./pages/08-data.md
+src: ./pages/04-video.md
 ---
 
 ---
-src: ./pages/09-pain-field.md
+src: ./pages/07-memorial.md
 ---
 
 ---
-src: ./pages/11-cost.md
+src: ./pages/07b-pivot.md
+---
+
+---
+src: ./pages/07c-fieldwork.md
+---
+
+---
+src: ./pages/09-pains.md
 ---
 
 ---
 src: ./pages/act3.md
----
-
----
-src: ./pages/14b-policy.md
 ---
 
 ---
@@ -170,4 +174,8 @@ src: ./pages/45-quote.md
 
 ---
 src: ./pages/99-end.md
+---
+
+---
+src: ./pages/99-gantt-focus.md
 ---

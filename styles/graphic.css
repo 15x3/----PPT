@@ -42,7 +42,7 @@
 
 .gr-ticks {
   position: absolute;
-  inset: 22px;
+  inset: 11px;
   z-index: 4;
   pointer-events: none;
 }
@@ -63,28 +63,48 @@
   right: 56px;
   top: 34px;
   z-index: 5;
+  height: 34px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 12px;
+  align-items: stretch;
   border-bottom: 1px solid var(--line);
   font: 600 0.62rem/1 var(--font-mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.12em;
   color: var(--fg-dim);
 }
-.gr-topbar .gr-kicker { color: var(--accent); }
-.gr-topmeta { display: flex; align-items: center; gap: 9px; }
-.gr-online {
-  width: 6px;
-  height: 6px;
-  background: var(--good);
-  box-shadow: 0 0 10px rgba(200, 241, 53, 0.55);
+.gr-tabs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
 }
+.gr-tab {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  white-space: nowrap;
+  color: #aab5bd;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  border: 1px solid transparent;
+  box-sizing: border-box;
+}
+.gr-tab i {
+  font-style: normal;
+  margin-right: 9px;
+  opacity: 0.8;
+}
+.gr-tab.on {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.gr-tab.on i { opacity: 1; }
 
 .gr-body {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
   z-index: 2;
 }
 .gr-chrome .gr-body { top: 86px; bottom: 48px; }
@@ -586,6 +606,21 @@
    SECTION PAGE
    ============================================================ */
 .gr-section { position: absolute; inset: 0; }
+.gr-section-bg {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: saturate(0.95) brightness(0.92);
+}
+.gr-section-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 9, 10, 0.9) 0%, rgba(7, 9, 10, 0.56) 46%, rgba(7, 9, 10, 0.12) 100%),
+    linear-gradient(180deg, rgba(7, 9, 10, 0.86) 0%, rgba(7, 9, 10, 0.36) 20%, rgba(7, 9, 10, 0.08) 46%, rgba(7, 9, 10, 0.58) 100%);
+}
 .gr-section-body {
   position: absolute;
   left: 64px;
@@ -872,3 +907,107 @@
 /* cover: give the bottom telemetry strip its own band below the footer line */
 .gr-cover { padding-bottom: 84px; }
 .gr-cover .gr-cover-ascii { bottom: 16px; }
+
+
+html { font-size: 19px; }
+
+/* ------------------------------------------------------------------
+   pages written for the nav era (P7 photo pair, P8–P10 pains) need the
+   old chrome frame: side gutters + a shorter body under the top bar
+   ------------------------------------------------------------------ */
+.slidev-layout.gr .gr-body > .gr-pp,
+.slidev-layout.gr .gr-body > .gr-pair,
+.slidev-layout.gr .gr-body > .gr-video,
+.slidev-layout.gr .gr-body > .gr-shot {
+  padding: 0 56px;
+  box-sizing: border-box;
+}
+.slidev-layout.gr .gr-pp-head { padding-top: 6px; }
+.slidev-layout.gr .gr-pp-title { font-size: 1.72rem; }
+.slidev-layout.gr .gr-pp-body { padding-top: 12px; grid-template-columns: minmax(0, 1fr) 250px; gap: 28px; }
+.slidev-layout.gr .gr-pp-desc { font-size: 0.82rem; line-height: 1.5; }
+.slidev-layout.gr .gr-pp-facts { margin-top: 12px; }
+.slidev-layout.gr .gr-pp-facts li { padding: 7px 0; }
+.slidev-layout.gr .gr-pp-facts b { font-size: 0.88rem; }
+.slidev-layout.gr .gr-pp-facts p { font-size: 0.72rem; margin-top: 1px; }
+.slidev-layout.gr .gr-pp .doc-cover { padding: 14px 12px 12px; }
+.slidev-layout.gr .gr-pp .doc-title { margin-top: 14px; font-size: 0.7rem; line-height: 1.5; }
+.slidev-layout.gr .gr-pp .doc-foot { margin-top: 18px; }
+.slidev-layout.gr .gr-pp-foot { margin-top: 10px; padding-top: 8px; }
+.slidev-layout.gr .gr-pp-foot strong { font-size: 0.88rem; }
+.slidev-layout.gr .gr-pp-doc-cap p { font-size: 0.55rem; }
+
+/* policies card: keep the long title on two lines inside the narrower old frame */
+.slidev-layout.gr .gr-pp .doc-org { font-size: 0.64rem; }
+.slidev-layout.gr .gr-pp .doc-no { font-size: 0.48rem; }
+.slidev-layout.gr .gr-pp .doc-title { font-size: 0.64rem; line-height: 1.5; margin-top: 12px; }
+.slidev-layout.gr .gr-pp .doc-date { font-size: 0.48rem; }
+.slidev-layout.gr .gr-pp .doc-org-small { font-size: 0.58rem; }
+.slidev-layout.gr .gr-pp-doc { padding-left: 18px; }
+.slidev-layout.gr .gr-pp-foot strong { font-size: 0.82rem; }
+
+/* P7 pair page inside the old frame: keep both photos inside the canvas */
+.slidev-layout.gr .gr-pair {
+  padding: 10px 56px 0;
+  box-sizing: border-box;
+}
+.slidev-layout.gr .gr-pair { align-items: start; }
+.slidev-layout.gr .gr-pair-cap { font-size: 0.88rem; }
+
+/* P7: centre the photo pair, keep both plates a comfortable size */
+.slidev-layout.gr .gr-pair {
+  align-content: center;
+  align-items: start;
+  justify-items: stretch;
+  column-gap: 40px;
+}
+.slidev-layout.gr .gr-pair .gr-pair-img { max-height: 290px; width: auto; max-width: 100%; }
+.slidev-layout.gr .gr-pair .gr-pair-col { justify-content: flex-start; gap: 12px; }
+.slidev-layout.gr .gr-pair .gr-pair-cap { margin-top: 0; }
+
+
+/* P5: full-bleed video scene */
+.slidev-layout.gr .gr-body > .gr-video {
+  padding: 0;
+  box-sizing: border-box;
+}
+.slidev-layout.gr .gr-video-el {
+  border: 0;
+  box-shadow: none;
+  object-fit: cover;
+}
+
+/* P41: photo backdrop for the quote page */
+.slidev-layout.gr:has(.gr-quote) {
+  background-image:
+    linear-gradient(90deg, rgba(7, 9, 10, 0.94) 0%, rgba(7, 9, 10, 0.7) 55%, rgba(7, 9, 10, 0.35) 100%),
+    url('/media/section-fire.jpg') !important;
+  background-size: cover, cover !important;
+  background-position: center, center 55% !important;
+  background-repeat: no-repeat, no-repeat !important;
+}
+
+/* P41 quote: keep the two display lines inside the 19px-root canvas */
+
+.slidev-layout.gr .gr-qt-main { padding-top: 0; }
+.slidev-layout.gr .gr-qt-desc { font-size: 0.76rem; line-height: 1.75; }
+.slidev-layout.gr .gr-quote { padding: 38px 64px 30px; }
+.slidev-layout.gr .gr-qt-main { padding-top: 0; margin: 8px 0 auto; }
+.slidev-layout.gr .gr-qt-desc { font-size: 0.7rem; line-height: 1.7; margin-top: 10px; }
+.slidev-layout.gr .gr-qt-rule { margin: 12px 0 10px; }
+
+/* remove the top-right meta label from every page */
+.slidev-layout.gr .gr-topmeta { display: none !important; }
+
+/* strip the small English labels that sit above Chinese titles */
+.slidev-layout.gr .gr-eyebrow,
+.slidev-layout.gr .gm-kicker,
+.slidev-layout.gr .gr-pp-kicker,
+.slidev-layout.gr .gr-qt-topmeta,
+.slidev-layout.gr .gr-cover-en,
+.slidev-layout.gr [class*="head-en"],
+.slidev-layout.gr [class*="headmeta"],
+.slidev-layout.gr [class*="footmeta"] {
+  display: none !important;
+}
+

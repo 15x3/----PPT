@@ -1,5 +1,8 @@
 <template>
   <section class="gr-policy" :class="{ 'is-active': isActive }">
+    <div v-if="bg" class="gr-policy-bg" :style="{ backgroundImage: `url(${bgUrl})` }" aria-hidden="true" />
+    <div v-if="bg" class="gr-policy-veil" aria-hidden="true" />
+
     <header class="gr-policy-head">
       <div class="gr-policy-heading">
         <div class="gr-eyebrow">POLICY CONTEXT / EMBODIED INTELLIGENCE</div>
@@ -39,11 +42,6 @@
           <span>空间自适应</span>
           <span>集群控制</span>
         </div>
-
-        <div class="gr-policy-note">
-          <span class="gr-policy-note-k">WHY THIS PROJECT</span>
-          <p>政策给出方向，场景给出题目。厂区火灾防控，正是这道现实题。</p>
-        </div>
       </aside>
     </div>
 
@@ -58,7 +56,13 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useIsSlideActive, useSlideContext } from '@slidev/client'
+
+const props = defineProps({
+  bg: { type: String, default: '' },
+})
+const bgUrl = computed(() => props.bg ? `${import.meta.env.BASE_URL}media/${props.bg}` : '')
 
 const isActive = useIsSlideActive()
 const { $page } = useSlideContext()
@@ -66,6 +70,8 @@ const { $page } = useSlideContext()
 
 <style scoped>
 .gr-policy {
+  position: relative;
+  isolation: isolate;
   height: 100%;
   min-height: 0;
   display: flex;
@@ -73,7 +79,27 @@ const { $page } = useSlideContext()
   padding: 16px 56px 17px;
 }
 
+.gr-policy-bg {
+  position: absolute;
+  inset: -92px -56px -52px;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: saturate(0.85) brightness(0.72);
+}
+.gr-policy-veil {
+  position: absolute;
+  inset: -92px -56px -52px;
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 9, 10, 0.92) 0%, rgba(7, 9, 10, 0.82) 55%, rgba(7, 9, 10, 0.7) 100%),
+    linear-gradient(180deg, rgba(7, 9, 10, 0.7) 0%, rgba(7, 9, 10, 0.5) 45%, rgba(7, 9, 10, 0.86) 100%);
+}
+
 .gr-policy-head {
+  position: relative;
+  z-index: 1;
   flex: none;
   display: flex;
   align-items: flex-end;
@@ -115,6 +141,8 @@ const { $page } = useSlideContext()
 }
 
 .gr-policy-grid {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-height: 0;
   display: grid;
@@ -259,6 +287,8 @@ const { $page } = useSlideContext()
 
 /* ---------- conclusion ---------- */
 .gr-policy-conclusion {
+  position: relative;
+  z-index: 1;
   flex: none;
   min-height: 48px;
   display: grid;
@@ -312,6 +342,8 @@ const { $page } = useSlideContext()
 .gr-policy.is-active .gr-policy-tags { animation-delay: 190ms; }
 .gr-policy.is-active .gr-policy-note { animation-delay: 250ms; }
 .gr-policy.is-active .gr-policy-conclusion {
+  position: relative;
+  z-index: 1;
   animation: gr-policy-side-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) 310ms both;
 }
 
@@ -337,6 +369,8 @@ const { $page } = useSlideContext()
   .gr-policy.is-active .gr-policy-tags,
   .gr-policy.is-active .gr-policy-note,
   .gr-policy.is-active .gr-policy-conclusion {
+  position: relative;
+  z-index: 1;
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -350,6 +384,8 @@ const { $page } = useSlideContext()
   .gr-policy-tags,
   .gr-policy-note,
   .gr-policy-conclusion {
+  position: relative;
+  z-index: 1;
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
