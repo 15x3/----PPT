@@ -1,6 +1,6 @@
 ---
 theme: slidev-theme-tahta
-title: 侦火驰援 · 基于多模态的厂区火灾防控与救灾平台
+title: 侦火驰援 · 基于多模态的厂区火灾防控与救灾机械狗
 themeConfig:
   variant: brutalist
   accent: '#FF5A1F'
@@ -181,10 +181,6 @@ src: ./pages/43-future.md
 ---
 
 ---
-src: ./pages/44-teaching.md
----
-
----
 src: ./pages/45-quote.md
 ---
 
@@ -194,12 +190,4 @@ src: ./pages/99-end.md
 
 ---
 src: ./pages/99-gantt-focus.md
----
-
----
-src: ./pages/99-parallel.md
----
-
----
-src: ./pages/99-wallpaper.md
 ---
