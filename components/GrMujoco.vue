@@ -22,18 +22,18 @@
       </figure>
 
       <div class="gr-mj-side">
-        <div class="gr-term">
-          <div class="gr-term-head">
+        <div class="gr-mj-term">
+          <div class="gr-mj-term-head">
             <span>TERMINAL / CONDA</span>
             <em>puppypi-mujoco</em>
           </div>
-          <div class="gr-term-body">
+          <div class="gr-mj-term-body">
             <p class="note"># 把笔记本环境切到机器狗专用虚拟仿真环境</p>
             <p class="cmd"><span>$</span> conda activate puppypi-mujoco</p>
             <p class="note"># 在虚拟环境命令行下启动仿真入口</p>
             <p class="cmd"><span>$</span> python .\run_github_puppy.py</p>
           </div>
-          <div class="gr-term-foot">
+          <div class="gr-mj-term-foot">
             <i />切换环境 <b>→</b> 启动脚本 <b>→</b> 工厂场景与步态模型载入
           </div>
         </div>
@@ -257,15 +257,17 @@ const tests = [
 }
 
 /* ---------- terminal ---------- */
-.gr-term {
+.gr-mj-term {
   flex: none;
   display: flex;
   flex-direction: column;
   min-height: 0;
+  padding: 0;
+  opacity: 1;
   background: #161c21;
   border: 1px solid #414c54;
 }
-.gr-term-head {
+.gr-mj-term-head {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -276,13 +278,13 @@ const tests = [
   letter-spacing: 0.12em;
   color: var(--fg-dim);
 }
-.gr-term-head em {
+.gr-mj-term-head em {
   margin-left: auto;
   font-style: normal;
   color: var(--accent);
   letter-spacing: 0.06em;
 }
-.gr-term-body {
+.gr-mj-term-body {
   flex: 1;
   min-height: 0;
   display: flex;
@@ -292,32 +294,37 @@ const tests = [
   padding: 7px 13px;
   font: 500 0.66rem/1.25 var(--font-mono);
 }
-.gr-term-body .note {
+.gr-mj-term-body .note {
   margin: 4px 0 0;
   font-size: 0.78rem;
   color: #8b979f;
 }
-.gr-term-body .note:first-child { margin-top: 0; }
-.gr-term-body .cmd {
-  margin: 0;
-  color: #d7dde1;
-  font-size: 0.66rem;
+.gr-mj-term-body .note:first-child { margin-top: 0; }
+.gr-mj-term-body .cmd {
+  margin: 4px 0 8px;
+  padding: 4px 8px 4px 9px;
+  border-left: 2px solid var(--accent);
+  background: rgba(255, 90, 31, 0.1);
+  color: #f2f5f6;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
-.gr-term-body .cmd span { color: var(--accent); margin-right: 6px; }
-.gr-term-foot {
+.gr-mj-term-body .cmd span { color: var(--accent); margin-right: 8px; }
+.gr-mj-term-foot {
   padding: 5px 9px;
   border-top: 1px solid #2d373d;
   font: 500 0.78rem/1.25 var(--font-mono);
   color: var(--fg-dim);
 }
-.gr-term-foot i {
+.gr-mj-term-foot i {
   display: inline-block;
   width: 5px;
   height: 5px;
   margin-right: 6px;
   background: var(--accent);
 }
-.gr-term-foot b { color: var(--accent); padding: 0 3px; }
+.gr-mj-term-foot b { color: var(--accent); padding: 0 3px; }
 
 /* ---------- 四项测试检查表 ---------- */
 .gr-mj-checks {

@@ -23,24 +23,6 @@
         :style="{ '--i': i }"
       >
         <div class="gr-metric-top">
-          <span v-if="m.ph" class="gr-metric-ph" aria-hidden="true" />
-          <svg v-else viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" aria-hidden="true">
-            <template v-if="m.icon === 'forward'">
-              <path d="M9 4v24" stroke-dasharray="2 3" opacity=".45" />
-              <rect x="12" y="5" width="6" height="6" />
-              <path d="M15 11l6 16M21 27h6M24 7h5m-2.5-2.5L29 7l-2.5 2.5" />
-            </template>
-            <template v-else-if="m.icon === 'back'">
-              <path d="M23 4v24" stroke-dasharray="2 3" opacity=".45" />
-              <rect x="14" y="5" width="6" height="6" />
-              <path d="M17 11l-6 16M11 27H5M8 7H3m2.5-2.5L3 7l2.5 2.5" />
-            </template>
-            <template v-else>
-              <path d="M4 26h24" stroke-dasharray="2 3" opacity=".45" />
-              <path d="M6 22l7-5M14 22l7-5M21 15l6-4" />
-              <path d="M4 10h8m-3-3-3 3 3 3" opacity=".6" />
-            </template>
-          </svg>
           <span class="gr-metric-no">M0{{ i + 1 }}</span>
         </div>
         <h3 class="gr-metric-name">{{ m.cn }}</h3>
@@ -106,8 +88,6 @@ defineProps({ active: { type: Number, default: 0 } })
 interface Metric {
   cn: string
   desc: string
-  icon: string
-  ph?: boolean
 }
 
 interface Step {
@@ -116,11 +96,11 @@ interface Step {
 }
 
 const metrics: Metric[] = [
-  { cn: '站立', desc: '机身水平 / 静态抖动', icon: 'stand', ph: true },
-  { cn: '蹲下', desc: '关节行程余量', icon: 'squat', ph: true },
-  { cn: '前倾', desc: '重心纵向控制', icon: 'forward' },
-  { cn: '后仰', desc: '俯仰平滑 / 四足离地', icon: 'back' },
-  { cn: '行走', desc: '直线度与滑步量', icon: 'walk' },
+  { cn: '站立', desc: '机身水平 / 静态抖动' },
+  { cn: '蹲下', desc: '关节行程余量' },
+  { cn: '前倾', desc: '重心纵向控制' },
+  { cn: '后仰', desc: '俯仰平滑 / 四足离地' },
+  { cn: '行走', desc: '直线度与滑步量' },
 ]
 
 const steps: Step[] = [
@@ -227,26 +207,9 @@ const isActive = useIsSlideActive()
 
 .gr-metric-top {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  align-items: baseline;
+  justify-content: flex-end;
   color: #aab3b8;
-}
-.gr-metric-top svg {
-  width: 26px;
-  height: 26px;
-  display: block;
-}
-.gr-metric-ph {
-  display: block;
-  width: 26px;
-  height: 26px;
-  box-sizing: border-box;
-  border: 1px dashed rgba(255, 255, 255, 0.24);
-  background:
-    linear-gradient(135deg,
-      transparent calc(50% - 0.5px),
-      rgba(255, 255, 255, 0.12) 50%,
-      transparent calc(50% + 0.5px));
 }
 .gr-metric-no {
   font: 700 0.65rem/1 var(--font-mono);
@@ -254,7 +217,7 @@ const isActive = useIsSlideActive()
   color: rgba(255, 255, 255, 0.28);
 }
 .gr-metric-name {
-  margin: 8px 0 4px;
+  margin: auto 0 5px;
   font: 700 1.12rem/1.1 var(--font-display);
   letter-spacing: -0.01em;
 }
