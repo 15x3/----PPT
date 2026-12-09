@@ -28,8 +28,8 @@ const isActive = useIsSlideActive()
 
 const members = [
   {
-    name: '主讲人兼\n项目经理',
-    role: 'PROJECT MANAGER',
+    name: '主讲人兼\n机械狗算法工程师',
+    role: 'DOG ALGORITHM ENGINEER',
   },
   {
     name: '强化学习训练工程师',

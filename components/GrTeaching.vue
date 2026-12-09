@@ -90,7 +90,7 @@ const layers = [
     unit: '人',
     pending: false,
     final: true,
-    roles: ['主讲兼管理', '强化学习', '模型训练', '系统集成'],
+    roles: ['主讲兼算法', '强化学习', '模型训练', '系统集成'],
   },
 ]
 

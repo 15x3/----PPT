@@ -48,17 +48,14 @@ PAGES = [
     "40b-compare.md",
     "42-answer.md",
     "43-future.md",
-    "44-teaching.md",
     "45-quote.md",
     "99-end.md",
     "99-gantt-focus.md",
-    "99-parallel.md",
-    "99-wallpaper.md",
 ]
 
 HEAD = """---
 theme: slidev-theme-tahta
-title: 侦火驰援 · 基于多模态的厂区火灾防控与救灾平台
+title: 侦火驰援 · 基于多模态的厂区火灾防控与救灾机械狗
 themeConfig:
   variant: brutalist
   accent: '#FF5A1F'

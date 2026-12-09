@@ -6,13 +6,13 @@
         <h1 class="gf-title">十一项任务<span>·</span><em>四人接力</em></h1>
       </div>
 
-      <div class="gf-now" :class="{ on: !!current }">
+      <div class="gf-now">
         <div class="gf-now-no">
-          <b>{{ current ? current.no : '—' }}</b><i>/ 11</i>
+          <b>{{ final.no }}</b><i>/ 11</i>
         </div>
         <div class="gf-now-copy">
-          <p>{{ current ? current.name : '按顺序逐项强调' }}</p>
-          <em>{{ current ? `${current.laneName} · ${current.role}` : 'CLICK TO ADVANCE' }}</em>
+          <p>{{ final.name }}</p>
+          <em>{{ final.laneName }} · {{ final.role }}</em>
         </div>
       </div>
     </header>
@@ -33,7 +33,6 @@
         v-for="lane in laneRows"
         :key="lane.id"
         class="gf-lane"
-        :class="{ on: current && current.laneId === lane.id }"
       >
         <div class="gf-lane-label">
           <span class="gf-lane-no">{{ lane.no }}</span>
@@ -52,13 +51,10 @@
             v-for="t in lane.tasks"
             :key="t.no"
             class="gf-bar"
-            :class="{
-              on: current && current.no === t.no,
-              dim: current && current.no !== t.no,
-            }"
+            :class="{ end: t.no === final.no }"
             :style="{
               left: `calc(${t.slot} * 100% / 11)`,
-              width: 'calc(100% / 11 - 4px)',
+              width: 'calc(100% / 11 - 2px)',
               '--lane': lane.color,
               '--lane-ink': lane.ink,
             }"
@@ -73,11 +69,6 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useSlideContext } from '@slidev/client'
-
-const { $clicks } = useSlideContext()
-
 const lanes = [
   { id: 'host', no: '01', name: '主讲', role: 'PRESENTER', color: '#ff5a1f', ink: '#15171a' },
   { id: 'two', no: '02', name: '二号', role: 'SIM TO REAL', color: '#c8f135', ink: '#15171a' },
@@ -88,13 +79,13 @@ const lanes = [
 const tasks = [
   { no: '01', name: '交换机配置', laneId: 'four' },
   { no: '02', name: 'URDF 建模', laneId: 'three' },
-  { no: '03', name: 'IK 值编写', laneId: 'host' },
-  { no: '04', name: 'PPO 奖励编写', laneId: 'two' },
-  { no: '05', name: '标注与训练', laneId: 'three' },
-  { no: '06', name: 'PPO 强化学习训练', laneId: 'two' },
-  { no: '07', name: 'MuJoCo 仿真测试', laneId: 'host' },
-  { no: '08', name: '看板与接入', laneId: 'four' },
-  { no: '09', name: '实机测试修正', laneId: 'two' },
+  { no: '03', name: 'IK 编写', laneId: 'host' },
+  { no: '04', name: 'PPO 奖励', laneId: 'two' },
+  { no: '05', name: '标注训练', laneId: 'three' },
+  { no: '06', name: 'PPO 强化训练', laneId: 'two' },
+  { no: '07', name: 'MuJoCo 仿真', laneId: 'host' },
+  { no: '08', name: '看板接入', laneId: 'four' },
+  { no: '09', name: '实机修正', laneId: 'two' },
   { no: '10', name: 'RDK 跑 YOLO', laneId: 'three' },
   { no: '11', name: '看板呈现', laneId: 'four' },
 ]
@@ -105,12 +96,7 @@ const placed = tasks.map((t, i) => {
   return { ...t, slot: i, laneName: lane.name, role: lane.role }
 })
 const laneRows = lanes.map(l => ({ ...l, tasks: placed.filter(t => t.laneId === l.id) }))
-
-const current = computed(() => {
-  const step = Number($clicks.value ?? 0)
-  if (step <= 0) return null
-  return placed[Math.min(step, placed.length) - 1]
-})
+const final = placed[placed.length - 1]
 </script>
 
 <style scoped>
@@ -119,7 +105,7 @@ const current = computed(() => {
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: 34px 48px 30px;
+  padding: 28px 26px 24px;
   background: #161c21;
   color: var(--fg);
   overflow: hidden;
@@ -132,12 +118,12 @@ const current = computed(() => {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  padding-bottom: 14px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
 .gf-eyebrow {
-  font: 600 0.56rem/1 var(--font-mono);
-  letter-spacing: 0.16em;
+  font: 600 0.65rem/1.1 var(--font-mono);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -146,13 +132,13 @@ const current = computed(() => {
   align-items: baseline;
   gap: 6px;
   margin: 8px 0 0;
-  font: 700 1.9rem/1.04 var(--font-display);
+  font: 700 2.05rem/1.04 var(--font-display);
   letter-spacing: -0.04em;
 }
 .gf-title span { color: var(--accent); }
 .gf-title em {
   font-style: normal;
-  font-size: 1rem;
+  font-size: 1.1rem;
   color: #b9c1c6;
 }
 
@@ -164,38 +150,35 @@ const current = computed(() => {
   min-width: 250px;
   padding-left: 16px;
   border-left: 1px solid var(--line);
-  opacity: 0.5;
-  transition: opacity 0.2s ease;
 }
-.gf-now.on { opacity: 1; }
 .gf-now-no {
   display: flex;
   align-items: baseline;
   gap: 3px;
 }
 .gf-now-no b {
-  font: 700 2.1rem/0.9 var(--font-mono);
+  font: 700 2.2rem/0.9 var(--font-mono);
   letter-spacing: -0.04em;
   color: var(--accent);
 }
 .gf-now-no i {
-  font: 500 0.6rem/1 var(--font-mono);
+  font: 500 0.65rem/1 var(--font-mono);
   font-style: normal;
   letter-spacing: 0.08em;
   color: var(--fg-dim);
 }
 .gf-now-copy p {
   margin: 0;
-  font: 700 0.92rem/1.25 var(--font-display);
+  font: 700 1rem/1.25 var(--font-display);
   letter-spacing: -0.01em;
   color: var(--fg);
 }
 .gf-now-copy em {
   display: block;
-  margin-top: 4px;
-  font: 500 0.5rem/1 var(--font-mono);
+  margin-top: 5px;
+  font: 500 0.78rem/1 var(--font-mono);
   font-style: normal;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.04em;
   color: var(--fg-dim);
 }
 
@@ -203,13 +186,13 @@ const current = computed(() => {
 .gf-axis {
   flex: none;
   display: grid;
-  grid-template-columns: 92px 1fr;
-  height: 22px;
+  grid-template-columns: 104px 1fr;
+  height: 26px;
   align-items: end;
 }
 .gf-axis-key {
-  padding: 0 0 4px 10px;
-  font: 500 0.4rem/1 var(--font-mono);
+  padding: 0 0 5px 10px;
+  font: 500 0.65rem/1 var(--font-mono);
   letter-spacing: 0.12em;
   color: #5e6a73;
 }
@@ -218,8 +201,8 @@ const current = computed(() => {
   position: absolute;
   bottom: 5px;
   transform: translateX(-50%);
-  font: 500 0.42rem/1 var(--font-mono);
-  color: #56626a;
+  font: 500 0.65rem/1 var(--font-mono);
+  color: #66727a;
 }
 
 /* ---------- lanes ---------- */
@@ -234,7 +217,7 @@ const current = computed(() => {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 92px 1fr;
+  grid-template-columns: 104px 1fr;
   border-top: 1px solid var(--line);
 }
 .gf-lane-label {
@@ -242,8 +225,8 @@ const current = computed(() => {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 3px;
-  padding-left: 12px;
+  gap: 4px;
+  padding-left: 10px;
   border-right: 1px solid var(--line);
 }
 .gf-lane-label::before {
@@ -256,24 +239,22 @@ const current = computed(() => {
   background: var(--lane);
 }
 .gf-lane-no {
-  font: 700 0.42rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.1em;
   color: #737f87;
 }
 .gf-lane-label b {
-  font: 700 0.76rem/1.1 var(--font-body);
+  font: 700 1rem/1.1 var(--font-body);
   color: var(--fg);
   white-space: nowrap;
-  transition: color 0.2s ease;
 }
 .gf-lane-label em {
-  font: 500 0.4rem/1.1 var(--font-mono);
+  font: 500 0.78rem/1.15 var(--font-mono);
   font-style: normal;
-  letter-spacing: 0.06em;
-  color: #6f7b82;
+  letter-spacing: 0.02em;
+  color: #8b979f;
   white-space: nowrap;
 }
-.gf-lane.on .gf-lane-label b { color: var(--accent); }
 
 .gf-track {
   position: relative;
@@ -292,37 +273,34 @@ const current = computed(() => {
 .gf-bar {
   position: absolute;
   top: 50%;
-  height: 78%;
-  min-height: 56px;
+  height: 82%;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2px;
-  padding: 4px 6px;
+  gap: 3px;
+  padding: 4px 4px;
   background: var(--lane);
   color: var(--lane-ink);
   border: 1px solid rgba(0, 0, 0, 0.24);
   overflow: hidden;
   z-index: 2;
-  transition: opacity 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 .gf-bar-no {
-  font: 700 0.66rem/1 var(--font-mono);
-  letter-spacing: 0.06em;
-  opacity: 0.72;
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  opacity: 0.78;
 }
 .gf-bar-name {
-  font: 600 0.78rem/1.22 var(--font-body);
+  font: 600 0.8rem/1.22 var(--font-body);
+  text-wrap: balance;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.gf-bar.dim { opacity: 0.28; }
-.gf-bar.on {
+.gf-bar.end {
   z-index: 3;
-  transform: translateY(-50%) scale(1.05);
-  box-shadow: 0 0 0 2px var(--accent), 0 10px 26px rgba(255, 90, 31, 0.34);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 </style>
