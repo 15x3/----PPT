@@ -2,14 +2,10 @@
   <div class="gr-edge" :class="{ 'is-active': isActive }" :data-active="active">
     <header class="gr-edge-head">
       <div>
-        <div class="gr-eyebrow">EDGE COMPUTING / FIRE EARLY-WARNING</div>
+        <div class="gr-eyebrow">SYSTEM FLOW / FIVE STEPS</div>
         <h1 class="gr-edge-title">
-          边缘算力检测<span class="gr-edge-dot">·</span><em>巡检与救援一体</em>
+          系统运行流程<span class="gr-edge-dot">·</span><em>从巡检到看板</em>
         </h1>
-      </div>
-      <div class="gr-edge-gate">
-        <span class="gr-edge-gate-k">PATROL + RESCUE / ONE DOG</span>
-        <p>摄像头常态防控，危险时机器狗代替人员进入火场</p>
       </div>
     </header>
 
@@ -17,11 +13,11 @@
       <section class="gr-edge-view">
         <div class="gr-edge-frame">
           <svg class="gr-edge-scene" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="640" height="360" fill="#0b0f12" />
-            <path d="M0 128 H640" stroke="#253037" />
-            <path d="M0 96 H640" stroke="#161d22" />
+            <rect width="640" height="360" fill="#161e24" />
+            <path d="M0 128 H640" stroke="#2d3a43" />
+            <path d="M0 96 H640" stroke="#1f2931" />
 
-            <g stroke="#1a2228" stroke-width="1">
+            <g stroke="#232d36" stroke-width="1">
               <path d="M320 128 L-120 360" />
               <path d="M320 128 L40 360" />
               <path d="M320 128 L200 360" />
@@ -34,41 +30,41 @@
               <path d="M0 292 H640" />
             </g>
 
-            <g fill="#12191e" stroke="#283239">
+            <g fill="#1b262d" stroke="#303c45">
               <rect x="0" y="64" width="132" height="104" />
               <rect x="16" y="88" width="46" height="74" />
               <rect x="80" y="78" width="22" height="92" />
               <rect x="112" y="94" width="18" height="58" />
             </g>
-            <g stroke="#334048" fill="none">
+            <g stroke="#3b4a54" fill="none">
               <path d="M52 64 V40 H92 V78" />
               <path d="M102 78 V50 H126" />
             </g>
 
-            <g fill="#10171c" stroke="#2a353c">
+            <g fill="#19242c" stroke="#323f48">
               <rect x="492" y="58" width="148" height="118" />
               <rect x="520" y="78" width="52" height="98" />
               <rect x="586" y="68" width="34" height="108" />
             </g>
-            <g stroke="#334048" fill="none">
+            <g stroke="#3b4a54" fill="none">
               <path d="M546 78 V46 H600 V68" />
               <path d="M512 108 H492" />
             </g>
 
-            <g fill="#202b31">
+            <g fill="#28363d">
               <rect x="16" y="150" width="46" height="6" />
               <rect x="112" y="140" width="18" height="6" />
               <rect x="520" y="162" width="52" height="5" />
             </g>
 
-            <g fill="#172127" stroke="#2d383f">
+            <g fill="#1f2d35" stroke="#35424b">
               <rect x="96" y="276" width="76" height="28" />
               <rect x="166" y="268" width="22" height="20" />
               <path d="M108 304 V330 M124 304 V332 M152 304 V330 M164 304 V332" fill="none" />
               <path d="M172 270 L184 262" fill="none" />
             </g>
 
-            <g fill="#8b959c" opacity="0.08">
+            <g fill="#95a0a8" opacity="0.08">
               <path d="M448 214 L438 170 L458 186 L470 138 L486 184 L502 158 L510 208 Z" />
               <path d="M430 220 L444 198 L462 214 L476 188 L492 214 L506 200 L514 226 Z" opacity="0.7" />
             </g>
@@ -78,7 +74,7 @@
               <path d="M462 294 L470 260 L480 274 L488 242 L498 282 L504 294 L494 308 L470 308 Z" opacity="0.5" />
             </g>
 
-            <g stroke="#2a1a12" opacity="0.5">
+            <g stroke="#372218" opacity="0.5">
               <path d="M430 320 H530" />
               <path d="M420 336 H544" />
             </g>
@@ -92,8 +88,8 @@
           <div class="gr-edge-box gr-edge-box-fire">
             <span><i />FIRE <b>0.93</b></span>
           </div>
-          <div class="gr-edge-box gr-edge-box-smoke">
-            <span><i />SMOKE <b>0.81</b></span>
+          <div class="gr-edge-box gr-edge-box-next">
+            <span>待扩展：烟雾 / 人员入侵</span>
           </div>
 
           <div class="gr-edge-scan" />
@@ -110,14 +106,14 @@
         </div>
 
         <div class="gr-edge-caption">
-          边缘算力就地推理，检测框与置信度随视频流一起回传
+          国产 RDK 在本地运行 YOLO，识别火焰目标
         </div>
       </section>
 
       <section class="gr-edge-chain">
         <div class="gr-edge-chain-head">
-          <span class="gr-eyebrow">一条视频流的边缘路径</span>
-          <span class="gr-edge-step">{{ String(lit).padStart(2, '0') }} / 04</span>
+          <span class="gr-eyebrow">一次完整的工作循环</span>
+          <span class="gr-edge-step">{{ String(lit).padStart(2, '0') }} / 05</span>
         </div>
 
         <div class="gr-edge-nodes">
@@ -140,9 +136,6 @@
           </div>
         </div>
 
-        <div class="gr-edge-chain-foot">
-          <i />画面不出厂区即可得结论
-        </div>
       </section>
     </div>
   </div>
@@ -155,28 +148,33 @@ import { useIsSlideActive } from '@slidev/client'
 const props = defineProps({ active: { type: Number, default: 0 } })
 const isActive = useIsSlideActive()
 
-const lit = computed(() => Math.min(props.active + 2, 4))
+const lit = computed(() => Math.min(props.active + 1, 5))
 
 const nodes = [
   {
-    cn: '厂区摄像头 + 机器狗',
-    en: 'CAMERA / DUAL VIEW',
-    desc: '摄像头守住常态防控，机器狗补上移动巡检视角',
+    cn: '启动机器狗',
+    en: 'BOOT / PATROL',
+    desc: '运动控制模块驱动机器狗执行巡检任务',
   },
   {
-    cn: 'ROS2 视频流',
-    en: 'ROS2 / VIDEO STREAM',
-    desc: '厂区与机器狗两路画面，统一进入 ROS2 视频流',
+    cn: '摄像头采集',
+    en: 'CAMERA / STREAM',
+    desc: '国产 RDK 本地运行 YOLO，识别火焰目标',
   },
   {
-    cn: '边缘算力逐帧推理',
-    en: 'RDK / FRAME INFERENCE',
-    desc: 'RDK 边缘算力板承载自训练模型，画面不出厂区',
+    cn: 'SLAM 建图',
+    en: 'SLAM / LOCAL MAP',
+    desc: '构建巡检区域地图，整理巡检状态信息',
   },
   {
-    cn: 'YOLO 火焰检测',
-    en: 'YOLOv26 / STREAM OUT',
-    desc: '检测框 + 置信度回传；危险时机械狗代替人员进入火场',
+    cn: '局域网传输',
+    en: 'LAN / NO INTERNET',
+    desc: '结果、地图与状态数据不依赖外部互联网',
+  },
+  {
+    cn: '看板展示',
+    en: 'DASHBOARD / VIEW',
+    desc: '集中呈现信息，结合现场画面调整后续巡检',
   },
 ]
 </script>
@@ -186,7 +184,7 @@ const nodes = [
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 16px 56px 14px;
+  padding: 12px 56px 10px;
 }
 
 .gr-edge-head {
@@ -228,14 +226,14 @@ const nodes = [
 }
 
 .gr-edge-gate-k {
-  font: 700 0.55rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.16em;
   color: var(--accent);
 }
 
 .gr-edge-gate p {
   margin: 7px 0 0;
-  font: 600 0.7rem/1.35 var(--font-body);
+  font: 600 0.78rem/1.35 var(--font-body);
   color: var(--fg);
 }
 
@@ -256,8 +254,8 @@ const nodes = [
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #0b0f12;
-  border: 1px solid #303a41;
+  background: #161e24;
+  border: 1px solid #39444d;
   box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.42);
 }
 
@@ -275,7 +273,7 @@ const nodes = [
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font: 600 0.46rem/1 var(--font-mono);
+  font: 600 0.65rem/1 var(--font-mono);
   letter-spacing: 0.12em;
   color: #b7c0c5;
 }
@@ -317,8 +315,8 @@ const nodes = [
   gap: 4px;
   padding: 2px 4px;
   background: var(--accent);
-  color: #08090a;
-  font: 700 0.46rem/1 var(--font-mono);
+  color: #15171a;
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
@@ -326,7 +324,7 @@ const nodes = [
 .gr-edge-box span i {
   width: 3px;
   height: 3px;
-  background: #08090a;
+  background: #15171a;
 }
 
 .gr-edge-box span b {
@@ -340,17 +338,31 @@ const nodes = [
   height: 34%;
 }
 
-.gr-edge-box-smoke {
+.gr-edge-box-next {
   left: 66%;
   top: 35%;
   width: 18%;
   height: 18%;
+  border: 1.5px dashed var(--fg-dim);
+  background: rgba(7, 9, 10, 0.28);
+}
+
+/* planned categories: secondary colour, dashed, never as loud as the live FIRE box */
+.gr-edge-box.gr-edge-box-next span {
+  left: 50%;
+  top: auto;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%);
+  padding: 2px 5px;
+  background: rgba(7, 9, 10, 0.8);
+  border: 1px dashed var(--fg-dim);
+  color: #b9c1c6;
+  font: 500 0.78rem/1 var(--font-body);
+  letter-spacing: 0;
 }
 
 .gr-edge-box-fire::before,
-.gr-edge-box-fire::after,
-.gr-edge-box-smoke::before,
-.gr-edge-box-smoke::after {
+.gr-edge-box-fire::after {
   content: '';
   position: absolute;
   width: 8px;
@@ -369,20 +381,6 @@ const nodes = [
   right: -1px;
   bottom: -1px;
   border-right: 1px solid;
-  border-bottom: 1px solid;
-}
-
-.gr-edge-box-smoke::before {
-  right: -1px;
-  top: -1px;
-  border-right: 1px solid;
-  border-top: 1px solid;
-}
-
-.gr-edge-box-smoke::after {
-  left: -1px;
-  bottom: -1px;
-  border-left: 1px solid;
   border-bottom: 1px solid;
 }
 
@@ -455,7 +453,7 @@ const nodes = [
   margin-top: 12px;
   padding-left: 10px;
   border-left: 2px solid var(--accent);
-  font: 500 0.68rem/1.45 var(--font-mono);
+  font: 500 0.78rem/1.45 var(--font-mono);
   letter-spacing: 0.02em;
   color: var(--fg-dim);
 }
@@ -470,12 +468,12 @@ const nodes = [
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 8px;
+  padding-bottom: 4px;
   border-bottom: 1px solid var(--line);
 }
 
 .gr-edge-step {
-  font: 700 0.52rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.12em;
   color: var(--accent);
 }
@@ -492,14 +490,14 @@ const nodes = [
   top: 16px;
   bottom: 16px;
   width: 1px;
-  background: #2c353c;
+  background: #353f48;
 }
 
 .gr-edge-node {
   position: relative;
   display: grid;
   grid-template-columns: 1fr;
-  padding: 9px 0 9px 30px;
+  padding: 2px 0 2px 30px;
   border-bottom: 1px solid var(--line);
   opacity: 0.42;
   transition: opacity 0.22s ease, background 0.22s ease;
@@ -520,8 +518,8 @@ const nodes = [
   width: 9px;
   height: 9px;
   transform: translateY(-50%);
-  background: #0e1114;
-  border: 1px solid #4b565e;
+  background: #1a2025;
+  border: 1px solid #535f68;
 }
 
 .gr-edge-node.on .gr-edge-node-dot {
@@ -542,9 +540,9 @@ const nodes = [
 }
 
 .gr-edge-node-no {
-  font: 700 0.5rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.1em;
-  color: #667178;
+  color: #6f7b82;
 }
 
 .gr-edge-node.on .gr-edge-node-no {
@@ -552,20 +550,20 @@ const nodes = [
 }
 
 .gr-edge-node-en {
-  font: 500 0.44rem/1 var(--font-mono);
+  font: 500 0.65rem/1 var(--font-mono);
   letter-spacing: 0.12em;
-  color: #5d686f;
+  color: #657179;
 }
 
 .gr-edge-node-title {
-  margin-top: 4px;
-  font: 700 0.82rem/1.15 var(--font-body);
+  margin-top: 2px;
+  font: 700 0.9rem/1.15 var(--font-body);
   color: var(--fg);
 }
 
 .gr-edge-node p {
-  margin: 4px 0 0;
-  font: 500 0.67rem/1.35 var(--font-body);
+  margin: 2px 0 0;
+  font: 500 0.78rem/1.25 var(--font-body);
   color: var(--fg-dim);
 }
 
@@ -573,10 +571,10 @@ const nodes = [
   display: flex;
   align-items: center;
   gap: 7px;
-  padding-top: 8px;
-  font: 500 0.48rem/1 var(--font-mono);
-  letter-spacing: 0.1em;
-  color: #5e696f;
+  padding-top: 5px;
+  font: 500 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: #677379;
 }
 
 .gr-edge-chain-foot i {
@@ -597,7 +595,7 @@ const nodes = [
   animation-delay: 520ms;
 }
 
-.gr-edge.is-active .gr-edge-box-smoke {
+.gr-edge.is-active .gr-edge-box-next {
   animation-delay: 620ms;
 }
 

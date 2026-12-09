@@ -2,7 +2,6 @@
 layout: gr
 chrome: true
 kicker: '07 / 07 · 成果总结'
-meta: 'NEXT / THREE STEPS'
 clicks: 2
 ---
 

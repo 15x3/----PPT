@@ -17,7 +17,7 @@ chrome: false
 <GrCover />
 
 <!--
-尊敬的各位评委老师，大家好！我们是x号参赛团队。我们带来的项目是《侦火驰援——基于多模态火灾救助机器狗》
+尊敬的各位评委老师，大家好！我们是侦火驰援参赛团队。我们带来的项目是《侦火驰援——基于多模态火灾救助机器狗》
 -->
 
 ---
@@ -50,6 +50,14 @@ src: ./pages/07c-fieldwork.md
 
 ---
 src: ./pages/09-pains.md
+---
+
+---
+src: ./pages/09c-policy.md
+---
+
+---
+src: ./pages/09d-need.md
 ---
 
 ---
@@ -113,15 +121,11 @@ src: ./pages/28-dash.md
 ---
 
 ---
-src: ./pages/30-mujoco.md
----
-
----
 src: ./pages/32-board.md
 ---
 
 ---
-src: ./pages/33-sim2real.md
+src: ./pages/30-mujoco.md
 ---
 
 ---
@@ -129,7 +133,19 @@ src: ./pages/34-stream.md
 ---
 
 ---
+src: ./pages/33-sim2real.md
+---
+
+---
+src: ./pages/34b-detect.md
+---
+
+---
 src: ./pages/35-chain.md
+---
+
+---
+src: ./pages/33b-pitfalls.md
 ---
 
 ---
@@ -157,6 +173,10 @@ src: ./pages/41-score.md
 ---
 
 ---
+src: ./pages/40b-compare.md
+---
+
+---
 src: ./pages/42-answer.md
 ---
 
@@ -165,7 +185,7 @@ src: ./pages/43-future.md
 ---
 
 ---
-src: ./pages/44-craft.md
+src: ./pages/44-teaching.md
 ---
 
 ---
@@ -178,4 +198,12 @@ src: ./pages/99-end.md
 
 ---
 src: ./pages/99-gantt-focus.md
+---
+
+---
+src: ./pages/99-parallel.md
+---
+
+---
+src: ./pages/99-wallpaper.md
 ---

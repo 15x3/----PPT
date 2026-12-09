@@ -1,14 +1,7 @@
 <template>
   <div class="gr-urdf" :class="{ 'is-active': isActive }" :data-field="active">
     <header class="gr-urdf-head">
-      <div>
-        <div class="gr-eyebrow">TASK 02 / URDF MODEL</div>
-        <h2 class="gr-urdf-title">左前腿第二自由度关节<span class="gr-dot">.</span></h2>
-      </div>
-      <div class="gr-urdf-head-r">
-        <span>七个字段，各司其职</span>
-        <i />
-      </div>
+      <h2 class="gr-urdf-title"><span class="gr-task-no">任务二</span> · 腿部运动建模<span class="gr-task-dot">.</span></h2>
     </header>
 
     <div class="gr-urdf-grid">
@@ -78,10 +71,6 @@
         <div class="gr-col-cap">URDF / JOINT DEFINITION</div>
         <div class="gr-urdf-codebody">
           <GrCode :code="lines" file="lf_leg.urdf" meta="TASK 02 · URDF" />
-          <div class="gr-urdf-note">
-            <span class="gr-urdf-notek">LF / JOINT 02</span>
-            <p>八关节共用一份参数定义，位置、限位与出力全部可追溯</p>
-          </div>
         </div>
       </section>
 
@@ -124,10 +113,10 @@ const lines = [
 const fields = [
   { k: 'name / type', v: '关节命名与转动关节类型' },
   { k: 'origin', v: '零位时相对父部件的平移与旋转' },
-  { k: 'parent / child', v: '连接方向：底座与挂在底座上的一段' },
+  { k: 'parent / child', v: '连接方向：底座与其上的一段' },
   { k: 'axis', v: '绕自身 X 轴转动，不前后上下偏' },
-  { k: 'limit', v: 'lower -2 / upper 2，约正负 115 度' },
-  { k: 'effort', v: '电机最大出力，引用 ${motor_torque}' },
+  { k: 'limit', v: 'lower -2 / upper 2 · ±115°' },
+  { k: 'effort', v: '最大出力，引用 ${motor_torque}' },
   { k: 'velocity', v: '最快转速，引用 ${motor_vec}' },
 ]
 </script>
@@ -142,59 +131,37 @@ const fields = [
   flex-direction: column;
 }
 
-/* ---------- head ---------- */
+/* ---------- head (spec: task-head, 任务二 in accent) ---------- */
 .gr-urdf-head {
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
-  gap: 28px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
 }
 .gr-urdf-title {
-  margin: 5px 0 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.5rem;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  margin: 6px 0 0;
+  font: 700 1.72rem/1.06 var(--font-display);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
-.gr-dot { color: var(--accent); }
-.gr-urdf-head-r {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 5px;
-  padding-bottom: 1px;
-}
-.gr-urdf-head-r span {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.9rem;
-  letter-spacing: -0.01em;
-  color: var(--fg);
-}
-.gr-urdf-head-r i {
-  width: 26px;
-  height: 2px;
-  background: var(--accent);
-}
+.gr-task-no,
+.gr-task-dot { color: var(--accent); }
 
-/* ---------- grid ---------- */
+/* ---------- grid: schematic / code / meaning panel ---------- */
 .gr-urdf-grid {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 200px 380px 1fr;
+  grid-template-columns: 190px 400px minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
-  gap: 18px;
+  gap: 14px;
   padding-top: 9px;
 }
 .gr-col-cap {
   height: 12px;
   margin-bottom: 6px;
-  font: 700 0.54rem/1 var(--font-mono);
-  letter-spacing: 0.16em;
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
   color: var(--fg-dim);
   white-space: nowrap;
 }
@@ -208,8 +175,8 @@ const fields = [
 }
 .gr-joint-svg {
   display: block;
-  width: 200px;
-  height: 292px;
+  width: 100%;
+  height: auto;
   overflow: visible;
 }
 .gr-joint-foot {
@@ -218,8 +185,8 @@ const fields = [
   margin-top: auto;
   padding-top: 7px;
   border-top: 1px solid var(--line);
-  font: 500 0.46rem/1 var(--font-mono);
-  letter-spacing: 0.12em;
+  font: 500 0.65rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.34);
 }
 .gr-j-seg {
@@ -231,11 +198,11 @@ const fields = [
 
 .gr-j-tx {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 14px;
   letter-spacing: 0.02em;
-  fill: #77828a;
+  fill: #818c95;
 }
-.gr-j-tiny { font-size: 8.5px; }
+.gr-j-tiny { font-size: 14px; }
 .gr-j-name,
 .gr-j-link,
 .gr-j-axis,
@@ -251,15 +218,15 @@ const fields = [
 }
 
 .gr-j-knee {
-  fill: #07090a;
+  fill: #12171a;
   stroke: #cfd6da;
   stroke-width: 2;
   transition: stroke 0.22s ease;
 }
 .gr-j-axis circle,
 .gr-j-axis line {
-  fill: #77828a;
-  stroke: #77828a;
+  fill: #818c95;
+  stroke: #818c95;
   stroke-width: 1;
   transition: fill 0.22s ease, stroke 0.22s ease;
 }
@@ -271,7 +238,7 @@ const fields = [
 
 .gr-j-origin line,
 .gr-j-origin rect {
-  stroke: #46525b;
+  stroke: #4e5b65;
   stroke-width: 1;
   fill: none;
   opacity: 0.75;
@@ -285,7 +252,7 @@ const fields = [
 .gr-j-origin.lit .gr-j-tx { fill: var(--accent); }
 
 .gr-j-limit path {
-  stroke: #46525b;
+  stroke: #4e5b65;
   stroke-width: 1;
   transition: stroke 0.22s ease;
 }
@@ -293,12 +260,12 @@ const fields = [
 
 .gr-j-motor rect {
   fill: none;
-  stroke: #46525b;
+  stroke: #4e5b65;
   stroke-width: 1;
   transition: stroke 0.22s ease;
 }
 .gr-j-motor line {
-  stroke: #46525b;
+  stroke: #4e5b65;
   stroke-width: 1;
   transition: stroke 0.22s ease;
 }
@@ -323,24 +290,6 @@ const fields = [
 .gr-urdf-codebody {
   margin: auto 0;
 }
-.gr-urdf-note {
-  margin-top: 12px;
-  padding-top: 9px;
-  border-top: 1px solid var(--line);
-}
-.gr-urdf-notek {
-  display: block;
-  margin-bottom: 5px;
-  font: 700 0.46rem/1 var(--font-mono);
-  letter-spacing: 0.18em;
-  color: rgba(255, 255, 255, 0.3);
-}
-.gr-urdf-note p {
-  margin: 0;
-  font: 500 0.62rem/1.55 var(--font-mono);
-  letter-spacing: 0.02em;
-  color: var(--fg-dim);
-}
 
 /* highlight the matching code line while a field is being explained */
 .gr-urdf[data-field='0'] :deep(.gr-code-line:nth-child(1)),
@@ -356,7 +305,7 @@ const fields = [
   box-shadow: inset 2px 0 0 var(--accent);
 }
 
-/* ---------- fields ---------- */
+/* ---------- fields: fixed-height rows, key above value ---------- */
 .gr-fields {
   display: flex;
   flex-direction: column;
@@ -364,37 +313,44 @@ const fields = [
   min-height: 0;
   overflow: hidden;
   border-left: 1px solid var(--line);
-  padding-left: 18px;
+  padding-left: 14px;
 }
 .gr-field {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 3px;
-  flex: 1;
-  min-height: 0;
+  gap: 4px;
+  flex: 0 0 44px;
+  height: 44px;
+  box-sizing: border-box;
   overflow: hidden;
-  padding: 5px 8px;
+  padding: 0 7px 0 9px;
   border-top: 1px solid var(--line);
   border-left: 2px solid transparent;
-  opacity: 0.42;
+  opacity: 0.55;
   transition: opacity 0.22s ease, border-color 0.22s ease, background 0.22s ease;
 }
-.gr-field.on { opacity: 0.72; }
+.gr-field.on { opacity: 0.82; }
 .gr-field.cur {
   opacity: 1;
   border-left-color: var(--accent);
   background: linear-gradient(90deg, rgba(255, 90, 31, 0.11), transparent 72%);
 }
 .gr-field-k {
-  font: 700 0.52rem/1.2 var(--font-mono);
+  font: 700 0.65rem/1.3 var(--font-mono);
   letter-spacing: 0.06em;
   color: var(--fg-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .gr-field.cur .gr-field-k { color: var(--accent); }
 .gr-field-v {
-  font: 500 0.7rem/1.35 var(--font-body);
+  font: 500 0.78rem/1.32 var(--font-body);
   color: var(--fg-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .gr-field.cur .gr-field-v { color: var(--fg); }
 
@@ -430,7 +386,7 @@ const fields = [
     transform: none !important;
     clip-path: none !important;
   }
-  .gr-field { opacity: 0.8 !important; }
+  .gr-field { opacity: 0.85 !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gr-urdf-head,

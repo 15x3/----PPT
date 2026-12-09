@@ -28,20 +28,20 @@ const isActive = useIsSlideActive()
 
 const members = [
   {
-    name: '主讲人兼\n机械狗算法工程师',
-    role: 'DOG ALGORITHM ENGINEER',
+    name: '主讲人兼\n项目经理',
+    role: 'PROJECT MANAGER',
   },
   {
     name: '强化学习训练工程师',
     role: 'RL ALGORITHM ENGINEER',
   },
   {
-    name: '人工智能模型训练师',
-    role: 'AI MODEL TRAINER',
+    name: '人工智能训练师',
+    role: 'AI TRAINER',
   },
   {
-    name: '项目集成管理工程师',
-    role: 'INTEGRATION ENGINEER',
+    name: '系统集成项目\n管理工程师',
+    role: 'SYSTEM INTEGRATION PM',
   },
 ]
 </script>

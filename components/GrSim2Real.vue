@@ -6,8 +6,8 @@
   >
     <header class="gr-sim-head">
       <div>
-        <div class="gr-eyebrow">TASK 09 / SIM2REAL</div>
-        <h2 class="gr-sim-title">任务九 · Sim to Real 实机测试与修正<span>.</span></h2>
+        <div class="gr-eyebrow">TASK 10 / SIM2REAL</div>
+        <h2 class="gr-sim-title"><span class="gr-task-no">任务十</span> · 实机测试与修正<span class="gr-task-dot">.</span></h2>
       </div>
       <div class="gr-sim-spec">
         <span>FEEDBACK PARAMS</span>
@@ -23,18 +23,9 @@
         :style="{ '--i': i }"
       >
         <div class="gr-metric-top">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" aria-hidden="true">
-            <template v-if="m.icon === 'stand'">
-              <rect x="12.5" y="3.5" width="7" height="7" />
-              <path d="M16 10.5V19M16 19l-5 8M16 19l5 8M7 27h18" />
-              <path d="M9 13h3M20 13h3" opacity=".45" />
-            </template>
-            <template v-else-if="m.icon === 'squat'">
-              <rect x="5" y="7" width="7" height="6" />
-              <path d="M12 10h7v6l7 6M19 16h7M7 27h18M9 17v10M23 22v5" />
-              <path d="M5 20h4" opacity=".45" />
-            </template>
-            <template v-else-if="m.icon === 'forward'">
+          <span v-if="m.ph" class="gr-metric-ph" aria-hidden="true" />
+          <svg v-else viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" aria-hidden="true">
+            <template v-if="m.icon === 'forward'">
               <path d="M9 4v24" stroke-dasharray="2 3" opacity=".45" />
               <rect x="12" y="5" width="6" height="6" />
               <path d="M15 11l6 16M21 27h6M24 7h5m-2.5-2.5L29 7l-2.5 2.5" />
@@ -116,6 +107,7 @@ interface Metric {
   cn: string
   desc: string
   icon: string
+  ph?: boolean
 }
 
 interface Step {
@@ -124,8 +116,8 @@ interface Step {
 }
 
 const metrics: Metric[] = [
-  { cn: '站立', desc: '机身水平 / 静态抖动', icon: 'stand' },
-  { cn: '蹲下', desc: '关节行程余量', icon: 'squat' },
+  { cn: '站立', desc: '机身水平 / 静态抖动', icon: 'stand', ph: true },
+  { cn: '蹲下', desc: '关节行程余量', icon: 'squat', ph: true },
   { cn: '前倾', desc: '重心纵向控制', icon: 'forward' },
   { cn: '后仰', desc: '俯仰平滑 / 四足离地', icon: 'back' },
   { cn: '行走', desc: '直线度与滑步量', icon: 'walk' },
@@ -134,7 +126,7 @@ const metrics: Metric[] = [
 const steps: Step[] = [
   { cn: '仿真验证', desc: '步态在 MuJoCo 中通过' },
   { cn: '实机测量', desc: '五项功能量到实数' },
-  { cn: '参数回填', desc: '零位 / 增益 / 摩擦 / 限位' },
+  { cn: '参数回填', desc: '四项参数逐项写回' },
 ]
 
 const isActive = useIsSlideActive()
@@ -161,8 +153,8 @@ const isActive = useIsSlideActive()
 }
 .gr-sim-title {
   margin: 3px 0 0;
-  font: 700 1.95rem/1 var(--font-display);
-  letter-spacing: -0.035em;
+  font: 700 1.72rem/1.06 var(--font-display);
+  letter-spacing: -0.03em;
 }
 .gr-sim-title span { color: var(--accent); }
 .gr-sim-spec {
@@ -174,12 +166,12 @@ const isActive = useIsSlideActive()
   white-space: nowrap;
 }
 .gr-sim-spec span {
-  font: 700 0.58rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.18em;
   color: var(--fg-dim);
 }
 .gr-sim-spec strong {
-  font: 700 0.72rem/1.2 var(--font-mono);
+  font: 700 0.78rem/1.2 var(--font-mono);
   letter-spacing: 0.04em;
   color: var(--fg);
 }
@@ -190,7 +182,7 @@ const isActive = useIsSlideActive()
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   border: 1px solid var(--line);
-  background: #0b0e10;
+  background: #171e22;
   overflow: hidden;
 }
 .gr-sim-metrics::after {
@@ -244,8 +236,20 @@ const isActive = useIsSlideActive()
   height: 26px;
   display: block;
 }
+.gr-metric-ph {
+  display: block;
+  width: 26px;
+  height: 26px;
+  box-sizing: border-box;
+  border: 1px dashed rgba(255, 255, 255, 0.24);
+  background:
+    linear-gradient(135deg,
+      transparent calc(50% - 0.5px),
+      rgba(255, 255, 255, 0.12) 50%,
+      transparent calc(50% + 0.5px));
+}
 .gr-metric-no {
-  font: 700 0.58rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.12em;
   color: rgba(255, 255, 255, 0.28);
 }
@@ -299,7 +303,7 @@ const isActive = useIsSlideActive()
   vertical-align: 1px;
 }
 .gr-loop-note {
-  font: 600 0.58rem/1 var(--font-mono);
+  font: 600 0.65rem/1 var(--font-mono);
   letter-spacing: 0.16em;
   color: var(--fg-dim);
 }
@@ -319,14 +323,14 @@ const isActive = useIsSlideActive()
   align-items: center;
   padding: 11px 13px;
   border: 1px solid var(--line);
-  background: #0b0e10;
+  background: #171e22;
   opacity: 0.5;
   transition: opacity 0.3s ease, border-color 0.3s ease, background 0.3s ease;
 }
 .gr-step.on {
   opacity: 1;
   border-color: rgba(255, 90, 31, 0.62);
-  background: #100d0b;
+  background: #221c17;
 }
 .gr-step::after {
   content: '';
@@ -412,8 +416,8 @@ const isActive = useIsSlideActive()
   position: absolute;
   right: 62px;
   top: 3px;
-  font: 700 0.58rem/1 var(--font-mono);
-  letter-spacing: 0.16em;
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
   color: rgba(139, 149, 156, 0.55);
   transition: color 0.25s ease;
 }
@@ -426,8 +430,8 @@ const isActive = useIsSlideActive()
   gap: 9px;
   padding-top: 6px;
   border-top: 1px solid var(--line);
-  font: 500 0.66rem/1.2 var(--font-mono);
-  letter-spacing: 0.04em;
+  font: 500 0.78rem/1.2 var(--font-mono);
+  letter-spacing: 0.02em;
   color: var(--fg-dim);
   white-space: nowrap;
   overflow: hidden;
@@ -460,4 +464,7 @@ const isActive = useIsSlideActive()
     animation: none !important;
   }
 }
+
+.gr-task-no,
+.gr-task-dot { color: var(--accent); }
 </style>

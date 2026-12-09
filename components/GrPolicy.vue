@@ -160,8 +160,8 @@ const { $page } = useSlideContext()
   display: flex;
   flex-direction: column;
   padding: 22px 26px 18px;
-  background: #0b0e10;
-  border: 1px solid #39444b;
+  background: #171e22;
+  border: 1px solid #414d55;
   border-left: 3px solid var(--accent);
   overflow: hidden;
 }
@@ -216,7 +216,7 @@ const { $page } = useSlideContext()
 .gr-policy-cite span {
   font: 500 0.46rem/1 var(--font-mono);
   letter-spacing: 0.12em;
-  color: #59646b;
+  color: #616d75;
   white-space: nowrap;
 }
 
@@ -231,7 +231,7 @@ const { $page } = useSlideContext()
 .gr-policy-mini {
   margin: 0;
   padding: 12px 14px 10px;
-  background: #0e1114;
+  background: #1a2025;
   border: 1px solid var(--line);
   border-top: 3px solid var(--accent);
 }
@@ -270,7 +270,7 @@ const { $page } = useSlideContext()
   flex: 1;
   min-height: 0;
   padding: 9px 12px;
-  background: #0b0d0f;
+  background: #181c21;
   border: 1px solid var(--line);
   overflow: hidden;
 }
@@ -322,7 +322,7 @@ const { $page } = useSlideContext()
 .gr-policy-chain em {
   font-style: normal;
   padding: 4px 5px 3px;
-  border: 1px solid #39444b;
+  border: 1px solid #414d55;
 }
 .gr-policy-chain i {
   font-style: normal;
@@ -358,7 +358,7 @@ const { $page } = useSlideContext()
 
 @media (hover: hover) {
   .gr-policy-tags span:hover {
-    background: #171c20;
+    background: #22292f;
     color: var(--accent);
   }
 }

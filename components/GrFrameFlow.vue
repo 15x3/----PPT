@@ -199,8 +199,8 @@ function arrowOn(index: number) {
   flex-direction: column;
   justify-content: center;
   padding: 9px 8px;
-  background: #0a0c0e;
-  border: 1px solid #3a454c;
+  background: #161b1f;
+  border: 1px solid #424e56;
   box-shadow: 4px 4px 0 #000;
   transition: border-color 0.24s ease, opacity 0.24s ease;
 }
@@ -221,14 +221,14 @@ function arrowOn(index: number) {
   letter-spacing: 0.04em;
   color: var(--fg-dim);
 }
-.gr-frame-start { border-top: 3px solid #5b686f; }
+.gr-frame-start { border-top: 3px solid #637279; }
 .gr-frame-end {
   opacity: 0.34;
-  border-top: 3px solid #2f373d;
+  border-top: 3px solid #384249;
 }
 .gr-frame-end.on {
   opacity: 1;
-  border-color: #5b686f;
+  border-color: #637279;
   border-top-color: var(--accent);
 }
 
@@ -239,18 +239,18 @@ function arrowOn(index: number) {
   display: flex;
   flex-direction: column;
   padding: 13px 14px 12px;
-  background: #0a0d0f;
-  border: 1px solid #3a454c;
-  border-top: 3px solid #46525b;
+  background: #161c21;
+  border: 1px solid #424e56;
+  border-top: 3px solid #4e5b65;
   box-shadow: 5px 5px 0 #000;
   opacity: 0.3;
   transition: opacity 0.24s ease, border-color 0.24s ease, background 0.24s ease;
 }
 .gr-frame-node.on {
   opacity: 1;
-  border-color: #6f7b82;
+  border-color: #78858d;
   border-top-color: var(--accent);
-  background: #0d1114;
+  background: #182025;
 }
 .gr-frame-node-top {
   display: flex;
@@ -283,7 +283,7 @@ function arrowOn(index: number) {
   width: 28px;
   height: 3px;
   margin: 10px 0 11px;
-  background: #46525b;
+  background: #4e5b65;
 }
 .gr-frame-node.on .gr-frame-node-rule { background: var(--accent); }
 .gr-frame-node h3 {
@@ -331,7 +331,7 @@ function arrowOn(index: number) {
   position: relative;
   width: 32px;
   height: 1px;
-  background: #56636b;
+  background: #5e6c75;
 }
 .gr-frame-line::after {
   content: '';
@@ -340,8 +340,8 @@ function arrowOn(index: number) {
   top: -3px;
   width: 6px;
   height: 6px;
-  border-top: 1px solid #56636b;
-  border-right: 1px solid #56636b;
+  border-top: 1px solid #5e6c75;
+  border-right: 1px solid #5e6c75;
   transform: rotate(45deg);
 }
 .gr-frame-arrow.on .gr-frame-line { background: var(--accent); }

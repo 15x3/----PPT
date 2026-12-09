@@ -153,7 +153,7 @@ const isActive = useIsSlideActive()
 .gr-loop-progress span.on { background: var(--accent); }
 .gr-loop-progress b {
   margin-left: 5px;
-  font: 700 0.58rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.1em;
   color: var(--fg-dim);
   white-space: nowrap;
@@ -175,7 +175,7 @@ const isActive = useIsSlideActive()
 }
 .gr-track-base {
   fill: none;
-  stroke: #2b3238;
+  stroke: #343d44;
   stroke-width: 1;
   stroke-dasharray: 3 6;
 }
@@ -195,7 +195,7 @@ const isActive = useIsSlideActive()
   height: 94px;
   padding: 10px 12px;
   border: 1px solid var(--line);
-  background: #0b0e10;
+  background: #171e22;
   opacity: 0.4;
   transition: opacity 0.3s ease, border-color 0.3s ease, background 0.3s ease;
 }
@@ -216,7 +216,7 @@ const isActive = useIsSlideActive()
 .gr-node.on {
   opacity: 1;
   border-color: rgba(255, 90, 31, 0.58);
-  background: #0e1012;
+  background: #1c2024;
 }
 .gr-node.on::before {
   width: 46px;
@@ -260,7 +260,7 @@ const isActive = useIsSlideActive()
   width: 114px;
   height: 114px;
   background: var(--accent);
-  color: #08090a;
+  color: #15171a;
   box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.42);
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -277,7 +277,7 @@ const isActive = useIsSlideActive()
 }
 .gr-core small {
   margin-top: 7px;
-  font: 700 0.58rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.12em;
   color: rgba(8, 9, 10, 0.65);
 }
@@ -299,7 +299,7 @@ const isActive = useIsSlideActive()
   overflow: hidden;
 }
 .gr-loop-foot i {
-  font: 700 0.62rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   font-style: normal;
   color: var(--accent);
 }

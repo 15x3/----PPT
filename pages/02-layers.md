@@ -2,7 +2,6 @@
 layout: gr
 chrome: true
 kicker: '03 / 07 · 方案架构'
-meta: 'SYSTEM ONLINE'
 clicks: 2
 ---
 

@@ -32,23 +32,35 @@ src: ./pages/act2.md
 ---
 
 ---
-src: ./pages/08-data.md
+src: ./pages/04-video.md
 ---
 
 ---
-src: ./pages/09-pain-field.md
+src: ./pages/07-memorial.md
 ---
 
 ---
-src: ./pages/11-cost.md
+src: ./pages/07b-pivot.md
+---
+
+---
+src: ./pages/07c-fieldwork.md
+---
+
+---
+src: ./pages/07d-survey.md
+---
+
+---
+src: ./pages/07e-deploy.md
+---
+
+---
+src: ./pages/09-pains.md
 ---
 
 ---
 src: ./pages/act3.md
----
-
----
-src: ./pages/14b-policy.md
 ---
 
 ---
@@ -124,7 +136,15 @@ src: ./pages/34-stream.md
 ---
 
 ---
+src: ./pages/34b-detect.md
+---
+
+---
 src: ./pages/35-chain.md
+---
+
+---
+src: ./pages/33b-pitfalls.md
 ---
 
 ---
@@ -152,6 +172,10 @@ src: ./pages/41-score.md
 ---
 
 ---
+src: ./pages/40b-compare.md
+---
+
+---
 src: ./pages/42-answer.md
 ---
 
@@ -160,7 +184,7 @@ src: ./pages/43-future.md
 ---
 
 ---
-src: ./pages/44-craft.md
+src: ./pages/44-teaching.md
 ---
 
 ---
@@ -169,4 +193,8 @@ src: ./pages/45-quote.md
 
 ---
 src: ./pages/99-end.md
+---
+
+---
+src: ./pages/99-gantt-focus.md
 ---

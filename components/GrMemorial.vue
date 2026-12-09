@@ -4,12 +4,12 @@
     <div class="gmem-veil" aria-hidden="true" />
 
     <header class="gmem-head">
-      <h1 class="gmem-title">54 个生命，定格在两场火灾里</h1>
+      <h1 class="gmem-title">28 个生命，定格在这场火灾里</h1>
     </header>
 
     <div class="gmem-body">
       <div class="gmem-count">
-        <b>54</b>
+        <b>28</b>
       </div>
 
       <div class="gmem-list">
@@ -25,7 +25,6 @@
 
     <footer class="gmem-foot">
       <p class="gmem-mourn">深切缅怀每一位遇难者，向所有逆火而行的消防救援人员致敬</p>
-      <p class="gmem-question">面对危险，技术还能为生命做些什么？</p>
     </footer>
   </div>
 </template>
@@ -36,13 +35,8 @@ const bg = `${import.meta.env.BASE_URL}media/memorial-fire.jpg`
 const accidents = [
   {
     date: '2026.07.09',
-    place: '晋江市陈埭镇 · 福建辉腾鞋业厂房',
+    place: '晋江市陈埭镇 · 某鞋业有限公司厂房',
     toll: '28 人遇难',
-  },
-  {
-    date: '2026.12.05',
-    place: '沈海高速宁德福鼎段 · 吉坑隧道',
-    toll: '26 死 · 10 伤',
   },
 ]
 </script>
@@ -101,15 +95,15 @@ const accidents = [
   font-variant-numeric: tabular-nums;
 }
 
-.gmem-list { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; padding: 8px 0; }
+.gmem-list { display: flex; flex-direction: column; justify-content: center; align-self: stretch; padding: 8px 0; }
 .gmem-item {
   display: grid;
-  padding: 26px 0;
+  padding: 34px 0;
   border-top: 1px solid var(--line);
 }
 .gmem-item:last-child { border-bottom: 1px solid var(--line); }
 .gmem-item time {
-  font: 600 0.94rem/1.3 var(--font-mono);
+  font: 600 1.05rem/1.3 var(--font-mono);
   letter-spacing: 0.04em;
   color: var(--accent);
 }
@@ -121,13 +115,13 @@ const accidents = [
 }
 .gmem-place {
   display: block;
-  margin-top: 10px;
-  font: 700 1.2rem/1.35 var(--font-body);
+  margin-top: 12px;
+  font: 700 1.4rem/1.35 var(--font-body);
   color: var(--fg);
 }
 .gmem-item em {
   justify-self: end;
-  font: 700 1.24rem/1.2 var(--font-display);
+  font: 700 1.5rem/1.2 var(--font-display);
   font-style: normal;
   color: var(--fg);
   text-align: right;
@@ -138,7 +132,7 @@ const accidents = [
   flex: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 24px;
   padding: 12px 0 0;
   border-top: 1px solid var(--line);

@@ -4,7 +4,6 @@
       <div class="gr-stages-heading">
         <div class="gr-eyebrow">WORKFLOW / FIVE STAGES</div>
         <h1 class="gr-stages-title">五步完成智能巡检系统<span>.</span></h1>
-        <p class="gr-stages-sub">五个阶段不是并列关系，而是逐层依赖：网络通了才能传数据，模型稳了才能上实机。</p>
       </div>
       <div class="gr-stages-state" aria-live="polite">
         <span>DEPENDENCY / ACTIVE</span>
@@ -36,7 +35,7 @@
           <div class="gr-stage-drop" aria-hidden="true" />
 
           <div class="gr-stage-output">
-            <span class="gr-stage-out-label">产出 / OUTPUT</span>
+            <span class="gr-stage-out-label">产出 <i>/</i> <b>OUTPUT</b></span>
             <strong><i aria-hidden="true" />{{ stage.out }}</strong>
           </div>
         </div>
@@ -53,7 +52,7 @@
     </div>
 
     <footer class="gr-stages-conclusion">
-      <span class="gr-stages-conclusion-tag">CHAIN / 交付物</span>
+      <span class="gr-stages-conclusion-tag">CHAIN / <b>交付物</b></span>
       <strong>阶段交付物逐层累加，最终形成可演示的完整系统</strong>
       <span class="gr-stages-conclusion-meta">最终：摄像头预警，机器狗自主行进</span>
     </footer>
@@ -130,20 +129,14 @@ const stages = [
 }
 .gr-stages-heading { min-width: 0; }
 .gr-stages-title {
-  margin: 5px 0 0;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: 2.05rem;
+  font-size: 2.4rem;
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
 }
 .gr-stages-title span { color: var(--accent); }
-.gr-stages-sub {
-  margin: 5px 0 0;
-  font: 500 0.78rem/1.45 var(--font-body);
-  color: var(--fg-dim);
-}
-
 .gr-stages-state {
   flex: none;
   display: flex;
@@ -154,20 +147,20 @@ const stages = [
   text-align: right;
 }
 .gr-stages-state span {
-  font: 600 0.58rem/1 var(--font-mono);
+  font: 600 0.78rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   color: var(--fg-dim);
 }
 .gr-stages-state strong {
-  margin-top: 4px;
+  margin-top: 3px;
   font: 700 0.96rem/1 var(--font-display);
   letter-spacing: -0.02em;
   color: var(--accent);
 }
 .gr-stages-state small {
-  margin-top: 4px;
-  font: 500 0.58rem/1 var(--font-mono);
-  letter-spacing: 0.08em;
+  margin-top: 3px;
+  font: 500 0.78rem/1 var(--font-body);
+  letter-spacing: 0.02em;
   color: var(--fg-dim);
 }
 
@@ -190,20 +183,20 @@ const stages = [
 
 .gr-stage-node {
   position: relative;
-  height: 186px;
+  height: 220px;
   display: flex;
   flex-direction: column;
   padding: 12px 13px 11px;
-  background: #0a0d0f;
-  border: 1px solid #3a454c;
-  border-top: 3px solid #2f373d;
+  background: #161c21;
+  border: 1px solid #424e56;
+  border-top: 3px solid #384249;
   box-shadow: 5px 5px 0 #000;
   transition: border-color 0.24s ease, background 0.24s ease;
 }
-.gr-stage-cell.done .gr-stage-node { border-top-color: #5b686f; }
+.gr-stage-cell.done .gr-stage-node { border-top-color: #637279; }
 .gr-stage-cell.on .gr-stage-node {
-  background: #0d1114;
-  border-color: #6f7b82;
+  background: #182025;
+  border-color: #78858d;
   border-top-color: var(--accent);
 }
 .gr-stage-node-head {
@@ -211,6 +204,7 @@ const stages = [
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
+  min-height: 41px;
 }
 .gr-stage-no {
   font: 700 1.42rem/0.9 var(--font-display);
@@ -221,7 +215,7 @@ const stages = [
 .gr-stage-tag {
   max-width: 86px;
   padding-top: 3px;
-  font: 600 0.58rem/1.2 var(--font-mono);
+  font: 600 0.78rem/1.2 var(--font-mono);
   letter-spacing: 0.04em;
   color: var(--fg-dim);
   text-align: right;
@@ -230,7 +224,7 @@ const stages = [
   width: 28px;
   height: 3px;
   margin: 12px 0 10px;
-  background: #46525b;
+  background: #4e5b65;
 }
 .gr-stage-cell.on .gr-stage-node-rule { background: var(--accent); }
 .gr-stage-node h2 {
@@ -238,19 +232,20 @@ const stages = [
   font-family: var(--font-display);
   font-size: 0.94rem;
   font-weight: 700;
-  line-height: 1.32;
+  line-height: 1.36;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 .gr-stage-node-en {
-  margin-top: 6px;
-  font: 500 0.58rem/1.2 var(--font-mono);
+  margin-top: 7px;
+  font: 500 0.65rem/1.22 var(--font-mono);
   letter-spacing: 0.06em;
   color: var(--fg-dim);
 }
 .gr-stage-node-state {
   margin-top: auto;
   padding-top: 10px;
-  font: 500 0.58rem/1 var(--font-mono);
+  font: 500 0.65rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   color: rgba(238, 241, 242, 0.26);
 }
@@ -258,9 +253,9 @@ const stages = [
 
 .gr-stage-drop {
   width: 1px;
-  height: 17px;
+  height: 14px;
   margin: 0 auto;
-  background: #3a454c;
+  background: #424e56;
 }
 .gr-stage-cell.on .gr-stage-drop { background: var(--accent); }
 .gr-stage-cell.done .gr-stage-drop { background: rgba(200, 241, 53, 0.48); }
@@ -273,9 +268,17 @@ const stages = [
   text-align: center;
 }
 .gr-stage-out-label {
-  font: 500 0.58rem/1 var(--font-mono);
-  letter-spacing: 0.12em;
+  font: 500 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.04em;
   color: rgba(238, 241, 242, 0.3);
+}
+.gr-stage-out-label i {
+  font-style: normal;
+  padding: 0 1px;
+}
+.gr-stage-out-label b {
+  font: 500 0.65rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
 }
 .gr-stage-output strong {
   display: flex;
@@ -287,7 +290,7 @@ const stages = [
 .gr-stage-output strong i {
   width: 5px;
   height: 5px;
-  background: #3a454c;
+  background: #424e56;
 }
 .gr-stage-cell.on .gr-stage-output strong { color: var(--fg); }
 .gr-stage-cell.on .gr-stage-output strong i { background: var(--accent); }
@@ -296,7 +299,7 @@ const stages = [
 .gr-stage-arrow {
   align-self: start;
   height: 1px;
-  margin-top: 93px;
+  margin-top: 110px;
   display: flex;
   align-items: center;
   opacity: 0.2;
@@ -307,7 +310,7 @@ const stages = [
   position: relative;
   width: 30px;
   height: 1px;
-  background: #56636b;
+  background: #5e6c75;
 }
 .gr-stage-line::after {
   content: '';
@@ -316,33 +319,38 @@ const stages = [
   top: -3px;
   width: 6px;
   height: 6px;
-  border-top: 1px solid #56636b;
-  border-right: 1px solid #56636b;
+  border-top: 1px solid #5e6c75;
+  border-right: 1px solid #5e6c75;
   transform: rotate(45deg);
 }
-.gr-stage-arrow.on .gr-stage-line { background: #758187; }
+.gr-stage-arrow.on .gr-stage-line { background: #7e8b92; }
 .gr-stage-arrow.on .gr-stage-line::after {
-  border-top-color: #758187;
-  border-right-color: #758187;
+  border-top-color: #7e8b92;
+  border-right-color: #7e8b92;
 }
 
 .gr-stages-conclusion {
   flex: none;
-  min-height: 42px;
+  min-height: 38px;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 18px;
-  margin-top: 12px;
-  padding: 6px 0 6px 14px;
+  margin-top: 0;
+  padding: 4px 0 4px 14px;
   border-top: 1px solid var(--line);
   border-left: 3px solid var(--accent);
 }
 .gr-stages-conclusion-tag {
-  font: 600 0.58rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
+  font: 600 0.65rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
   color: var(--accent);
   white-space: nowrap;
+}
+.gr-stages-conclusion-tag b {
+  font: 600 0.78rem/1 var(--font-body);
+  letter-spacing: 0.02em;
+  color: var(--accent);
 }
 .gr-stages-conclusion strong {
   font-family: var(--font-display);
@@ -351,8 +359,8 @@ const stages = [
   letter-spacing: -0.02em;
 }
 .gr-stages-conclusion-meta {
-  font: 500 0.58rem/1 var(--font-mono);
-  letter-spacing: 0.06em;
+  font: 500 0.78rem/1 var(--font-body);
+  letter-spacing: 0.01em;
   color: var(--fg-dim);
   white-space: nowrap;
 }

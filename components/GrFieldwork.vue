@@ -1,14 +1,14 @@
 <template>
   <div class="gfl">
     <header class="gfl-head">
-      <h1 class="gfl-title">调研本地企业，研究国家文件</h1>
+      <h1 class="gfl-title">需求调研：走访企业，研读文件</h1>
     </header>
 
     <div class="gfl-body">
       <figure class="gfl-shot">
         <img :src="main" alt="团队走进生产车间实地勘察" />
         <span class="gfl-tag">厂区车间 · 实地勘察</span>
-        <figcaption>通道被物料挤占，巡检仍靠一双脚。</figcaption>
+        <figcaption>物料挤占通道，巡检仍靠双脚。</figcaption>
 
         <div class="gfl-inset">
           <img :src="inset" alt="团队在实验室讨论机器狗方案" />
@@ -16,15 +16,23 @@
         </div>
       </figure>
 
-      <ol class="gfl-steps">
-        <li v-for="s in steps" :key="s.no">
-          <em>{{ s.no }}</em>
-          <div>
-            <b>{{ s.name }}</b>
+      <section class="gfl-side">
+        <p class="gfl-ask">
+          能否让机器先行一步，<br />
+          把现场信息<span>安全</span>带回来？
+        </p>
+
+        <p class="gfl-lead">
+          带着这样的思考，领队老师带领我们实地走访本地服装企业仓库，调研市政府数据与相关文件，开展了一轮需求调研。
+        </p>
+
+        <ol class="gfl-steps">
+          <li v-for="s in steps" :key="s.no">
+            <em>{{ s.no }}</em><b>{{ s.name }}</b>
             <p>{{ s.desc }}</p>
-          </div>
-        </li>
-      </ol>
+          </li>
+        </ol>
+      </section>
     </div>
   </div>
 </template>
@@ -35,10 +43,9 @@ const main = `${base}media/scene-factory.jpg`
 const inset = `${base}media/scene-team.jpg`
 
 const steps = [
-  { no: '01', name: '现场勘察', desc: '走进车间，记录通道、堆料与设备布局' },
-  { no: '02', name: '事故分析', desc: '复盘两起火灾，标出浓烟与通道阻断点' },
-  { no: '03', name: '资料查阅', desc: '梳理公开报道、事故通报与技术标准' },
-  { no: '04', name: '讨论推敲', desc: '一次次争论，把方案改到能落地' },
+  { no: '01', name: '实地走访', desc: '走进本地服装企业仓库' },
+  { no: '02', name: '数据调研', desc: '调阅市政府公开数据' },
+  { no: '03', name: '文件研读', desc: '梳理相关政策与技术文件' },
 ]
 </script>
 
@@ -51,21 +58,11 @@ const steps = [
   box-sizing: border-box;
 }
 .gfl-head { flex: none; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.gfl-kicker {
-  font: 600 0.56rem/1 var(--font-mono);
-  letter-spacing: 0.18em;
-  color: var(--accent);
-}
 .gfl-title {
   margin: 2px 0 0;
   font: 700 1.5rem/1.16 var(--font-display);
   letter-spacing: -0.035em;
   color: var(--fg);
-}
-.gfl-sub {
-  margin: 8px 0 0;
-  font: 500 0.76rem/1.45 var(--font-body);
-  color: var(--fg-dim);
 }
 
 .gfl-body {
@@ -73,10 +70,10 @@ const steps = [
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 448px minmax(0, 1fr);
+  grid-template-columns: 428px minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   gap: 34px;
-  padding: 14px 0 26px;
+  padding: 14px 0 20px;
 }
 
 .gfl-shot {
@@ -85,7 +82,7 @@ const steps = [
   min-height: 0;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #10161a;
+  background: #1a242a;
 }
 .gfl-shot img {
   display: block;
@@ -107,7 +104,7 @@ const steps = [
   top: 0;
   z-index: 2;
   padding: 5px 9px;
-  font: 600 0.52rem/1 var(--font-mono);
+  font: 600 0.78rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   color: var(--ink);
   background: var(--accent);
@@ -115,20 +112,20 @@ const steps = [
 .gfl-shot figcaption {
   position: absolute;
   left: 14px;
-  right: 170px;
+  right: 198px;
   bottom: 12px;
   z-index: 2;
   margin: 0;
-  font: 500 0.68rem/1.45 var(--font-body);
+  font: 500 0.78rem/1.45 var(--font-body);
   color: #e7ebec;
 }
 
 .gfl-inset {
   position: absolute;
-  right: 14px;
-  bottom: 14px;
+  right: 12px;
+  bottom: 12px;
   z-index: 3;
-  width: 156px;
+  width: 164px;
   padding: 4px;
   background: var(--ink-2);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -144,37 +141,69 @@ const steps = [
 .gfl-inset span {
   display: block;
   padding: 5px 2px 2px;
-  font: 600 0.5rem/1 var(--font-mono);
-  letter-spacing: 0.12em;
+  font: 600 0.78rem/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+
+.gfl-side {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.gfl-ask {
+  flex: none;
+  margin: 0;
+  padding: 14px 16px 14px 18px;
+  border-left: 3px solid var(--accent);
+  background: rgba(255, 90, 31, 0.07);
+  font: 700 1.12rem/1.5 var(--font-body);
+  color: var(--fg);
+}
+.gfl-ask span { color: var(--accent); }
+
+.gfl-lead {
+  flex: none;
+  margin: 16px 0 0;
+  font: 500 0.82rem/1.6 var(--font-body);
   color: var(--fg-dim);
 }
 
 .gfl-steps {
-  margin: 0;
+  flex: none;
+  margin: 26px 0 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.gfl-steps li {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  gap: 12px;
-  align-items: baseline;
-  padding: 14px 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--line);
 }
+.gfl-steps li {
+  min-width: 0;
+  padding: 12px 14px 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.gfl-steps li + li {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
 .gfl-steps em {
-  font: 700 0.58rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   font-style: normal;
   letter-spacing: 0.1em;
   color: var(--accent);
 }
-.gfl-steps b { display: block; font: 700 0.98rem/1.3 var(--font-body); color: var(--fg); }
+.gfl-steps b {
+  margin-left: 8px;
+  font: 700 0.95rem/1.25 var(--font-body);
+  color: var(--fg);
+}
 .gfl-steps p {
-  margin: 3px 0 0;
-  font: 500 0.7rem/1.4 var(--font-body);
+  margin: 7px 0 0;
+  font: 500 0.78rem/1.4 var(--font-body);
   color: var(--fg-dim);
 }
 
@@ -185,7 +214,6 @@ const steps = [
 .gfl-steps li:nth-child(1) { --i: 0; }
 .gfl-steps li:nth-child(2) { --i: 1; }
 .gfl-steps li:nth-child(3) { --i: 2; }
-.gfl-steps li:nth-child(4) { --i: 3; }
 @keyframes gfl-row-in {
   from { opacity: 0; transform: translateX(-12px); }
   to { opacity: 1; transform: none; }

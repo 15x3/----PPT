@@ -228,7 +228,7 @@ const findings = [
 }
 .gr-pf-req {
   padding: 5px 7px 4px;
-  border: 1px solid #39444b;
+  border: 1px solid #414d55;
   font: 600 0.52rem/1 var(--font-mono);
   letter-spacing: 0.06em;
   color: var(--fg);
@@ -254,7 +254,7 @@ const findings = [
   flex: none;
   height: 118px;
   margin: 8px 0 0;
-  border: 1px solid #303a41;
+  border: 1px solid #39444d;
   overflow: hidden;
 }
 .gr-pf-photo img {
@@ -317,7 +317,7 @@ const findings = [
   gap: 12px;
   margin-top: 8px;
   padding: 6px 9px;
-  background: #0b0e10;
+  background: #171e22;
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
 }
@@ -359,7 +359,7 @@ const findings = [
 
 @media (hover: hover) {
   .gr-pf-pain:hover {
-    background: #111518;
+    background: #1d2328;
     transform: translateX(4px);
   }
 }

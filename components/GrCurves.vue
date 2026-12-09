@@ -253,8 +253,8 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
   flex-direction: column;
   margin: 0;
   padding: 6px 13px 8px;
-  background: #0b0e10;
-  border: 1px solid #1c2328;
+  background: #171e22;
+  border: 1px solid #252f36;
   opacity: 0;
 }
 .gr-curves.is-active .gr-chart {
@@ -286,7 +286,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
   margin-left: auto;
   font: 500 0.42rem/1 var(--font-mono);
   letter-spacing: 0.12em;
-  color: #4d585f;
+  color: #556169;
 }
 
 .gr-plot {
@@ -297,11 +297,11 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
   overflow: visible;
 }
 .gr-axis {
-  stroke: #2f383e;
+  stroke: #38434a;
   stroke-width: 0.8;
 }
 .gr-grid {
-  stroke: #1c2328;
+  stroke: #252f36;
   stroke-width: 0.6;
   stroke-dasharray: 2 5;
 }
@@ -311,7 +311,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
   stroke-linejoin: miter;
 }
 .gr-dot {
-  stroke: #07090a;
+  stroke: #12171a;
   stroke-width: 1;
 }
 
@@ -326,7 +326,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
   bottom: 8px;
   font: 500 0.44rem/1 var(--font-mono);
   letter-spacing: 0.12em;
-  color: #566168;
+  color: #5e6a72;
 }
 
 /* ---------- conclusion ---------- */
@@ -336,7 +336,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
   gap: 14px;
   padding: 8px 12px;
   border-left: 3px solid var(--accent);
-  background: #101316;
+  background: #1c2227;
   border-top: 1px solid var(--line);
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);

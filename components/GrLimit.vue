@@ -1,116 +1,91 @@
 <template>
   <div class="gr-limit" :class="{ 'is-active': isActive }" :data-active="active">
     <header class="gr-limit-head">
-      <div>
-        <div class="gr-eyebrow">TASK 03 / DOUBLE LIMIT</div>
-        <h2 class="gr-limit-title">双层限幅 · 不移位不串位<span class="gr-dot">.</span></h2>
-      </div>
+      <h2 class="gr-limit-title"><span class="gr-task-no">任务三</span> · 双层限幅<span class="gr-task-dot">.</span></h2>
+      <p class="gr-limit-note"><b>两层保险</b>防数值发散 · 防物理越界</p>
     </header>
 
     <div class="gr-limit-cols">
-      <section class="gr-lay gr-lay-l" :class="{ cur: active === 0, past: active >= 1 }">
-        <div class="gr-lay-no">第一层 / LAYER 01</div>
-        <h3 class="gr-lay-title">增量限幅</h3>
-        <div class="gr-lay-code">
-          <div class="gr-lay-chip">np.clip(delta, -0.15, 0.15)</div>
-          <div class="gr-lay-sym">&#916;q &#8592; clip(&#916;q, &#8722;&#948;, &#948;)　&#948; = 0.15</div>
+      <article class="gr-lay" :class="{ cur: active === 0, past: active >= 1 }">
+        <div class="gr-lay-top">
+          <span class="gr-lay-no">LAYER 01</span>
+          <span class="gr-lay-cn">第一层</span>
         </div>
-        <div class="gr-lay-h">限制单次迭代的关节增量</div>
-        <p class="gr-lay-p">避免数值发散导致步态突变</p>
-      </section>
 
-      <div class="gr-limit-div" aria-hidden="true" />
-
-      <section class="gr-lay gr-lay-r" :class="{ cur: active === 1, past: active >= 2 }">
-        <div class="gr-lay-no">第二层 / LAYER 02</div>
-        <h3 class="gr-lay-title">关节位置限幅</h3>
-        <div class="gr-lay-code">
-          <div class="gr-lay-chip">m.jnt_range[leg['joints']]</div>
-          <div class="gr-lay-sym">q &#8592; clip(q, q_min, q_max)</div>
+        <div class="gr-lay-head">
+          <h3 class="gr-lay-title">增量限幅</h3>
+          <b class="gr-lay-num">&#948; = 0.15</b>
         </div>
-        <div class="gr-lay-h">限制关节角的物理上下界</div>
-        <p class="gr-lay-p">保证每条腿不移位、不串位</p>
-      </section>
+
+        <div class="gr-lay-chip">np.clip(delta, -0.15, 0.15)</div>
+
+        <svg class="gr-lay-svg" viewBox="0 0 380 96" role="img" aria-label="单步增量被夹在负 0.15 到正 0.15 之间">
+          <line class="gr-track-line" x1="24" y1="34" x2="356" y2="34" />
+          <rect class="gr-delta-band" x="152" y="24" width="76" height="20" />
+          <line class="gr-delta-edge" x1="152" y1="17" x2="152" y2="55" />
+          <line class="gr-delta-edge" x1="228" y1="17" x2="228" y2="55" />
+          <line class="gr-delta-zero" x1="190" y1="27" x2="190" y2="41" />
+          <text class="gr-svg-num" x="152" y="78" text-anchor="middle">-0.15</text>
+          <text class="gr-svg-num gr-svg-zero" x="190" y="78" text-anchor="middle">0</text>
+          <text class="gr-svg-num" x="228" y="78" text-anchor="middle">+0.15</text>
+
+          <g transform="translate(190,0)">
+            <g class="gr-delta-mark">
+              <rect x="-1.5" y="18" width="3" height="32" />
+              <rect x="-4.5" y="12" width="9" height="7" />
+            </g>
+          </g>
+        </svg>
+
+        <p class="gr-lay-p">限制单次迭代的关节增量，避免数值发散导致步态突变</p>
+      </article>
+
+      <article class="gr-lay" :class="{ cur: active === 1, past: active >= 2 }">
+        <div class="gr-lay-top">
+          <span class="gr-lay-no">LAYER 02</span>
+          <span class="gr-lay-cn">第二层</span>
+        </div>
+
+        <div class="gr-lay-head">
+          <h3 class="gr-lay-title">关节位置限幅</h3>
+          <b class="gr-lay-num">&#177;2 rad &#8776; &#177;115&#176;</b>
+        </div>
+
+        <div class="gr-lay-chip">m.jnt_range[leg['joints']]</div>
+
+        <svg class="gr-lay-svg" viewBox="0 0 380 96" role="img" aria-label="关节角在 0 到 180 度范围内，安全区间 0 到 115 度，超出部分被夹住">
+          <defs>
+            <pattern id="gr-limit-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#414c54" stroke-width="1" />
+            </pattern>
+          </defs>
+
+          <rect class="gr-joint-track" x="24" y="24" width="332" height="20" />
+          <rect class="gr-safe" x="24" y="24" width="212" height="20" />
+          <rect class="gr-danger" x="236" y="24" width="120" height="20" />
+
+          <line class="gr-limit-tick" x1="236" y1="15" x2="236" y2="55" />
+          <text class="gr-svg-num gr-svg-hot" x="236" y="78" text-anchor="middle">115&#176;</text>
+          <text class="gr-svg-num" x="24" y="78" text-anchor="middle">0&#176;</text>
+          <text class="gr-svg-num" x="356" y="78" text-anchor="middle">180&#176;</text>
+
+          <g transform="translate(24,0)">
+            <g class="gr-needle">
+              <line x1="0" y1="16" x2="0" y2="52" />
+              <rect x="-4.5" y="10" width="9" height="6" />
+            </g>
+          </g>
+        </svg>
+
+        <p class="gr-lay-p">把关节角限制在物理上下界，保证每条腿不移位、不串位</p>
+      </article>
     </div>
 
-    <section class="gr-range" aria-label="关节角范围与双限幅">
-      <div class="gr-range-head">
-        <span class="gr-range-k">RANGE / 双限幅示意</span>
-        <span class="gr-range-note">LIMIT ±2 rad ≈ ±115°　·　&#948; = 0.15</span>
-      </div>
-
-      <svg class="gr-range-svg" viewBox="0 0 868 96" role="img" aria-label="上行为单步增量限幅，下行为关节角 0 到 180 度范围，安全区间 0 到 115 度">
-        <defs>
-          <pattern id="gr-limit-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="6" stroke="#39434a" stroke-width="1" />
-          </pattern>
-        </defs>
-
-        <!-- row A: delta clip -->
-        <g class="gr-row gr-row-a" :class="{ lit: active === 0, done: active > 0 }">
-          <text class="gr-range-label" x="0" y="23">&#916;q / 单步增量</text>
-
-          <line class="gr-track-line" x1="128" y1="19" x2="488" y2="19" />
-          <rect class="gr-delta-band" x="261" y="11" width="108" height="16" />
-          <line class="gr-delta-edge" x1="261" y1="8" x2="261" y2="30" />
-          <line class="gr-delta-edge" x1="369" y1="8" x2="369" y2="30" />
-          <line class="gr-delta-zero" x1="315" y1="13" x2="315" y2="25" />
-          <text class="gr-range-mini" x="261" y="40" text-anchor="middle">-0.15</text>
-          <text class="gr-range-mini" x="369" y="40" text-anchor="middle">+0.15</text>
-
-          <g transform="translate(315,0)">
-            <g class="gr-delta-mark" transform="translate(54,0)">
-              <rect x="-1.5" y="7" width="3" height="24" />
-              <rect x="-4" y="4" width="8" height="6" />
-            </g>
-          </g>
-        </g>
-
-        <!-- row B: joint clip -->
-        <g class="gr-row gr-row-b" :class="{ lit: active === 1, done: active > 1 }">
-          <text class="gr-range-label" x="0" y="71">q / 关节角</text>
-
-          <rect class="gr-joint-track" x="128" y="60" width="700" height="18" />
-          <rect class="gr-safe" x="128" y="60" width="447" height="18" />
-          <rect class="gr-danger" x="575" y="60" width="253" height="18" />
-
-          <line class="gr-tick" x1="128" y1="60" x2="128" y2="78" />
-          <line class="gr-tick" x1="244.7" y1="60" x2="244.7" y2="78" />
-          <line class="gr-tick" x1="361.3" y1="60" x2="361.3" y2="78" />
-          <line class="gr-tick" x1="478" y1="60" x2="478" y2="78" />
-          <line class="gr-tick" x1="594.7" y1="60" x2="594.7" y2="78" />
-          <line class="gr-tick" x1="711.3" y1="60" x2="711.3" y2="78" />
-          <line class="gr-tick" x1="828" y1="60" x2="828" y2="78" />
-
-          <line class="gr-limit-tick" x1="575" y1="54" x2="575" y2="84" />
-          <text class="gr-limit-tx" x="575" y="51" text-anchor="middle">115°</text>
-
-          <text class="gr-range-mini" x="128" y="93" text-anchor="middle">0°</text>
-          <text class="gr-range-mini" x="244.7" y="93" text-anchor="middle">30°</text>
-          <text class="gr-range-mini" x="361.3" y="93" text-anchor="middle">60°</text>
-          <text class="gr-range-mini" x="478" y="93" text-anchor="middle">90°</text>
-          <text class="gr-range-mini" x="594.7" y="93" text-anchor="middle">120°</text>
-          <text class="gr-range-mini" x="711.3" y="93" text-anchor="middle">150°</text>
-          <text class="gr-range-mini" x="828" y="93" text-anchor="middle">180°</text>
-
-          <g transform="translate(128,0)">
-            <g class="gr-needle" transform="translate(447,0)">
-              <line x1="0" y1="56" x2="0" y2="82" />
-              <rect x="-4" y="53" width="8" height="5" />
-            </g>
-          </g>
-        </g>
-      </svg>
-
-      <div class="gr-range-legend">
-        <span class="gr-lg"><i class="gr-lg-safe" />安全区间 0°–115°</span>
-        <span class="gr-lg"><i class="gr-lg-clip" />超出限位 / CLIPPED</span>
-      </div>
-    </section>
-
-    <div class="gr-limit-foot" :class="{ cur: active === 2 }">
-      <span class="gr-foot-k">容差 <b>1e-5</b> 提前终止循环 · <b>8</b> 次迭代内收敛</span>
-      <span class="gr-foot-q">遗留问题：平地稳定，但跨越障碍时通过性不足 → 交给二号队员的 PPO 强化学习</span>
+    <div class="gr-limit-foot" :class="{ cur: active >= 2 }">
+      <span class="gr-foot-k">遗留问题</span>
+      <p class="gr-foot-q">平地稳定，但跨越障碍时通过性不足</p>
+      <span class="gr-foot-arrow" aria-hidden="true">&#8594;</span>
+      <p class="gr-foot-to">交给二号队员的 PPO 强化学习</p>
     </div>
   </div>
 </template>
@@ -134,80 +109,110 @@ const isActive = useIsSlideActive()
 
 /* ---------- head ---------- */
 .gr-limit-head {
+  flex: none;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 28px;
+  gap: 24px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
 }
 .gr-limit-title {
-  margin: 5px 0 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.5rem;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  margin: 0;
+  font: 700 1.72rem/1.06 var(--font-display);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
-.gr-dot { color: var(--accent); }
-.gr-limit-head-r {
+.gr-task-no,
+.gr-task-dot { color: var(--accent); }
+.gr-limit-note {
   margin: 0 0 2px;
-  font: 500 0.54rem/1.4 var(--font-mono);
-  letter-spacing: 0.08em;
+  font: 500 0.78rem/1.3 var(--font-mono);
   color: var(--fg-dim);
   white-space: nowrap;
 }
-
-/* ---------- two columns, not cards ---------- */
-.gr-limit-cols {
-  display: grid;
-  grid-template-columns: 1fr 1px 1fr;
-  gap: 28px;
-  padding: 14px 0 12px;
+.gr-limit-note b {
+  margin-right: 9px;
+  font-weight: 700;
+  color: var(--accent);
 }
-.gr-limit-div {
-  background: var(--line);
-  width: 1px;
+
+/* ---------- two layers ---------- */
+.gr-limit-cols {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 12px 0 12px;
 }
 .gr-lay {
   position: relative;
-  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 14px 12px;
+  border: 1px solid var(--line);
   border-top: 2px solid var(--line);
-  opacity: 0.4;
-  transition: opacity 0.24s ease, border-color 0.24s ease;
+  background: #171e22;
+  opacity: 0.52;
+  transition: opacity 0.24s ease, border-color 0.24s ease, background 0.24s ease;
 }
-.gr-lay.past { opacity: 0.76; border-top-color: #4a555d; }
-.gr-lay.cur { opacity: 1; border-top-color: var(--accent); }
+.gr-lay.past { opacity: 0.8; border-top-color: #525e67; }
+.gr-limit[data-active='2'] .gr-lay { opacity: 1; border-top-color: #525e67; }
+.gr-lay.cur {
+  opacity: 1;
+  border-top-color: var(--accent);
+  background: linear-gradient(180deg, rgba(255, 90, 31, 0.07), transparent 46%);
+}
+.gr-lay-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
 .gr-lay-no {
-  font: 700 0.54rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.16em;
   color: var(--fg-dim);
 }
 .gr-lay.cur .gr-lay-no { color: var(--accent); }
+.gr-lay-cn {
+  font: 500 0.78rem/1 var(--font-body);
+  color: var(--fg-dim);
+}
+.gr-lay-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
 .gr-lay-title {
-  margin: 7px 0 9px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.34rem;
-  line-height: 1;
+  margin: 0;
+  font: 700 1.5rem/1.05 var(--font-display);
   letter-spacing: -0.03em;
   color: var(--fg-dim);
+  white-space: nowrap;
 }
 .gr-lay.cur .gr-lay-title,
 .gr-lay.past .gr-lay-title { color: var(--fg); }
-.gr-lay-code {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.gr-lay-num {
+  font: 700 1.12rem/1 var(--font-mono);
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  white-space: nowrap;
 }
 .gr-lay-chip {
   align-self: flex-start;
+  margin-top: 14px;
   padding: 6px 10px;
-  background: #0a0c0e;
+  background: #161b1f;
   border: 1px solid var(--line);
-  border-left: 2px solid #3d474e;
-  font: 500 0.62rem/1 var(--font-mono);
-  letter-spacing: 0.02em;
+  border-left: 2px solid #455058;
+  font: 500 0.7rem/1 var(--font-mono);
+  letter-spacing: 0.01em;
   color: #cfd6da;
   white-space: nowrap;
 }
@@ -215,66 +220,32 @@ const isActive = useIsSlideActive()
   border-left-color: var(--accent);
   color: var(--fg);
 }
-.gr-lay-sym {
-  font: 500 0.58rem/1 var(--font-mono);
-  letter-spacing: 0.04em;
-  color: var(--fg-dim);
-}
-.gr-lay.cur .gr-lay-sym { color: rgba(255, 90, 31, 0.85); }
-.gr-lay-h {
-  margin-top: 11px;
-  font: 600 0.74rem/1.35 var(--font-body);
-  color: var(--fg-dim);
-}
-.gr-lay.cur .gr-lay-h { color: var(--fg); }
-.gr-lay-p {
-  margin: 4px 0 0;
-  font: 500 0.68rem/1.45 var(--font-body);
-  color: #6c777e;
-}
-
-/* ---------- range ---------- */
-.gr-range {
-  padding-top: 9px;
-  border-top: 1px solid var(--line);
-}
-.gr-range-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 4px;
-}
-.gr-range-k {
-  font: 700 0.54rem/1 var(--font-mono);
-  letter-spacing: 0.16em;
-  color: var(--fg-dim);
-}
-.gr-range-note {
-  font: 500 0.54rem/1 var(--font-mono);
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.34);
-}
-.gr-range-svg {
+.gr-lay-svg {
   display: block;
   width: 100%;
   height: auto;
+  margin-top: 14px;
+  overflow: visible;
 }
+.gr-lay-p {
+  margin: 14px 0 0;
+  font: 500 0.78rem/1.4 var(--font-body);
+  color: var(--fg-dim);
+}
+.gr-lay.cur .gr-lay-p { color: var(--fg); }
 
-.gr-range-label {
+/* ---------- svg ---------- */
+.gr-svg-num {
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.04em;
-  fill: #6c777e;
-  transition: fill 0.24s ease;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  fill: #758189;
 }
-.gr-range-mini {
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  letter-spacing: 0.04em;
-  fill: #5b666d;
-}
+.gr-svg-zero { fill: #525e67; }
+.gr-svg-hot { fill: var(--accent); }
+
 .gr-track-line {
-  stroke: #2a3238;
+  stroke: #333d44;
   stroke-width: 1;
   stroke-dasharray: 2 4;
 }
@@ -284,23 +255,22 @@ const isActive = useIsSlideActive()
   stroke-width: 1;
 }
 .gr-delta-edge {
-  stroke: rgba(255, 90, 31, 0.55);
+  stroke: rgba(255, 90, 31, 0.6);
   stroke-width: 1;
 }
 .gr-delta-zero {
-  stroke: #4a555d;
+  stroke: #525e67;
   stroke-width: 1;
 }
 .gr-delta-mark rect {
-  fill: #8b959c;
+  fill: #95a0a8;
   transition: fill 0.24s ease;
 }
-.gr-row-a.lit .gr-delta-mark rect { fill: var(--accent); }
-.gr-row-a.lit .gr-range-label { fill: var(--accent); }
+.gr-lay.cur .gr-delta-mark rect { fill: var(--accent); }
 
 .gr-joint-track {
-  fill: #0b0e10;
-  stroke: #2a3238;
+  fill: #171e22;
+  stroke: #333d44;
   stroke-width: 1;
 }
 .gr-safe {
@@ -308,95 +278,62 @@ const isActive = useIsSlideActive()
   stroke: rgba(255, 90, 31, 0.45);
   stroke-width: 1;
 }
-.gr-danger {
-  fill: url(#gr-limit-hatch);
-}
-.gr-tick {
-  stroke: #3a444c;
-  stroke-width: 1;
-}
+.gr-danger { fill: url(#gr-limit-hatch); }
 .gr-limit-tick {
-  stroke: rgba(255, 90, 31, 0.75);
+  stroke: rgba(255, 90, 31, 0.8);
   stroke-width: 1;
 }
-.gr-limit-tx {
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  letter-spacing: 0.04em;
-  fill: var(--accent);
-}
-.gr-row-b .gr-range-label { transition: fill 0.24s ease; }
-.gr-row-b.lit .gr-range-label { fill: var(--accent); }
-
 .gr-needle line {
   stroke: #cfd6da;
   stroke-width: 2;
 }
-.gr-needle rect {
-  fill: #cfd6da;
-}
-.gr-row-b.lit .gr-needle line { stroke: var(--accent); }
-.gr-row-b.lit .gr-needle rect { fill: var(--accent); }
-.gr-row.done { opacity: 0.72; }
+.gr-needle rect { fill: #cfd6da; }
+.gr-lay.cur .gr-needle line { stroke: var(--accent); }
+.gr-lay.cur .gr-needle rect { fill: var(--accent); }
 
-/* ---------- footer ---------- */
+/* ---------- hand-off ---------- */
 .gr-limit-foot {
-  margin-top: auto;
+  flex: none;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-  padding-top: 9px;
-  border-top: 1px solid var(--line);
-  font: 500 0.56rem/1.4 var(--font-mono);
-  letter-spacing: 0.02em;
-  color: var(--fg-dim);
-  transition: opacity 0.24s ease;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  height: 58px;
+  border: 1px solid rgba(255, 90, 31, 0.4);
+  background: rgba(255, 90, 31, 0.06);
+  opacity: 0.5;
+  transition: opacity 0.24s ease, border-color 0.24s ease;
 }
-.gr-limit-foot.cur { color: var(--fg); }
-.gr-limit-foot.cur .gr-foot-k { color: var(--accent); }
-.gr-foot-k b {
-  font-weight: 700;
-  color: var(--fg);
+.gr-limit-foot.cur {
+  opacity: 1;
+  border-color: rgba(255, 90, 31, 0.62);
+}
+.gr-foot-k {
+  flex: none;
+  padding: 5px 9px;
+  background: var(--accent);
+  color: #15171a;
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
 }
 .gr-foot-q {
-  color: #7d878e;
-  text-align: right;
-  font-size: 1.12rem;
-  line-height: 1.45;
-}
-.gr-limit-foot.cur .gr-foot-q {
+  margin: 0;
+  font: 700 0.95rem/1.2 var(--font-display);
   color: var(--fg);
-  box-shadow: inset 0 -1px 0 rgba(255, 90, 31, 0.5);
+  white-space: nowrap;
 }
-
-
-/* ---------- range legend ---------- */
-.gr-range-legend {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  margin-top: 6px;
-  font: 500 0.54rem/1 var(--font-mono);
-  letter-spacing: 0.06em;
+.gr-foot-arrow {
+  flex: none;
+  font: 700 1rem/1 var(--font-mono);
+  color: var(--accent);
+}
+.gr-foot-to {
+  margin: 0;
+  font: 500 0.9rem/1.2 var(--font-body);
   color: var(--fg-dim);
+  white-space: nowrap;
 }
-.gr-lg {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-.gr-lg i {
-  width: 14px;
-  height: 8px;
-  display: block;
-}
-.gr-lg-safe { background: rgba(255, 90, 31, 0.22); border: 1px solid rgba(255, 90, 31, 0.55); }
-.gr-lg-clip {
-  border: 1px solid #39434a;
-  background-image: repeating-linear-gradient(45deg, #39434a 0 1px, transparent 1px 4px);
-}
-.gr-range-legend .gr-lg + .gr-lg { margin-left: 8px; }
+.gr-limit-foot.cur .gr-foot-to { color: var(--fg); }
 
 /* ---------- animations ---------- */
 .gr-limit.is-active .gr-limit-head {
@@ -405,17 +342,13 @@ const isActive = useIsSlideActive()
 .gr-limit.is-active .gr-lay {
   animation: gr-limit-col-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.gr-limit.is-active .gr-lay-l { animation-delay: 0.14s; }
-.gr-limit.is-active .gr-lay-r { animation-delay: 0.22s; }
+.gr-limit.is-active .gr-lay:nth-child(2) { animation-delay: 0.08s; }
 
 .gr-limit.is-active .gr-delta-mark {
   animation: gr-delta-hit 1.25s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both;
 }
 .gr-limit.is-active .gr-needle {
-  animation: gr-needle-hit 1.9s cubic-bezier(0.2, 0.8, 0.2, 1) 1.35s both;
-}
-.gr-limit.is-active .gr-limit-tick {
-  animation: gr-tick-flash 1.9s steps(1) 1.35s both;
+  animation: gr-needle-hit 1.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s both;
 }
 
 @keyframes gr-limit-head-in {
@@ -430,40 +363,34 @@ const isActive = useIsSlideActive()
   0% { transform: translateX(0); }
   46% { transform: translateX(76px); }
   58% { transform: translateX(76px); }
-  100% { transform: translateX(54px); }
+  100% { transform: translateX(38px); }
 }
 @keyframes gr-needle-hit {
   0% { transform: translateX(0); }
-  42% { transform: translateX(583px); }
-  52% { transform: translateX(583px); }
-  100% { transform: translateX(447px); }
-}
-@keyframes gr-tick-flash {
-  0%, 40% { stroke: rgba(255, 90, 31, 0.75); stroke-width: 1; }
-  44%, 58% { stroke: var(--accent); stroke-width: 2.5; }
-  100% { stroke: rgba(255, 90, 31, 0.75); stroke-width: 1; }
+  42% { transform: translateX(300px); }
+  52% { transform: translateX(300px); }
+  100% { transform: translateX(212px); }
 }
 
 @media print {
   .gr-limit-head,
   .gr-lay,
+  .gr-limit-foot,
   .gr-delta-mark,
-  .gr-needle,
-  .gr-limit-tick {
+  .gr-needle {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
-  .gr-delta-mark { transform: translate(54px, 0) !important; }
-  .gr-needle { transform: translate(447px, 0) !important; }
+  .gr-delta-mark { transform: translateX(38px) !important; }
+  .gr-needle { transform: translateX(212px) !important; }
   .gr-lay { opacity: 0.9 !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gr-limit-head,
-  .gr-lay,
-  .gr-delta-mark,
-  .gr-needle,
-  .gr-limit-tick {
+  .gr-limit.is-active .gr-limit-head,
+  .gr-limit.is-active .gr-lay,
+  .gr-limit.is-active .gr-delta-mark,
+  .gr-limit.is-active .gr-needle {
     animation: none !important;
   }
 }

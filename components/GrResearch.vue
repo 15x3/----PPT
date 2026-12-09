@@ -147,8 +147,8 @@ const findings = [
   min-height: 0;
   margin: 0;
   overflow: hidden;
-  background: #0b0e10;
-  border: 1px solid #3a454c;
+  background: #171e22;
+  border: 1px solid #424e56;
   border-left: 3px solid var(--accent);
 }
 .gr-research-photo::before {
@@ -175,8 +175,8 @@ const findings = [
   top: 12px;
   left: 12px;
   padding: 5px 8px 4px;
-  background: #08090a;
-  border: 1px solid #46525b;
+  background: #15171a;
+  border: 1px solid #4e5b65;
   font: 600 0.58rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   color: var(--fg);
@@ -193,8 +193,8 @@ const findings = [
   align-items: center;
   gap: 11px;
   padding: 0 14px;
-  background: #08090a;
-  border-top: 1px solid #46525b;
+  background: #15171a;
+  border-top: 1px solid #4e5b65;
   font: 500 0.68rem/1.35 var(--font-mono);
   letter-spacing: 0.05em;
   color: var(--fg);
@@ -247,7 +247,7 @@ const findings = [
   gap: 3px 12px;
   margin-top: 9px;
   padding: 7px 10px 8px;
-  background: #0b0d0f;
+  background: #181c21;
   border: 1px solid var(--line);
 }
 .gr-research-sites-label {
@@ -266,7 +266,7 @@ const findings = [
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 4px;
   padding-top: 5px;
-  border-top: 1px solid #1f262b;
+  border-top: 1px solid #283138;
 }
 .gr-research-slots span {
   padding-left: 9px;
@@ -332,7 +332,7 @@ const findings = [
   top: 50%;
   width: 16px;
   height: 1px;
-  background: #46525b;
+  background: #4e5b65;
 }
 .gr-research-mark::after {
   content: '';
@@ -426,8 +426,8 @@ const findings = [
 
 @media (hover: hover) {
   .gr-research-row:hover {
-    background: #111518;
-    border-color: #39444b;
+    background: #1d2328;
+    border-color: #414d55;
     transform: translateX(5px);
   }
   .gr-research-row:hover .gr-research-no,
@@ -444,7 +444,7 @@ const findings = [
 
   .gr-research-slots span:hover {
     color: var(--accent);
-    background: #111518;
+    background: #1d2328;
   }
 
   .gr-research-photo:hover img {
@@ -456,18 +456,18 @@ const findings = [
     color: var(--accent);
   }
   .gr-research-photo:hover .gr-research-caption {
-    background: #0b0e10;
+    background: #171e22;
   }
 
   .gr-research-panel-head:hover {
-    border-bottom-color: #39444b;
+    border-bottom-color: #414d55;
   }
   .gr-research-panel-head:hover h2 {
     color: var(--accent);
   }
 
   .gr-research-conclusion:hover {
-    background: #111518;
+    background: #1d2328;
   }
 }
 

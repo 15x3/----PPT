@@ -191,7 +191,7 @@ const loopStops = [
   display: flex;
   flex-direction: column;
   padding: 12px 13px 11px;
-  background: #0e1114;
+  background: #1a2025;
   border: 1px solid var(--line);
   border-top: 0;
   transition:
@@ -214,8 +214,8 @@ const loopStops = [
 }
 
 .gr-sim-node.on {
-  background: #111518;
-  border-color: #3d302b;
+  background: #1d2328;
+  border-color: #493933;
 }
 
 .gr-sim-node.on::before {
@@ -225,7 +225,7 @@ const loopStops = [
 /* popup: the current node lifts off the row with a hard pop */
 .gr-sim-node.cur {
   z-index: 3;
-  background: #151a1e;
+  background: #20272d;
   border-color: var(--accent);
   box-shadow:
     0 18px 36px rgba(0, 0, 0, 0.48),
@@ -264,7 +264,7 @@ const loopStops = [
 .gr-sim-node-tag {
   font: 500 0.46rem/1 var(--font-mono);
   letter-spacing: 0.14em;
-  color: #59636a;
+  color: #616c74;
 }
 
 .gr-sim-node-code {
@@ -302,13 +302,13 @@ const loopStops = [
   padding-top: 9px;
   font: 500 0.46rem/1 var(--font-mono);
   letter-spacing: 0.14em;
-  color: #5e686e;
+  color: #677178;
 }
 
 .gr-sim-node-foot i {
   width: 4px;
   height: 4px;
-  background: #3e474d;
+  background: #465057;
 }
 
 .gr-sim-node.on .gr-sim-node-foot i {
@@ -327,7 +327,7 @@ const loopStops = [
   display: block;
   width: 100%;
   height: 1px;
-  background: #39434a;
+  background: #414c54;
   transform-origin: left center;
 }
 
@@ -336,7 +336,7 @@ const loopStops = [
   position: absolute;
   right: -1px;
   top: -3px;
-  border-left: 6px solid #5d6a72;
+  border-left: 6px solid #65747c;
   border-top: 3px solid transparent;
   border-bottom: 3px solid transparent;
 }
@@ -358,7 +358,7 @@ const loopStops = [
   gap: 18px;
   margin-top: auto;
   padding: 12px 16px 10px;
-  background: #0a0c0e;
+  background: #161b1f;
   border: 1px solid var(--line);
 }
 
@@ -386,7 +386,7 @@ const loopStops = [
   margin-top: 8px;
   font: 500 0.45rem/1 var(--font-mono);
   letter-spacing: 0.12em;
-  color: #525d64;
+  color: #5a666e;
 }
 
 .gr-sim-loop-track {
@@ -397,7 +397,7 @@ const loopStops = [
 
 .gr-sim-rail {
   position: absolute;
-  background: #303a41;
+  background: #39444d;
   transition: background 0.25s ease;
 }
 
@@ -434,7 +434,7 @@ const loopStops = [
   position: absolute;
   right: -1px;
   top: -3px;
-  border-left: 6px solid #56636b;
+  border-left: 6px solid #5e6c75;
   border-top: 3px solid transparent;
   border-bottom: 3px solid transparent;
 }
@@ -444,7 +444,7 @@ const loopStops = [
   position: absolute;
   left: -1px;
   top: -3px;
-  border-right: 6px solid #56636b;
+  border-right: 6px solid #5e6c75;
   border-top: 3px solid transparent;
   border-bottom: 3px solid transparent;
 }
@@ -467,7 +467,7 @@ const loopStops = [
   width: 96px;
   transform: translateX(-50%);
   text-align: center;
-  background: #0a0c0e;
+  background: #161b1f;
   padding: 0 4px 4px;
 }
 
@@ -482,7 +482,7 @@ const loopStops = [
   margin-top: 3px;
   font: 500 0.44rem/1 var(--font-mono);
   letter-spacing: 0.12em;
-  color: #606b72;
+  color: #69757c;
 }
 
 .gr-sim-stop-dot {
@@ -492,8 +492,8 @@ const loopStops = [
   width: 7px;
   height: 7px;
   transform: translate(-50%, -50%);
-  background: #0a0c0e;
-  border: 1px solid #56636b;
+  background: #161b1f;
+  border: 1px solid #5e6c75;
 }
 
 .gr-sim-loop.on .gr-sim-stop-dot {
@@ -507,10 +507,10 @@ const loopStops = [
   top: 58px;
   transform: translateX(-50%);
   padding: 0 8px;
-  background: #0a0c0e;
+  background: #161b1f;
   font: 500 0.44rem/1 var(--font-mono);
   letter-spacing: 0.12em;
-  color: #566169;
+  color: #5e6a73;
   white-space: nowrap;
 }
 

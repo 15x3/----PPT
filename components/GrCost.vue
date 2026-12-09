@@ -215,7 +215,7 @@ onBeforeUnmount(() => stop())
   grid-template-columns: 36px minmax(0, 1fr);
   gap: 8px;
   padding: 10px 0 10px 12px;
-  border-left: 2px solid #3b464d;
+  border-left: 2px solid #434f57;
 }
 .gr-cost-step-no {
   padding-top: 3px;
@@ -258,7 +258,7 @@ onBeforeUnmount(() => stop())
   position: relative;
   width: 18px;
   height: 1px;
-  background: #56636b;
+  background: #5e6c75;
 }
 .gr-cost-connector-line::after {
   content: '';
@@ -302,7 +302,7 @@ onBeforeUnmount(() => stop())
   letter-spacing: -0.1em;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
-  text-shadow: 5px 5px 0 #2a1008;
+  text-shadow: 5px 5px 0 #37150b;
 }
 .gr-cost-unit {
   display: flex;
@@ -373,7 +373,7 @@ onBeforeUnmount(() => stop())
   width: 48px;
   height: 3px;
   margin: 14px 0 12px;
-  background: #46525b;
+  background: #4e5b65;
 }
 .gr-cost-policy-source {
   margin: 0;

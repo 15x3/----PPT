@@ -2,54 +2,53 @@
   <div class="gr-yolo" :class="{ 'is-active': isActive }" :data-active="active">
     <header class="gr-yh">
       <div class="gr-yh-main">
-        <div class="gr-eyebrow">DATA PIPELINE / 04 NODES</div>
-        <div class="gr-yh-title">任务五 <span class="sep">/</span> 火焰数据集与模型训练</div>
+        <h2 class="gr-yolo-title"><span class="gr-task-no">任务五</span> · 火焰数据集与训练<span class="gr-task-dot">.</span></h2>
       </div>
       <div class="gr-yh-note">
         <span class="tag">TASK 05</span>
-        <span>标准目录 + 单一类别「火」，模型文件备用部署 RDK</span>
+        <span>标准目录 + 单一类别「火」，模型文件留存，待部署 RDK</span>
       </div>
     </header>
 
     <div class="gr-pipe">
-      <template v-for="(n, i) in nodes" :key="n.no">
-        <div class="gr-node" :class="{ hot: isHot(i), past: i < active, end: n.end }">
-          <div class="gr-node-top">
-            <span class="gr-node-no">{{ n.no }}</span>
-            <span class="gr-node-stage">{{ n.stage }}</span>
+      <div v-for="(n, i) in nodes" :key="n.no" class="gr-col" :style="{ '--i': i }">
+        <div class="gr-node-wrap">
+          <div class="gr-node" :class="{ hot: isHot(i), past: i < active, end: n.end }">
+            <div class="gr-node-top">
+              <span class="gr-node-no">{{ n.no }}</span>
+              <span class="gr-node-stage">{{ n.stage }}</span>
+            </div>
+            <div class="gr-node-main">
+              <div class="gr-node-name">
+                <svg class="gr-node-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path v-for="d in n.icon" :key="d" :d="d" />
+                </svg>
+                {{ n.name }}
+              </div>
+              <div class="gr-node-desc">{{ n.desc }}</div>
+            </div>
           </div>
-          <div class="gr-node-name">
-            <svg class="gr-node-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path v-for="d in n.icon" :key="d" :d="d" />
-            </svg>
-            {{ n.name }}
+          <div v-if="i < nodes.length - 1" class="gr-arrow" :class="{ on: i < active || (active === 2 && i === 2) }" aria-hidden="true">
+            <svg viewBox="0 0 34 8"><path d="M0 4H26" /><path d="M22 1l5 3-5 3" /></svg>
           </div>
-          <div class="gr-node-desc">{{ n.desc }}</div>
         </div>
-        <div v-if="i < nodes.length - 1" class="gr-arrow" :class="{ on: i < active || (active === 2 && i === 2) }" aria-hidden="true">
-          <svg viewBox="0 0 34 8"><path d="M0 4H26" /><path d="M22 1l5 3-5 3" /></svg>
-        </div>
-      </template>
-    </div>
-
-    <div class="gr-notes">
-      <div class="gr-notes-label">
-        <div class="gr-notes-t">训练要点</div>
-        <div class="gr-notes-en">TRAINING NOTES</div>
+        <GrSlot
+          :label="n.slot"
+          note="赛前替换为实测截图"
+          kicker="SCREENSHOT"
+          ratio="16 / 9"
+        />
       </div>
-      <ul class="gr-notes-list">
-        <li v-for="(p, i) in points" :key="p" :style="{ '--i': i }">
-          <i class="mk" />
-          <span>{{ p }}</span>
-        </li>
-      </ul>
     </div>
 
-    <div class="gr-footline">
-      <span>DIR <b>images / labels</b></span>
-      <span>SPLIT <b>train · val</b></span>
-      <span>CLASS <b>「火」</b></span>
-      <span>BOARD <b>RDK</b></span>
+    <div class="gr-src">
+      <span class="gr-src-k">DATA SOURCE / 数据来源</span>
+      <ol class="gr-src-flow">
+        <li class="bad">网上图片 · 来源不明</li>
+        <li>实地采集图片与视频</li>
+        <li>清理模糊与重复</li>
+        <li class="good">专用数据集</li>
+      </ol>
     </div>
   </div>
 </template>
@@ -63,27 +62,24 @@ const isActive = useIsSlideActive()
 const nodes = [
   {
     no: '01', stage: 'DATASET', name: '建目录', desc: 'images / labels 下分 train 与 val', end: false,
+    slot: '截图位 · 数据集目录',
     icon: ['M3 7h6l2 2h10v10H3z'],
   },
   {
     no: '02', stage: 'LABEL', name: '做标注', desc: '框选火焰，生成 classes.txt 与 txt 坐标', end: false,
+    slot: '截图位 · 标注结果',
     icon: ['M4 4h16v16H4z', 'M4 9h16', 'M11 4v5'],
   },
   {
     no: '03', stage: 'TRAIN', name: '跑训练', desc: '产出模型文件', end: false,
+    slot: '截图位 · 训练日志',
     icon: ['M4 19V5', 'M4 19h16', 'M7 15l4-5 3 3 5-7'],
   },
   {
-    no: '04', stage: 'DEPLOY', name: 'RDK 开发板', desc: '模型文件备用部署', end: true,
+    no: '04', stage: 'DEPLOY', name: 'RDK 开发板', desc: '模型文件留存待部署', end: true,
+    slot: '截图位 · RDK 运行识别',
     icon: ['M7 7h10v10H7z', 'M10 10h4v4h-4z', 'M12 3v4', 'M12 17v4', 'M3 12h4', 'M17 12h4'],
   },
-]
-
-const points = [
-  '收集各场景火焰图片，保证识别泛化',
-  'val 验证集实时验证效果、防止过拟合',
-  '每一张标注图对应一个 txt 坐标文件',
-  '检测流回传看板，触发火情告警',
 ]
 
 // three states: draw the tree → label it → ship the weights
@@ -91,12 +87,15 @@ const isHot = (i: number) => i === props.active
 </script>
 
 <style scoped>
+/* 980 × 551 canvas, chrome on → 417px content band.
+   padding 18 + header 49.3 + gap 14 + pipeline 325.7 + padding 10 = 417.
+   Each of the 4 columns is 200.5 wide: node 202.9 + gap 10 + 16/9 slot 112.8. */
 .gr-yolo {
   display: flex;
   flex-direction: column;
   height: 100%;
   box-sizing: border-box;
-  padding: 16px 56px 10px;
+  padding: 18px 56px 10px;
   gap: 14px;
 }
 
@@ -109,48 +108,124 @@ const isHot = (i: number) => i === props.active
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
 }
-.gr-yh-title {
-  margin-top: 6px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.56rem;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+.gr-yh-main { min-width: 0; }
+.gr-yolo-title {
+  margin: 0;
+  font: 700 1.72rem/1.06 var(--font-display);
+  letter-spacing: -0.03em;
   white-space: nowrap;
 }
-.gr-yh-title .sep { color: var(--accent); padding: 0 2px; }
+.gr-task-no,
+.gr-task-dot { color: var(--accent); }
 .gr-yh-note {
   display: flex;
   align-items: flex-start;
+  flex: none;
   gap: 10px;
   max-width: 342px;
   padding-bottom: 3px;
-  font: 500 0.6rem/1.55 var(--font-body);
+  font: 500 0.78rem/1.55 var(--font-body);
   color: var(--fg-dim);
   text-align: right;
 }
 .gr-yh-note .tag {
   flex: none;
-  padding: 2px 5px;
+  padding: 3px 6px;
   border: 1px solid var(--line);
-  font: 700 0.48rem/1.2 var(--font-mono);
+  font: 700 0.65rem/1.2 var(--font-mono);
   letter-spacing: 0.14em;
   color: var(--fg);
 }
 
-/* ---------- pipeline ---------- */
+/* ---------- dataset source strip ---------- */
+.gr-src {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.gr-src-k {
+  flex: none;
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+.gr-src-flow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.gr-src-flow li {
+  position: relative;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  font: 500 0.78rem/1 var(--font-body);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.gr-src-flow li + li::before {
+  content: '→';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 700 0.78rem/1 var(--font-mono);
+  color: var(--fg-dim);
+}
+.gr-src-flow li.bad {
+  border-color: rgba(255, 77, 28, 0.5);
+  color: var(--bad);
+}
+.gr-src-flow li.good {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- pipeline: 4 equal columns, node + slot stacked ---------- */
 .gr-pipe {
-  display: grid;
-  grid-template-columns: 1fr 32px 1fr 32px 1fr 32px 0.94fr;
-  align-items: stretch;
-  height: 172px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 22px;
+}
+.gr-col {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gr-yolo .gr-col > :deep(.gr-slot) {
+  flex: 0 0 auto;
+  /* lift the label/note stack clear of the absolute "待补素材" tag */
+  padding-bottom: 1.6rem;
+}
+.gr-yolo .gr-col :deep(.gr-slot-label) { padding: 0 0.1rem; }
+
+.gr-node-wrap {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
 }
 
 .gr-node {
   position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 12px 14px 14px;
+  justify-content: center;
+  padding: 14px 15px 15px;
   background: var(--ink-2);
   border: 1px solid var(--line);
   transition: border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
@@ -166,14 +241,14 @@ const isHot = (i: number) => i === props.active
   transition: background 0.28s ease;
 }
 .gr-node.hot {
-  background: #17110d;
+  background: #281d16;
   border-color: rgba(255, 90, 31, 0.55);
   box-shadow: 7px 7px 0 rgba(255, 90, 31, 0.13);
 }
 .gr-node.hot::before { background: var(--accent); }
-.gr-node.past::before { background: #6a3320; }
-.gr-node.end { background: #0b0d0f; }
-.gr-node.end.hot { background: #17110d; }
+.gr-node.past::before { background: #783a24; }
+.gr-node.end { background: #181c21; }
+.gr-node.end.hot { background: #281d16; }
 
 .gr-node-top {
   display: flex;
@@ -181,23 +256,24 @@ const isHot = (i: number) => i === props.active
   gap: 8px;
 }
 .gr-node-no {
-  font: 700 2.05rem/0.92 var(--font-display);
+  font: 700 2.35rem/0.92 var(--font-display);
   letter-spacing: -0.04em;
-  color: #39434a;
+  color: #414c54;
   transition: color 0.28s ease;
 }
 .gr-node.hot .gr-node-no { color: var(--accent); }
 .gr-node-stage {
   margin-left: auto;
-  font: 600 0.46rem/1 var(--font-mono);
+  font: 600 0.65rem/1 var(--font-mono);
   letter-spacing: 0.16em;
-  color: #59646c;
+  color: #616d76;
 }
 .gr-node.hot .gr-node-stage { color: rgba(255, 154, 118, 0.85); }
 
+.gr-node-main { margin-top: 20px; }
 .gr-node-icon {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   flex: none;
   fill: none;
   stroke: var(--accent);
@@ -209,12 +285,12 @@ const isHot = (i: number) => i === props.active
   display: flex;
   align-items: center;
   gap: 7px;
-  margin-top: auto;
   padding-top: 9px;
-  border-top: 1px solid #242a2f;
+  border-top: 1px solid #2d353b;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 1.08rem;
+  line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--fg);
   transition: border-color 0.28s ease;
@@ -225,112 +301,52 @@ const isHot = (i: number) => i === props.active
 }
 .gr-node.past .gr-node-name {
   color: #939ea5;
-  border-top-color: #39434a;
+  border-top-color: #414c54;
 }
 .gr-node-desc {
   margin-top: 6px;
-  font: 500 0.63rem/1.55 var(--font-body);
+  min-height: 2.48rem;
+  font: 500 0.8rem/1.55 var(--font-body);
   color: var(--fg-dim);
   transition: color 0.28s ease;
 }
 .gr-node.hot .gr-node-desc { color: #cfd6da; }
 
 .gr-arrow {
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  width: 22px;
+  transform: translateY(-50%);
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  padding-top: 86px;
 }
 .gr-arrow svg {
-  width: 30px;
-  height: 8px;
+  width: 22px;
+  height: 5px;
   overflow: visible;
   fill: none;
-  stroke: #39434a;
+  stroke: #414c54;
   stroke-width: 1;
   transition: stroke 0.28s ease;
 }
 .gr-arrow.on svg { stroke: var(--accent); }
 
-/* ---------- notes ---------- */
-.gr-notes {
-  display: grid;
-  grid-template-columns: 88px 1fr;
-  align-content: center;
-  gap: 18px;
-  align-items: start;
-  flex: 1;
-  min-height: 0;
-  padding-top: 2px;
+/* ---------- entrance ---------- */
+.gr-yolo.is-active .gr-col {
+  animation: gr-col-in 0.44s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(120ms + var(--i) * 85ms);
 }
-.gr-notes-t {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.86rem;
-  padding-left: 8px;
-  border-left: 2px solid var(--accent);
-}
-.gr-notes-en {
-  margin-top: 4px;
-  padding-left: 8px;
-  font: 600 0.44rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  color: #59646c;
-}
-.gr-notes-list {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.gr-notes-list li {
-  display: grid;
-  grid-template-columns: 7px 1fr;
-  gap: 8px;
-  align-items: start;
-  padding-top: 9px;
-  border-top: 1px solid var(--line);
-  font: 500 0.66rem/1.55 var(--font-body);
-  color: #aeb7bd;
-  opacity: 0;
-}
-.gr-yolo.is-active .gr-notes-list li {
-  animation: gr-note-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(420ms + var(--i) * 90ms);
-}
-@keyframes gr-note-in {
-  from { opacity: 0; transform: translateY(8px); }
+@keyframes gr-col-in {
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
-.gr-notes-list .mk {
-  width: 6px;
-  height: 6px;
-  margin-top: 4px;
-  background: var(--accent);
-}
-
-/* ---------- bottom telemetry ---------- */
-.gr-footline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding-top: 7px;
-  border-top: 1px solid var(--line);
-  font: 500 0.47rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  color: #59646c;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.gr-footline b { color: var(--fg-dim); font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gr-notes-list li { opacity: 1 !important; animation: none !important; }
+  .gr-col { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 @media print {
-  .gr-notes-list li { opacity: 1 !important; animation: none !important; transform: none !important; }
+  .gr-col { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 </style>
