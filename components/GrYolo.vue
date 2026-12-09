@@ -32,12 +32,6 @@
             <svg viewBox="0 0 34 8"><path d="M0 4H26" /><path d="M22 1l5 3-5 3" /></svg>
           </div>
         </div>
-        <GrSlot
-          :label="n.slot"
-          note="赛前替换为实测截图"
-          kicker="SCREENSHOT"
-          ratio="16 / 9"
-        />
       </div>
     </div>
 
@@ -202,15 +196,7 @@ const isHot = (i: number) => i === props.active
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
-.gr-yolo .gr-col > :deep(.gr-slot) {
-  flex: 0 0 auto;
-  /* lift the label/note stack clear of the absolute "待补素材" tag */
-  padding-bottom: 1.6rem;
-}
-.gr-yolo .gr-col :deep(.gr-slot-label) { padding: 0 0.1rem; }
-
 .gr-node-wrap {
   position: relative;
   flex: 1 1 0;
@@ -224,8 +210,8 @@ const isHot = (i: number) => i === props.active
   min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 14px 15px 15px;
+  justify-content: space-between;
+  padding: 18px 18px 20px;
   background: var(--ink-2);
   border: 1px solid var(--line);
   transition: border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
@@ -256,7 +242,7 @@ const isHot = (i: number) => i === props.active
   gap: 8px;
 }
 .gr-node-no {
-  font: 700 2.35rem/0.92 var(--font-display);
+  font: 700 3.1rem/0.9 var(--font-display);
   letter-spacing: -0.04em;
   color: #414c54;
   transition: color 0.28s ease;
@@ -270,10 +256,10 @@ const isHot = (i: number) => i === props.active
 }
 .gr-node.hot .gr-node-stage { color: rgba(255, 154, 118, 0.85); }
 
-.gr-node-main { margin-top: 20px; }
+.gr-node-main { margin-top: auto; padding-top: 22px; }
 .gr-node-icon {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   flex: none;
   fill: none;
   stroke: var(--accent);
@@ -284,12 +270,12 @@ const isHot = (i: number) => i === props.active
 .gr-node-name {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   padding-top: 9px;
   border-top: 1px solid #2d353b;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.08rem;
+  font-size: 1.24rem;
   line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--fg);
@@ -304,9 +290,9 @@ const isHot = (i: number) => i === props.active
   border-top-color: #414c54;
 }
 .gr-node-desc {
-  margin-top: 6px;
+  margin-top: 8px;
   min-height: 2.48rem;
-  font: 500 0.8rem/1.55 var(--font-body);
+  font: 500 0.86rem/1.55 var(--font-body);
   color: var(--fg-dim);
   transition: color 0.28s ease;
 }
