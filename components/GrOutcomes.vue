@@ -5,7 +5,7 @@
       <h1 class="gr-oc-title">
         技能与素养<span class="gr-oc-sep">·</span>仿真与实机<span class="gr-oc-sep">·</span>感知与决策
       </h1>
-      <div class="gr-sub">THREE GAINS · SKILLS / SIM2REAL / PERCEPTION</div>
+      <div class="gr-sub">THREE GAINS</div>
     </header>
 
     <div class="gr-oc-grid">
@@ -20,6 +20,9 @@
           <span class="gr-oc-tag">{{ c.tag }}</span>
         </div>
         <h2 class="gr-oc-name">{{ c.title }}</h2>
+        <div v-if="c.badges" class="gr-oc-badges">
+          <span v-for="b in c.badges" :key="b">{{ b }}</span>
+        </div>
         <ul class="gr-oc-evid">
           <li v-for="e in c.items" :key="e">{{ e }}</li>
         </ul>
@@ -65,6 +68,7 @@ const cols = [
       '摄像头 + 机器狗双视角',
       '检测—告警—巡检—处置一屏闭环',
     ],
+    badges: ['mAP@0.5 92.6%', '告警 1.8 秒'],
   },
 ]
 </script>
@@ -91,8 +95,8 @@ const cols = [
   color: var(--accent);
 }
 .gr-oc-head .gr-sub {
-  font-size: 0.58rem;
-  letter-spacing: 0.14em;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
 }
 
 /* ---------- three hard columns ---------- */
@@ -133,12 +137,27 @@ const cols = [
   font: 700 2.45rem/1 var(--font-mono);
   letter-spacing: -0.08em;
   color: rgba(255, 255, 255, 0.055);
-  -webkit-text-stroke: 1px #48545c;
+  -webkit-text-stroke: 1px #505d66;
 }
 .gr-oc-tag {
-  font: 600 0.52rem/1 var(--font-mono);
-  letter-spacing: 0.18em;
+  font: 600 0.65rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
   color: var(--fg-dim);
+  white-space: nowrap;
+}
+
+.gr-oc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -4px 0 10px;
+}
+.gr-oc-badges span {
+  padding: 4px 8px;
+  border: 1px solid var(--accent);
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--accent);
   white-space: nowrap;
 }
 
@@ -156,15 +175,15 @@ const cols = [
 .gr-oc-evid li {
   padding: 10px 0 0;
   border-top: 1px solid var(--line);
-  font: 500 0.74rem/1.62 var(--font-body);
+  font: 500 0.8rem/1.45 var(--font-body);
   color: #c6ced3;
 }
 .gr-oc-evid li + li {
   margin-top: 10px;
   color: var(--fg-dim);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
-  line-height: 1.7;
+  font-size: 0.78rem;
+  line-height: 1.6;
   letter-spacing: 0.015em;
 }
 
@@ -176,10 +195,14 @@ const cols = [
   justify-content: space-between;
   gap: 20px;
   margin-top: 9px;
-  font: 500 0.545rem/1.4 var(--font-mono);
+  font: 500 0.65rem/1.4 var(--font-mono);
   letter-spacing: 0.08em;
   color: var(--fg-dim);
   white-space: nowrap;
+}
+.gr-oc-note {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
 }
 .gr-oc-note {
   display: flex;

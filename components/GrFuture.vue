@@ -99,8 +99,8 @@ const steps = [
   align-items: flex-end;
   gap: 4px;
   padding-bottom: 2px;
-  font: 500 0.545rem/1.4 var(--font-mono);
-  letter-spacing: 0.13em;
+  font: 500 0.65rem/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
   color: var(--fg-dim);
   text-align: right;
 }
@@ -177,11 +177,11 @@ const steps = [
   height: 11px;
   margin-left: -5.5px;
   background: var(--ink);
-  border: 1px solid #455159;
+  border: 1px solid #4d5a63;
   transition: background 0.26s ease, border-color 0.26s ease, transform 0.26s ease;
 }
 .gr-fu-step.done .gr-fu-node {
-  background: #5c2a14;
+  background: #6a3117;
   background: color-mix(in oklab, var(--accent) 38%, var(--ink));
   border-color: var(--accent);
 }
@@ -192,7 +192,7 @@ const steps = [
 }
 
 .gr-fu-stepno {
-  font: 700 0.58rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.2em;
   color: var(--fg-dim);
 }
@@ -207,7 +207,7 @@ const steps = [
 .gr-fu-step p {
   margin: 0 auto;
   max-width: 236px;
-  font: 500 0.69rem/1.62 var(--font-body);
+  font: 500 0.78rem/1.55 var(--font-body);
   color: var(--fg-dim);
 }
 .gr-fu-step.cur p {
@@ -222,8 +222,8 @@ const steps = [
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font: 500 0.53rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
+  font: 500 0.65rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
   color: rgba(255, 255, 255, 0.24);
 }
 .gr-fu-hint b {
@@ -240,8 +240,8 @@ const steps = [
   gap: 24px;
   padding-top: 9px;
   border-top: 1px solid var(--line);
-  font: 500 0.55rem/1.4 var(--font-mono);
-  letter-spacing: 0.08em;
+  font: 500 0.78rem/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
   color: var(--fg-dim);
 }
 .gr-fu-foot span:last-child {

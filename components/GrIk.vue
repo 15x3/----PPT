@@ -1,104 +1,134 @@
 <template>
-  <div class="gr-ik" :class="{ 'is-active': isActive }" :data-active="active">
+  <div class="gr-ik" :class="{ 'is-active': isActive }" :data-step="active">
     <header class="gr-ik-head">
-      <div>
-        <div class="gr-eyebrow">TASK 03 / INVERSE KINEMATICS</div>
-        <h2 class="gr-ik-title">数值迭代求解逆运动学<span class="gr-dot">.</span></h2>
-      </div>
-      <p class="gr-ik-head-r">不推导解析公式，用雅可比矩阵<br>把足端误差反推成关节弧度</p>
+      <h2 class="gr-ik-title"><span class="gr-task-no">任务三</span> · 数值迭代求逆解<span class="gr-task-dot">.</span></h2>
+      <p class="gr-ik-why"><b>非线性 · 多解</b>不走解析公式，用数值迭代</p>
     </header>
 
-    <div class="gr-ik-code">
-      <GrCode :code="lines" file="ik_solver.py" meta="TASK 03 · IK / CORE LOOP" />
-    </div>
+    <div class="gr-ik-body">
+      <!-- code + vector figure: the evidence -->
+      <section class="gr-ik-main" aria-label="IK 迭代求解代码与示意">
+        <div class="gr-ik-code">
+          <GrCode :code="lines" file="ik_solver.py" meta="TASK 03 · IK / CORE LOOP" />
+        </div>
 
-    <div class="gr-ik-bottom">
-      <GrFormula
-        :active="active"
-        title="雅可比反解"
-        :total="total"
-        :terms="terms"
-      />
+        <figure class="gr-ik-figure">
+          <figcaption class="gr-fig-cap">FIG. 03 / 足端目标 → 关节增量</figcaption>
+          <svg class="gr-fig-svg" viewBox="0 0 604 152" role="img" aria-label="足端目标点、误差向量 e，经阻尼雅可比映射为关节增量 delta q">
+            <defs>
+              <marker id="gr-ik-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#ff5a1f" />
+              </marker>
+            </defs>
 
-      <figure class="gr-ik-figure">
-        <figcaption class="gr-fig-cap">FIG. 03 / 足端目标 → 关节增量</figcaption>
-        <svg class="gr-fig-svg" viewBox="0 0 426 189" role="img" aria-label="足端目标点、误差向量 e，经雅可比映射为关节增量 delta q">
-          <defs>
-            <marker id="gr-ik-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-              <path d="M0,0 L6,3 L0,6 Z" fill="#ff5a1f" />
-            </marker>
-          </defs>
+            <!-- leg -->
+            <g class="gr-fig-leg">
+              <rect x="100" y="10" width="18" height="10" />
+              <line x1="109" y1="20" x2="86" y2="62" />
+              <line x1="86" y1="62" x2="120" y2="114" />
+              <line x1="106" y1="119" x2="134" y2="119" />
+            </g>
+            <circle class="gr-fig-knee" cx="86" cy="62" r="6" />
+            <text class="gr-fig-tx gr-fig-mini" x="128" y="143">p_site</text>
 
-          <!-- leg -->
-          <g class="gr-fig-leg">
-            <line x1="72" y1="34" x2="52" y2="92" />
-            <line x1="52" y1="92" x2="92" y2="152" />
-            <rect x="66" y="26" width="12" height="8" />
-            <line x1="82" y1="155" x2="104" y2="155" />
-          </g>
+            <!-- joint delta -->
+            <g class="gr-fig-dq" :class="{ lit: active >= 2 }">
+              <path d="M100.7 51.7 A18 18 0 0 1 100.7 72.3" fill="none" />
+              <text class="gr-fig-tx gr-fig-dq-t" x="112" y="66">&#916;q</text>
+            </g>
 
-          <!-- target -->
-          <g class="gr-fig-target" :class="{ lit: active === 0 }">
-            <circle cx="330" cy="52" r="7" />
-            <line x1="330" y1="38" x2="330" y2="66" />
-            <line x1="316" y1="52" x2="344" y2="52" />
-            <text class="gr-fig-tx" x="346" y="49">p*</text>
-            <text class="gr-fig-tx gr-fig-mini" x="330" y="30">TARGET</text>
-          </g>
+            <!-- target -->
+            <g class="gr-fig-target lit">
+              <circle cx="500" cy="38" r="7" />
+              <line x1="500" y1="24" x2="500" y2="52" />
+              <line x1="486" y1="38" x2="514" y2="38" />
+              <text class="gr-fig-tx gr-fig-mini" x="500" y="18" text-anchor="middle">TARGET</text>
+              <text class="gr-fig-tx" x="514" y="34">p*</text>
+            </g>
 
-          <!-- error vector -->
-          <g class="gr-fig-err" :class="{ lit: active >= 1 }">
-            <line
-              x1="98"
-              y1="148"
-              x2="318"
-              y2="60"
-              pathLength="1"
-              marker-end="url(#gr-ik-arrow)"
-            />
-            <text class="gr-fig-tx gr-fig-e" x="188" y="88">e</text>
-            <text class="gr-fig-tx gr-fig-mini" x="188" y="100">err = target - site</text>
-          </g>
+            <!-- error vector -->
+            <g class="gr-fig-err lit">
+              <line x1="124" y1="110" x2="491" y2="42" pathLength="1" marker-end="url(#gr-ik-arrow)" />
+              <text class="gr-fig-tx gr-fig-e" x="300" y="64">e</text>
+            </g>
 
-          <!-- jacobian mapping back to the joint -->
-          <g class="gr-fig-jac" :class="{ lit: active === 2 }">
-            <path d="M330 78 C 296 148, 150 178, 64 112" fill="none" stroke-dasharray="4 4" marker-end="url(#gr-ik-arrow)" />
-            <text class="gr-fig-tx gr-fig-mini" x="150" y="182">J&#7488;(JJ&#7488;+&#949;I)&#8315;&#185;</text>
-          </g>
+            <!-- damped jacobian mapping back to the joint -->
+            <g class="gr-fig-jac" :class="{ lit: active >= 1 }">
+              <path d="M494 52 C 440 128, 240 150, 98 96" fill="none" stroke-dasharray="4 4" marker-end="url(#gr-ik-arrow)" />
+              <text class="gr-fig-tx gr-fig-mini" x="330" y="147" text-anchor="middle">J&#7488;(JJ&#7488;+&#949;I)&#8315;&#185;</text>
+            </g>
+          </svg>
+        </figure>
+      </section>
 
-          <!-- joint delta -->
-          <g class="gr-fig-dq" :class="{ lit: active === 2 }">
-            <path d="M58.5 73.1 A20 20 0 0 1 63.1 108.6" fill="none" />
-            <text class="gr-fig-tx gr-fig-dq-t" x="72" y="98">&#916;q</text>
-          </g>
+      <!-- the three steps: the point of the page -->
+      <section class="gr-ik-steps" aria-label="三步迭代">
+        <article
+          v-for="(s, i) in steps"
+          :key="s.no"
+          class="gr-step"
+          :class="{ on: active >= i, cur: active === i }"
+        >
+          <div class="gr-step-top">
+            <span class="gr-step-no">{{ s.no }}</span>
+            <b class="gr-step-name">{{ s.cn }}</b>
+            <em class="gr-step-en">{{ s.en }}</em>
+          </div>
+          <div class="gr-step-tex" v-html="tex(s.m)" />
+          <p class="gr-step-v">{{ s.v }}</p>
+        </article>
 
-          <text class="gr-fig-tx gr-fig-mini" x="60" y="170">p_site</text>
-        </svg>
-      </figure>
+        <div class="gr-ik-result" :class="{ on: active >= 2 }">
+          <b>8</b>
+          <div class="gr-ik-result-tx">
+            <strong>次迭代内收敛</strong>
+            <span>误差小于容差即提前终止</span>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useIsSlideActive } from '@slidev/client'
+import katex from 'katex'
 
 defineProps({ active: { type: Number, default: 0 } })
 const isActive = useIsSlideActive()
 
+const tex = (s: string) => katex.renderToString(s, { throwOnError: false, displayMode: false })
+
 const lines = [
   { code: 'for _ in range(8):', note: '' },
   { code: 'mujoco.mj_forward(m, d)', note: '' },
-  { code: "err = target - d.site_xpos[leg['site']]", note: '误差 e' },
-  { code: "jac = mujoco.mj_jacSite(m, d, jac, None, leg['site'])", note: '雅可比 J' },
-  { code: 'delta = j.T @ solve(j @ j.T + eye(3) * 1e-6, err)', note: '增量 Δq' },
+  { code: "err = target - d.site_xpos[leg['site']]", note: '' },
+  { code: "jac = mujoco.mj_jacSite(m, d, jac, None, leg['site'])", note: '' },
+  { code: 'delta = j.T @ solve(j @ j.T + eye(3) * 1e-6, err)', note: '' },
 ]
 
-const total = '\\Delta q = J^{\\top}(JJ^{\\top}+\\varepsilon I)^{-1}\\,e'
-
-const terms = [
-  { tex: 'e = p_{\\mathrm{target}} - p_{\\mathrm{site}}', label: '给定目标 / 步态程序告诉足端下一步去哪里' },
-  { tex: 'J = \\partial p_{\\mathrm{site}} / \\partial q', label: '求误差与雅可比 / mj_jacSite 取足端位置雅可比' },
-  { tex: 'J^{\\top}(JJ^{\\top}+\\varepsilon I)^{-1}\\,e', label: '反推关节量 / 三维误差反推两个关节弧度' },
+const steps = [
+  {
+    no: '01',
+    cn: '误差 e',
+    en: 'ERROR',
+    m: 'e = p^{*} - p_{\\mathrm{site}}',
+    v: '目标点减当前足端，得到三维误差',
+  },
+  {
+    no: '02',
+    cn: '雅可比 J',
+    en: 'JACOBIAN',
+    m: 'J = \\partial p_{\\mathrm{site}} / \\partial q',
+    v: '足端位置对关节角的偏导',
+  },
+  {
+    no: '03',
+    cn: '增量 Δq',
+    en: 'DELTA',
+    m: '\\Delta q = J^{\\top}(JJ^{\\top}+\\varepsilon I)^{-1} e',
+    v: '阻尼最小二乘，反推关节弧度',
+  },
 ]
 </script>
 
@@ -114,93 +144,112 @@ const terms = [
 
 /* ---------- head ---------- */
 .gr-ik-head {
+  flex: none;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 30px;
-  padding-bottom: 6px;
+  gap: 24px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
 }
 .gr-ik-title {
-  margin: 5px 0 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.5rem;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  margin: 0;
+  font: 700 1.72rem/1.06 var(--font-display);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
-.gr-dot { color: var(--accent); }
-.gr-ik-head-r {
+.gr-task-no,
+.gr-task-dot { color: var(--accent); }
+.gr-ik-why {
   margin: 0 0 2px;
-  text-align: right;
-  font: 500 0.58rem/1.55 var(--font-mono);
-  letter-spacing: 0.03em;
+  font: 500 0.78rem/1.3 var(--font-mono);
   color: var(--fg-dim);
+  white-space: nowrap;
+}
+.gr-ik-why b {
+  margin-right: 9px;
+  font-weight: 700;
+  color: var(--accent);
 }
 
-/* ---------- code strip ---------- */
-.gr-ik-code {
-  margin-top: 7px;
-}
-
-/* tighter term rhythm so the three steps sit inside the body */
-.gr-ik :deep(.gr-term) {
-  gap: 5px;
-  padding: 5px 8px;
-}
-
-/* ---------- bottom: formula + vector figure ---------- */
-.gr-ik-bottom {
+/* ---------- body ---------- */
+.gr-ik-body {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 420px 1fr;
-  gap: 24px;
-  padding-top: 6px;
+  grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+  gap: 18px;
+  padding-top: 10px;
 }
 
+/* ---------- left: code + figure ---------- */
+.gr-ik-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 10px;
+}
+.gr-ik-code { min-width: 0; }
+.gr-ik-code :deep(.gr-ide-bar) {
+  padding: 6px 12px;
+  font-size: 0.65rem;
+}
+.gr-ik-code :deep(.gr-ide-body) {
+  padding: 10px 12px;
+  font-size: 0.66rem;
+  line-height: 1.75;
+}
+.gr-ik-code :deep(.gr-code-line) {
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 8px;
+}
+.gr-ik-code :deep(.gr-code-note) { display: none; }
+
 .gr-ik-figure {
-  position: relative;
   margin: 0;
   min-width: 0;
-  border-left: 1px solid var(--line);
-  padding-left: 20px;
   display: flex;
   flex-direction: column;
 }
 .gr-fig-cap {
-  font: 700 0.5rem/1 var(--font-mono);
-  letter-spacing: 0.18em;
+  margin: 0 0 4px;
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
   color: var(--fg-dim);
-  margin-bottom: 4px;
+  white-space: nowrap;
 }
 .gr-fig-svg {
   display: block;
   width: 100%;
-  flex: 1;
-  min-height: 0;
+  height: auto;
   overflow: visible;
 }
 
 .gr-fig-leg line {
-  stroke: #8b959c;
+  stroke: #95a0a8;
   stroke-width: 2;
   stroke-linecap: butt;
 }
 .gr-fig-leg rect {
   fill: none;
-  stroke: #8b959c;
+  stroke: #95a0a8;
   stroke-width: 1;
+}
+.gr-fig-knee {
+  fill: #12171a;
+  stroke: #95a0a8;
+  stroke-width: 1.6;
 }
 
 .gr-fig-tx {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  fill: #77828a;
+  font-size: 15px;
+  fill: #818c95;
   transition: fill 0.22s ease;
 }
-.gr-fig-mini { font-size: 9px; letter-spacing: 0.04em; }
-.gr-fig-e { font-style: italic; font-size: 12.5px; }
+.gr-fig-mini { font-size: 14.8px; letter-spacing: 0.02em; }
+.gr-fig-e { font-style: italic; font-size: 17px; }
 
 .gr-fig-target circle,
 .gr-fig-target line {
@@ -210,6 +259,7 @@ const terms = [
   opacity: 0.55;
   transition: stroke 0.22s ease, opacity 0.22s ease;
 }
+.gr-fig-target .gr-fig-tx { fill: #95a0a8; }
 .gr-fig-target.lit circle,
 .gr-fig-target.lit line {
   stroke: var(--accent);
@@ -222,49 +272,166 @@ const terms = [
   stroke-width: 1.5;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  opacity: 0.4;
+  opacity: 0.32;
   transition: opacity 0.22s ease;
 }
 .gr-fig-err.lit line { opacity: 1; }
-.gr-fig-err.lit .gr-fig-e,
-.gr-fig-err.lit .gr-fig-mini { fill: var(--accent); }
+.gr-fig-err.lit .gr-fig-e { fill: var(--accent); }
 
 .gr-fig-jac path {
   stroke: var(--accent);
   stroke-width: 1;
-  opacity: 0.38;
+  opacity: 0.32;
   transition: opacity 0.22s ease;
 }
-.gr-fig-jac.lit path {
-  opacity: 1;
-}
+.gr-fig-jac.lit path { opacity: 1; }
 .gr-fig-jac.lit .gr-fig-mini { fill: rgba(255, 90, 31, 0.75); }
 
 .gr-fig-dq path {
-  stroke: #8b959c;
+  stroke: #95a0a8;
   stroke-width: 1.4;
   opacity: 0.45;
-  transition: stroke 0.22s ease, opacity 0.22s ease;
+  transition: stroke 0.22s ease;
 }
 .gr-fig-dq.lit path {
   stroke: var(--accent);
   opacity: 1;
 }
-.gr-fig-dq-t {
-  font-size: 10px;
-}
+.gr-fig-dq-t { font-size: 15px; }
 .gr-fig-dq.lit .gr-fig-dq-t { fill: var(--accent); }
+
+/* ---------- right: three steps + result ---------- */
+.gr-ik-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+}
+.gr-step {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 12px 7px 14px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--line);
+  background: #171e22;
+  opacity: 0.55;
+  transition: opacity 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+}
+.gr-step.on { opacity: 0.84; }
+.gr-ik[data-step='2'] .gr-step { opacity: 1; }
+.gr-step.cur {
+  opacity: 1;
+  border-left-color: var(--accent);
+  background: linear-gradient(90deg, rgba(255, 90, 31, 0.12), rgba(255, 90, 31, 0.02) 70%, transparent);
+}
+.gr-step-top {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  min-width: 0;
+}
+.gr-step-no {
+  font: 700 0.65rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.gr-step-name {
+  font: 700 1.05rem/1.1 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.gr-step-en {
+  margin-left: auto;
+  font: 600 0.65rem/1 var(--font-mono);
+  font-style: normal;
+  letter-spacing: 0.14em;
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+.gr-step-tex {
+  font-size: 0.95rem;
+  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.gr-step-tex :deep(.katex) { font-size: 1em; color: inherit; }
+.gr-step.cur .gr-step-tex { color: rgba(255, 255, 255, 0.88); }
+.gr-step-v {
+  margin: 0;
+  font: 500 0.78rem/1.3 var(--font-body);
+  color: var(--fg-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gr-step.cur .gr-step-v { color: var(--fg); }
+
+.gr-ik-result {
+  flex: 0 0 54px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 90, 31, 0.42);
+  background: rgba(255, 90, 31, 0.07);
+  opacity: 0.45;
+  transition: opacity 0.24s ease;
+}
+.gr-ik-result.on { opacity: 1; }
+.gr-ik-result b {
+  font: 700 2.05rem/1.15 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+.gr-ik-result-tx strong {
+  display: block;
+  font: 700 0.92rem/1.2 var(--font-display);
+  color: var(--fg);
+}
+.gr-ik-result-tx span {
+  display: block;
+  margin-top: 3px;
+  font: 500 0.78rem/1.2 var(--font-body);
+  color: var(--fg-dim);
+}
+
+/* ---------- code highlight per step (cumulative) ---------- */
+.gr-ik[data-step='0'] :deep(.gr-code-line:nth-child(-n + 3)),
+.gr-ik[data-step='1'] :deep(.gr-code-line:nth-child(-n + 4)),
+.gr-ik[data-step='2'] :deep(.gr-code-line:nth-child(-n + 5)) {
+  background: linear-gradient(90deg, rgba(255, 90, 31, 0.07), transparent 80%);
+}
+.gr-ik[data-step='0'] :deep(.gr-code-line:nth-child(3)),
+.gr-ik[data-step='1'] :deep(.gr-code-line:nth-child(4)),
+.gr-ik[data-step='2'] :deep(.gr-code-line:nth-child(5)) {
+  background: linear-gradient(90deg, rgba(255, 90, 31, 0.18), rgba(255, 90, 31, 0.02) 76%, transparent);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
 
 /* ---------- entrance ---------- */
 .gr-ik.is-active .gr-ik-head {
   animation: gr-ik-head-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
+.gr-ik.is-active .gr-ik-main {
+  animation: gr-ik-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s both;
+}
 .gr-ik.is-active .gr-fig-err line {
   animation: gr-ik-draw 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s both;
 }
-.gr-ik.is-active .gr-ik-bottom {
-  animation: gr-ik-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.18s both;
+.gr-ik.is-active .gr-step {
+  animation: gr-ik-slide 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
+.gr-ik.is-active .gr-step:nth-child(2) { animation-delay: 0.2s; }
+.gr-ik.is-active .gr-step:nth-child(3) { animation-delay: 0.28s; }
+.gr-ik.is-active .gr-ik-result { animation: gr-ik-slide 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.36s both; }
+
 @keyframes gr-ik-head-in {
   from { opacity: 0; transform: translateY(-7px); }
   to { opacity: 1; transform: none; }
@@ -277,21 +444,30 @@ const terms = [
   from { transform: translateY(10px); }
   to { transform: none; }
 }
+@keyframes gr-ik-slide {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: none; }
+}
 
 @media print {
   .gr-ik-head,
-  .gr-ik-bottom,
+  .gr-ik-main,
+  .gr-step,
+  .gr-ik-result,
   .gr-fig-err line {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
     stroke-dashoffset: 0 !important;
   }
+  .gr-step { opacity: 0.9 !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gr-ik-head,
-  .gr-ik-bottom,
-  .gr-fig-err line {
+  .gr-ik.is-active .gr-ik-head,
+  .gr-ik.is-active .gr-ik-main,
+  .gr-ik.is-active .gr-step,
+  .gr-ik.is-active .gr-ik-result,
+  .gr-ik.is-active .gr-fig-err line {
     animation: none !important;
   }
 }

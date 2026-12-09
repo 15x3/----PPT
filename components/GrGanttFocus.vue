@@ -79,24 +79,24 @@ import { useSlideContext } from '@slidev/client'
 const { $clicks } = useSlideContext()
 
 const lanes = [
-  { id: 'host', no: '01', name: '主讲', role: 'PRESENTER', color: '#ff5a1f', ink: '#08090a' },
-  { id: 'two', no: '02', name: '二号', role: 'SIM TO REAL', color: '#c8f135', ink: '#08090a' },
-  { id: 'three', no: '03', name: '三号', role: '模型训练师', color: '#5b7180', ink: '#eef1f2' },
-  { id: 'four', no: '04', name: '四号', role: '数据看板', color: '#eef1f2', ink: '#08090a' },
+  { id: 'host', no: '01', name: '主讲', role: 'PRESENTER', color: '#ff5a1f', ink: '#15171a' },
+  { id: 'two', no: '02', name: '二号', role: 'SIM TO REAL', color: '#c8f135', ink: '#15171a' },
+  { id: 'three', no: '03', name: '三号', role: '模型训练师', color: '#637b8b', ink: '#eef1f2' },
+  { id: 'four', no: '04', name: '四号', role: '数据看板', color: '#eef1f2', ink: '#15171a' },
 ]
 
 const tasks = [
   { no: '01', name: '交换机配置', laneId: 'four' },
-  { no: '02', name: '编写 URDF 模型', laneId: 'three' },
+  { no: '02', name: 'URDF 建模', laneId: 'three' },
   { no: '03', name: 'IK 值编写', laneId: 'host' },
-  { no: '04', name: 'PPO 奖励机制代码编写', laneId: 'two' },
-  { no: '05', name: '数据标注与 YOLO 模型训练', laneId: 'three' },
+  { no: '04', name: 'PPO 奖励编写', laneId: 'two' },
+  { no: '05', name: '标注与训练', laneId: 'three' },
   { no: '06', name: 'PPO 强化学习训练', laneId: 'two' },
   { no: '07', name: 'MuJoCo 仿真测试', laneId: 'host' },
-  { no: '08', name: '看板编写 + 数据接入', laneId: 'four' },
-  { no: '09', name: '实机测试 + 修正', laneId: 'two' },
-  { no: '10', name: 'RDK 运行 YOLO 模型展示', laneId: 'three' },
-  { no: '11', name: '数据看板的最终呈现与测试', laneId: 'four' },
+  { no: '08', name: '看板与接入', laneId: 'four' },
+  { no: '09', name: '实机测试修正', laneId: 'two' },
+  { no: '10', name: 'RDK 跑 YOLO', laneId: 'three' },
+  { no: '11', name: '看板呈现', laneId: 'four' },
 ]
 
 const laneMap = new Map(lanes.map(l => [l.id, l]))
@@ -120,7 +120,7 @@ const current = computed(() => {
   display: flex;
   flex-direction: column;
   padding: 34px 48px 30px;
-  background: #0a0d0f;
+  background: #161c21;
   color: var(--fg);
   overflow: hidden;
 }
@@ -211,7 +211,7 @@ const current = computed(() => {
   padding: 0 0 4px 10px;
   font: 500 0.4rem/1 var(--font-mono);
   letter-spacing: 0.12em;
-  color: #566169;
+  color: #5e6a73;
 }
 .gf-axis-track { position: relative; }
 .gf-axis-track span {
@@ -219,7 +219,7 @@ const current = computed(() => {
   bottom: 5px;
   transform: translateX(-50%);
   font: 500 0.42rem/1 var(--font-mono);
-  color: #4e5960;
+  color: #56626a;
 }
 
 /* ---------- lanes ---------- */
@@ -258,7 +258,7 @@ const current = computed(() => {
 .gf-lane-no {
   font: 700 0.42rem/1 var(--font-mono);
   letter-spacing: 0.1em;
-  color: #6a757c;
+  color: #737f87;
 }
 .gf-lane-label b {
   font: 700 0.76rem/1.1 var(--font-body);
@@ -270,7 +270,7 @@ const current = computed(() => {
   font: 500 0.4rem/1.1 var(--font-mono);
   font-style: normal;
   letter-spacing: 0.06em;
-  color: #667178;
+  color: #6f7b82;
   white-space: nowrap;
 }
 .gf-lane.on .gf-lane-label b { color: var(--accent); }
@@ -278,14 +278,14 @@ const current = computed(() => {
 .gf-track {
   position: relative;
   min-width: 0;
-  background: #0a0d0f;
+  background: #161c21;
 }
 .gf-grid {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 1px;
-  background: #1a2126;
+  background: #232d34;
 }
 
 /* ---------- bars ---------- */
@@ -308,12 +308,12 @@ const current = computed(() => {
   transition: opacity 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 .gf-bar-no {
-  font: 700 0.42rem/1 var(--font-mono);
+  font: 700 0.66rem/1 var(--font-mono);
   letter-spacing: 0.06em;
   opacity: 0.72;
 }
 .gf-bar-name {
-  font: 600 0.55rem/1.22 var(--font-body);
+  font: 600 0.78rem/1.22 var(--font-body);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;

@@ -2,8 +2,8 @@
   <div class="gr-stream" :class="{ 'is-active': isActive }">
     <header class="gr-stream-head">
       <div>
-        <div class="gr-eyebrow">TASK 10 / RDK STREAM</div>
-        <h2 class="gr-stream-title">任务十 · 推流服务配置<span>.</span></h2>
+        <div class="gr-eyebrow">TASK 09 / RDK STREAM</div>
+        <h2 class="gr-stream-title"><span class="gr-task-no">任务九</span> · 推流服务配置<span class="gr-task-dot">.</span></h2>
       </div>
       <div class="gr-stream-meta">
         <i />
@@ -22,13 +22,8 @@
           <GrCode
             :code="commands"
             file="rdk-cam.sh"
-            meta="TASK 10 · STREAM"
+            meta="TASK 09 · STREAM"
           />
-        </div>
-
-        <div class="gr-stream-note">
-          <span>SOURCE</span>
-          <p>摄像头画面稳定推送，火焰识别与看板呈现的数据源头就绪</p>
         </div>
       </section>
 
@@ -48,6 +43,17 @@
           <div><span>INPUT</span><b>CAMERA → RDK</b></div>
         </div>
       </aside>
+    </div>
+
+    <div class="gr-priv">
+      <svg class="gr-priv-icon" viewBox="0 0 40 24" aria-hidden="true">
+        <rect x="1" y="4" width="16" height="12" />
+        <circle cx="9" cy="10" r="3.2" />
+        <path d="M20 10h8M25 6l4 4-4 4" />
+        <path d="M33 6v12M37 9v6" />
+      </svg>
+      <span class="gr-priv-k">PRIVACY / 隐私</span>
+      <p>画面可能拍到屏幕、文件、人脸等敏感信息 → 关机前自动删除不再需要的数据</p>
     </div>
   </div>
 </template>
@@ -73,7 +79,7 @@ const isActive = useIsSlideActive()
 <style scoped>
 .gr-stream {
   display: grid;
-  grid-template-rows: 52px minmax(0, 1fr);
+  grid-template-rows: 52px minmax(0, 1fr) auto;
   gap: 12px;
   height: 100%;
   padding: 18px 56px 12px;
@@ -90,8 +96,8 @@ const isActive = useIsSlideActive()
 }
 .gr-stream-title {
   margin: 3px 0 0;
-  font: 700 1.95rem/1 var(--font-display);
-  letter-spacing: -0.035em;
+  font: 700 1.72rem/1.06 var(--font-display);
+  letter-spacing: -0.03em;
 }
 .gr-stream-title span { color: var(--accent); }
 .gr-stream-meta {
@@ -99,7 +105,7 @@ const isActive = useIsSlideActive()
   align-items: center;
   gap: 8px;
   padding-bottom: 3px;
-  font: 700 0.58rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.16em;
   color: var(--fg-dim);
   white-space: nowrap;
@@ -135,13 +141,13 @@ const isActive = useIsSlideActive()
 }
 .gr-stream-cap em {
   margin-right: 5px;
-  font: 700 0.58rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   font-style: normal;
   letter-spacing: 0.1em;
   color: var(--accent);
 }
 .gr-stream-cap b {
-  font: 700 0.58rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   color: var(--accent);
   letter-spacing: 0.12em;
 }
@@ -164,38 +170,50 @@ const isActive = useIsSlideActive()
   padding: 6px 14px;
 }
 .gr-code-wrap :deep(.gr-code-line) {
-  grid-template-columns: 20px minmax(0, 1fr) 128px;
-  padding: 12px 0;
+  grid-template-columns: 20px minmax(0, 1fr) 148px;
+  padding: 9px 0;
   border-bottom: 1px solid rgba(36, 42, 47, 0.62);
-  font-size: 0.66rem;
+  font-size: 0.65rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .gr-code-wrap :deep(.gr-code-line:last-child) {
   border-bottom: 0;
 }
 .gr-code-wrap :deep(.gr-code-note) {
-  font-size: 0.58rem;
+  font-size: 0.78rem;
+}
+.gr-code-wrap :deep(.gr-ide-bar) {
+  font-size: 0.65rem;
 }
 
-.gr-stream-note {
+/* ---------- privacy bar ---------- */
+.gr-priv {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--accent);
-  background: #0b0e10;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
 }
-.gr-stream-note span {
+.gr-priv-icon {
   flex: none;
-  padding-top: 2px;
-  font: 700 0.58rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  color: var(--accent);
+  width: 40px;
+  height: 24px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
 }
-.gr-stream-note p {
+.gr-priv-k {
+  flex: none;
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.gr-priv p {
   margin: 0;
   font: 500 0.78rem/1.4 var(--font-body);
-  color: var(--fg);
+  color: var(--fg-dim);
 }
 
 /* ---------- hardware ---------- */
@@ -211,7 +229,7 @@ const isActive = useIsSlideActive()
   flex: 1;
   min-height: 0;
   margin: 0;
-  border: 1px solid #3a4247;
+  border: 1px solid #434d53;
   background: #000;
   overflow: hidden;
   box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.5);
@@ -253,7 +271,7 @@ const isActive = useIsSlideActive()
   padding: 4px 6px;
   border: 1px solid rgba(255, 90, 31, 0.55);
   background: rgba(7, 9, 10, 0.82);
-  font: 700 0.58rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   color: var(--accent);
 }
@@ -273,7 +291,7 @@ const isActive = useIsSlideActive()
 .gr-hw-spec {
   flex: none;
   border: 1px solid var(--line);
-  background: #0b0e10;
+  background: #171e22;
 }
 .gr-hw-spec div {
   display: flex;
@@ -285,12 +303,12 @@ const isActive = useIsSlideActive()
 }
 .gr-hw-spec div:first-child { border-top: 0; }
 .gr-hw-spec span {
-  font: 700 0.58rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   color: var(--fg-dim);
 }
 .gr-hw-spec b {
-  font: 700 0.6rem/1.2 var(--font-mono);
+  font: 700 0.65rem/1.2 var(--font-mono);
   letter-spacing: 0.02em;
   color: var(--fg);
   text-align: right;
@@ -327,4 +345,7 @@ const isActive = useIsSlideActive()
     animation: none !important;
   }
 }
+
+.gr-task-no,
+.gr-task-dot { color: var(--accent); }
 </style>

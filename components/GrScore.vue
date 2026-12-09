@@ -43,7 +43,7 @@ const isActive = useIsSlideActive()
 
 const metrics = [
   { value: 92.6, dec: 1, unit: '%', label: 'mAP@0.5', note: '火焰检测精度' },
-  { value: 1.8, dec: 1, unit: 's', label: '全链路告警', note: '火焰出现到看板提示' },
+  { value: 1.8, dec: 1, unit: '秒', label: '全链路告警', note: '火焰出现到看板提示' },
   { value: 100, dec: 0, unit: '万步', label: '仿真训练', note: '累计强化学习规模' },
   { value: 2, dec: 0, unit: '公里+', label: '实机巡测', note: '真实地面累计里程' },
   { value: 20, dec: 0, unit: '次', label: '火焰告警演练', note: '全流程演练次数' },
@@ -144,10 +144,14 @@ onUnmounted(() => {
   align-items: flex-end;
   gap: 4px;
   padding-bottom: 2px;
-  font: 500 0.55rem/1.4 var(--font-mono);
-  letter-spacing: 0.13em;
+  font: 500 0.65rem/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
   color: var(--fg-dim);
   text-align: right;
+}
+.gr-sc-meta span:last-child {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
 }
 .gr-sc-meta span:first-child {
   color: var(--accent);
@@ -191,7 +195,7 @@ onUnmounted(() => {
 }
 .gr-sc-num em {
   font-style: normal;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--accent);
@@ -215,7 +219,7 @@ onUnmounted(() => {
 }
 .gr-sc-note {
   margin-top: 4px;
-  font: 500 0.62rem/1.4 var(--font-mono);
+  font: 500 0.78rem/1.4 var(--font-mono);
   letter-spacing: 0.02em;
   color: var(--fg-dim);
   white-space: nowrap;
@@ -229,8 +233,8 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   margin: 9px 0 0;
-  font: 500 0.55rem/1.4 var(--font-mono);
-  letter-spacing: 0.06em;
+  font: 500 0.78rem/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
   color: var(--fg-dim);
 }
 .gr-sc-foot i {

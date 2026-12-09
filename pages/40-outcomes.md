@@ -2,7 +2,6 @@
 layout: gr
 chrome: true
 kicker: '07 / 07 · 成果总结'
-meta: 'OUTCOMES / THREE GAINS'
 ---
 
 <GrOutcomes />

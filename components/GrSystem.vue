@@ -199,9 +199,9 @@ const caps = [
   position: relative;
   height: 100%;
   min-height: 0;
-  border: 1px solid #39434b;
+  border: 1px solid #414c55;
   border-left: 4px solid var(--accent);
-  background: #0a0c0e;
+  background: #161b1f;
   overflow: hidden;
 }
 .gr-system-photo img {

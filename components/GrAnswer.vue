@@ -101,8 +101,8 @@ const rows = [
   align-items: flex-end;
   gap: 4px;
   padding-bottom: 2px;
-  font: 500 0.545rem/1.4 var(--font-mono);
-  letter-spacing: 0.13em;
+  font: 500 0.65rem/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
   color: var(--fg-dim);
   text-align: right;
 }
@@ -137,7 +137,7 @@ const rows = [
   gap: 11px;
 }
 .gr-an-no {
-  font: 700 0.56rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   color: var(--fg-dim);
 }
@@ -153,7 +153,7 @@ const rows = [
 .gr-an-why {
   margin: 7px 0 0;
   max-width: 262px;
-  font: 500 0.66rem/1.55 var(--font-body);
+  font: 500 0.78rem/1.55 var(--font-body);
   color: var(--fg-dim);
 }
 
@@ -185,8 +185,8 @@ const rows = [
   align-items: center;
   gap: 8px;
   margin-top: 7px;
-  font: 500 0.575rem/1.4 var(--font-mono);
-  letter-spacing: 0.08em;
+  font: 500 0.78rem/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
   color: var(--fg-dim);
 }
 .gr-an-check i {
@@ -204,10 +204,11 @@ const rows = [
   justify-content: space-between;
   gap: 24px;
   padding-top: 9px;
-  font: 500 0.55rem/1.4 var(--font-mono);
-  letter-spacing: 0.08em;
+  font: 500 0.65rem/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
   color: var(--fg-dim);
 }
+.gr-an-foot span:first-child { font-size: 0.78rem; letter-spacing: 0.02em; }
 .gr-an-foot span:last-child {
   color: rgba(255, 255, 255, 0.26);
   white-space: nowrap;

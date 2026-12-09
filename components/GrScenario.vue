@@ -32,13 +32,11 @@
               v-for="(f, i) in fires"
               :key="i"
               class="gr-fire"
-              :style="{
-                left: f.left,
-                bottom: f.bottom,
-                fontSize: `${f.fs}px`,
-                opacity: f.opacity,
-                animationDelay: f.delay,
-              }"
+              :cols="f.cols"
+              :rows="f.rows"
+              :fs="f.fs"
+              :speed="f.speed"
+              :style="{ left: f.left, opacity: f.opacity, animationDelay: f.delay }"
             />
           </div>
           <span class="gr-night-corner c1" />
@@ -104,12 +102,11 @@ const timeline: TimelineStep[] = [
 const isActive = useIsSlideActive()
 
 const fires = [
-  { left: '4%', bottom: '22%', fs: 6.5, opacity: 0.62, delay: '0.35s' },
-  { left: '18%', bottom: '21%', fs: 9, opacity: 0.78, delay: '0.15s' },
-  { left: '35%', bottom: '22%', fs: 12, opacity: 0.95, delay: '0.3s' },
-  { left: '53%', bottom: '23%', fs: 7.5, opacity: 0.7, delay: '0.55s' },
-  { left: '68%', bottom: '21.5%', fs: 10, opacity: 0.85, delay: '0.2s' },
-  { left: '84%', bottom: '23%', fs: 6, opacity: 0.6, delay: '0.75s' },
+  { left: '21%', cols: 16, rows: 10, fs: 11.5, speed: 92, opacity: 0.7, delay: '0.35s' },
+  { left: '37%', cols: 17, rows: 11, fs: 12.5, speed: 84, opacity: 0.86, delay: '0.15s' },
+  { left: '53%', cols: 16, rows: 12, fs: 13, speed: 74, opacity: 0.95, delay: '0.3s' },
+  { left: '69%', cols: 16, rows: 11, fs: 12, speed: 88, opacity: 0.8, delay: '0.55s' },
+  { left: '84%', cols: 15, rows: 10, fs: 11, speed: 96, opacity: 0.62, delay: '0.75s' },
 ]
 </script>
 
@@ -142,7 +139,7 @@ const fires = [
   align-items: center;
   gap: 8px;
   padding-bottom: 3px;
-  font: 700 0.58rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.15em;
   color: var(--fg-dim);
   white-space: nowrap;
@@ -172,8 +169,8 @@ const fires = [
   border-left: 2px solid var(--accent);
 }
 .gr-brief-label {
-  font: 700 0.58rem/1 var(--font-mono);
-  letter-spacing: 0.16em;
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
   color: var(--accent);
 }
 .gr-brief-top h3 {
@@ -205,7 +202,7 @@ const fires = [
   min-height: 0;
   margin: 8px 0 0;
   overflow: hidden;
-  border: 1px solid #3a4247;
+  border: 1px solid #434d53;
   background: #000;
 }
 .gr-night img {
@@ -239,7 +236,7 @@ const fires = [
 .gr-night-tag {
   position: absolute;
   left: 9px;
-  bottom: 9px;
+  top: 9px;
   z-index: 3;
   display: flex;
   align-items: center;
@@ -247,8 +244,8 @@ const fires = [
   padding: 4px 6px;
   background: rgba(7, 9, 10, 0.86);
   border: 1px solid rgba(255, 90, 31, 0.5);
-  font: 700 0.58rem/1 var(--font-mono);
-  letter-spacing: 0.12em;
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
   color: var(--fg);
 }
 .gr-night-tag i {
@@ -296,7 +293,7 @@ const fires = [
 .gr-person:last-child { border-bottom: 0; }
 .gr-person.lead {
   border-left-color: var(--accent);
-  background: #0c0f11;
+  background: #191f23;
 }
 .gr-person-no {
   font: 700 0.76rem/1 var(--font-mono);
@@ -323,19 +320,16 @@ const fires = [
 /* ---------- ascii fire ---------- */
 .fire-box {
   position: absolute;
-  left: 0;
-  top: 50%;
-  width: 100%;
-  aspect-ratio: 1536 / 864;
-  transform: translateY(-50%);
+  inset: 0;
   z-index: 2;
   pointer-events: none;
   overflow: hidden;
 }
 .gr-fire {
   position: absolute;
+  bottom: -3px;
   transform-origin: 50% 100%;
-  filter: contrast(1.1);
+  filter: drop-shadow(0 0 9px rgba(255, 90, 31, 0.45));
   animation: gr-fire-in 1.1s ease both;
 }
 @keyframes gr-fire-in {
@@ -353,7 +347,7 @@ const fires = [
   border-top: 1px solid var(--line);
 }
 .gr-tl-label {
-  font: 700 0.58rem/1 var(--font-mono);
+  font: 700 0.65rem/1 var(--font-mono);
   letter-spacing: 0.15em;
   color: var(--fg-dim);
 }
@@ -397,7 +391,7 @@ const fires = [
   letter-spacing: 0.02em;
 }
 .gr-tl-step small {
-  font: 500 0.58rem/1 var(--font-mono);
+  font: 500 0.65rem/1 var(--font-mono);
   letter-spacing: 0.1em;
   color: var(--fg-dim);
 }

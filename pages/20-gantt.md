@@ -2,7 +2,6 @@
 layout: gr
 chrome: true
 kicker: '04 / 07 · 工作流程'
-meta: 'ELEVEN TASKS / FOUR LANES'
 ---
 
 <GrGantt />

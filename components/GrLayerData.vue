@@ -27,7 +27,7 @@
                 <path d="M0 0 L7 3.5 L0 7 Z" fill="#c8f135" />
               </marker>
               <marker id="gr-data-arrow-dim" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-                <path d="M0 0 L7 3.5 L0 7 Z" fill="#56626a" />
+                <path d="M0 0 L7 3.5 L0 7 Z" fill="#5e6b74" />
               </marker>
             </defs>
 
@@ -260,7 +260,7 @@ const streams = [
 .gr-data-side-meta {
   font: 500 0.48rem/1 var(--font-mono);
   letter-spacing: 0.1em;
-  color: #626d74;
+  color: #6b777e;
 }
 
 .gr-data-diagram {
@@ -283,7 +283,7 @@ const streams = [
 }
 
 .gr-data-link {
-  stroke: #344047;
+  stroke: #3c4a53;
   stroke-width: 1;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -323,8 +323,8 @@ const streams = [
 .gr-data-switch {
   position: absolute;
   transform: translate(-50%, -50%);
-  background: #0e1114;
-  border: 1px solid #2b353c;
+  background: #1a2025;
+  border: 1px solid #343f48;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -347,8 +347,8 @@ const streams = [
   flex-direction: column;
   justify-content: center;
   gap: 2px;
-  border-color: #3b464d;
-  background: #111619;
+  border-color: #434f57;
+  background: #1c2429;
 }
 
 .gr-data-switch::before {
@@ -394,7 +394,7 @@ const streams = [
 .gr-data-switch em {
   font: 500 0.42rem/1 var(--font-mono);
   letter-spacing: 0.1em;
-  color: #69747b;
+  color: #727e85;
   white-space: nowrap;
 }
 
@@ -412,7 +412,7 @@ const streams = [
 .gr-data-ports i {
   width: 5px;
   height: 3px;
-  background: #46525a;
+  background: #4e5b64;
 }
 
 .gr-data-switch .gr-data-ports i:first-child {
@@ -454,7 +454,7 @@ const streams = [
   gap: 5px;
   font: 500 0.44rem/1 var(--font-mono);
   letter-spacing: 0.1em;
-  color: #5d686f;
+  color: #657179;
 }
 
 .gr-data-legend i {
@@ -498,7 +498,7 @@ const streams = [
 .gr-data-row-no {
   font: 700 0.52rem/1 var(--font-mono);
   letter-spacing: 0.08em;
-  color: #5d686f;
+  color: #657179;
 }
 
 .gr-data-row-title {
@@ -510,7 +510,7 @@ const streams = [
   margin-left: 4px;
   font: 500 0.44rem/1 var(--font-mono);
   letter-spacing: 0.1em;
-  color: #626d74;
+  color: #6b777e;
 }
 
 .gr-data-row p {
@@ -557,10 +557,10 @@ const streams = [
   position: relative;
   width: 190px;
   aspect-ratio: 16 / 9;
-  border: 1px solid #3a454c;
+  border: 1px solid #424e56;
   box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5);
   overflow: hidden;
-  background: #0a0c0e;
+  background: #161b1f;
 }
 
 .gr-data-shot img {
@@ -588,7 +588,7 @@ const streams = [
 .gr-data-proof-copy span {
   font: 500 0.44rem/1 var(--font-mono);
   letter-spacing: 0.12em;
-  color: #626d74;
+  color: #6b777e;
 }
 
 .gr-data-proof-copy b {

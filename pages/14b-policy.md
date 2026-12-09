@@ -1,7 +1,6 @@
 ---
 layout: gr
 kicker: '03 / 07 · 方案架构'
-meta: 'POLICY / EMBODIED INTELLIGENCE'
 ---
 
 <GrPolicy bg="data-3.jpg" />

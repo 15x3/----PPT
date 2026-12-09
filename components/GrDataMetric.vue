@@ -167,7 +167,7 @@ const active = computed(() => Math.min(Math.max(Number($clicks.value ?? 0), 0), 
 .gm-progress i {
   width: 22px;
   height: 3px;
-  background: #2b353c;
+  background: #343f48;
   transition: background 0.2s ease;
 }
 .gm-progress i.on { background: var(--accent); }

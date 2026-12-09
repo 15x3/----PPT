@@ -2,7 +2,6 @@
 layout: gr
 chrome: true
 kicker: '05 / 07 · 核心技能'
-meta: 'TASK 06 · TRAINING DASHBOARD'
 ---
 
 <GrDash />

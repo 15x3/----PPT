@@ -2,7 +2,6 @@
 layout: gr
 chrome: true
 kicker: '06 / 07 · 整体演示'
-meta: 'NIGHT PATROL / SIMULATED FIRE'
 ---
 
 <GrScenario />

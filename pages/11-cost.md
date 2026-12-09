@@ -2,7 +2,6 @@
 layout: gr
 chrome: true
 kicker: '02 / 07 · 情景导入'
-meta: 'COST MODEL / 12W PER YEAR'
 ---
 
 <GrCost />

@@ -333,7 +333,7 @@ onBeforeUnmount(() => {
   position: relative;
   padding: 18px 16px 14px;
   background: #ece6d7;
-  color: #1b1b1b;
+  color: #2b2b2b;
   border: 1px solid #cfc6b2;
   box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.5);
 }
@@ -355,7 +355,7 @@ onBeforeUnmount(() => {
   text-align: center;
   font: 500 0.55rem/1 var(--font-mono);
   letter-spacing: 0.14em;
-  color: #8a2a2f;
+  color: #992f34;
 }
 
 .doc-title {
@@ -363,7 +363,7 @@ onBeforeUnmount(() => {
   text-align: center;
   font: 700 0.92rem/1.6 var(--font-body);
   letter-spacing: 0;
-  color: #141414;
+  color: #252525;
 }
 
 .doc-foot {
@@ -376,7 +376,7 @@ onBeforeUnmount(() => {
 .doc-date {
   font: 500 0.58rem/1 var(--font-mono);
   letter-spacing: 0.08em;
-  color: #3a3a3a;
+  color: #464646;
 }
 .doc-org-small {
   font: 700 0.78rem/1.2 var(--font-body);

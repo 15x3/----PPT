@@ -24,7 +24,7 @@ const src = computed(() => `${import.meta.env.BASE_URL}media/${props.file}`)
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0a0d0f;
+  background: #161c21;
   overflow: hidden;
 }
 .gr-shot-img {

@@ -2,7 +2,6 @@
 layout: gr
 chrome: true
 kicker: '01 / 07 · 项目亮相'
-meta: 'SYSTEM / ONE LOOP'
 ---
 
 <GrSystem />

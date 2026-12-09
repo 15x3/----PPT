@@ -25,7 +25,6 @@ import { useIsSlideActive, useSlideContext } from '@slidev/client'
 const props = defineProps({
   chrome: { type: [Boolean, String], default: true },
   kicker: { type: String, default: '' },
-  meta: { type: String, default: 'SYSTEM ONLINE' },
 })
 
 const showChrome = computed(() => !(props.chrome === false || props.chrome === 'false'))

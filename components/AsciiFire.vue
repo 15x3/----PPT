@@ -1,12 +1,17 @@
 <template>
-  <pre class="ascii-fire" aria-hidden="true">{{ art }}</pre>
+  <pre class="ascii-fire" :style="{ fontSize: `${fs}px` }" aria-hidden="true">{{ art }}</pre>
 </template>
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-const W = 24
-const H = 20
+const props = defineProps({
+  cols: { type: Number, default: 24 },
+  rows: { type: Number, default: 20 },
+  fs: { type: Number, default: 10 },
+  speed: { type: Number, default: 80 },
+})
+
 const CHARS = ' ..::-=+*#%@'
 
 const art = ref('')
@@ -15,9 +20,9 @@ let timer = 0
 
 const REDUCE = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function init() {}
-
 function step() {
+  const W = props.cols
+  const H = props.rows
   const t = performance.now() / 1000
   const next = new Array(W * H).fill(0)
   for (let y = 0; y < H; y++) {
@@ -43,11 +48,13 @@ function step() {
 }
 
 function render() {
+  const W = props.cols
+  const H = props.rows
   const rows: string[] = []
   for (let y = 0; y < H; y++) {
     let line = ''
     for (let x = 0; x < W; x++) {
-      const v = Math.min(1, Math.max(0, heat[y * W + x]))
+      const v = Math.min(1, Math.max(0, heat[y * W + x] ?? 0))
       const idx = Math.min(CHARS.length - 1, Math.floor(v * CHARS.length))
       line += idx > 0 && Math.random() < 0.04 ? ' ' : CHARS[idx]
     }
@@ -59,11 +66,11 @@ function render() {
 function loop() {
   step()
   render()
-  timer = window.setTimeout(loop, 80)
+  timer = window.setTimeout(loop, props.speed)
 }
 
 onMounted(() => {
-  init()
+  step()
   render()
   if (!REDUCE)
     loop()
@@ -80,8 +87,10 @@ onBeforeUnmount(() => window.clearTimeout(timer))
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
-  font: 500 10px/0.94 var(--font-mono, monospace);
-  letter-spacing: 0.04em;
+  font-family: var(--font-mono, monospace);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: 0.02em;
   color: #ffb057;
   text-shadow:
     0 0 6px rgba(255, 90, 31, 0.85),

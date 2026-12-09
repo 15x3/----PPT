@@ -246,7 +246,7 @@ function legStyle(l: { id: string, hip: number[] }) {
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
-.gr-gh-title .sl { color: #4d585f; font-weight: 400; }
+.gr-gh-title .sl { color: #556169; font-weight: 400; }
 .gr-gh-score {
   display: flex;
   align-items: center;
@@ -257,12 +257,12 @@ function legStyle(l: { id: string, hip: number[] }) {
   margin-right: 6px;
   font: 500 0.4rem/1 var(--font-mono);
   letter-spacing: 0.14em;
-  color: #4d585f;
+  color: #556169;
 }
 .gr-gh-score .sq {
   width: 7px;
   height: 7px;
-  border: 1px solid #39434a;
+  border: 1px solid #414c54;
   background: transparent;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
@@ -286,8 +286,8 @@ function legStyle(l: { id: string, hip: number[] }) {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid #1c2328;
-  background: #090c0e;
+  border: 1px solid #252f36;
+  background: #141b1f;
   position: relative;
 }
 .gr-canvas::before {
@@ -309,7 +309,7 @@ function legStyle(l: { id: string, hip: number[] }) {
   padding: 6px 10px 0;
   font: 500 0.4rem/1 var(--font-mono);
   letter-spacing: 0.16em;
-  color: #4d585f;
+  color: #556169;
 }
 .gr-dog-svg {
   position: relative;
@@ -322,8 +322,8 @@ function legStyle(l: { id: string, hip: number[] }) {
 }
 
 /* dog */
-.gr-ground { stroke: #2b343a; stroke-width: 1; stroke-dasharray: 4 5; }
-.gr-ground-tick { stroke: #2b343a; stroke-width: 1; }
+.gr-ground { stroke: #343f46; stroke-width: 1; stroke-dasharray: 4 5; }
+.gr-ground-tick { stroke: #343f46; stroke-width: 1; }
 
 .gr-dog { transform-box: view-box; }
 .gr-tilt {
@@ -344,15 +344,15 @@ function legStyle(l: { id: string, hip: number[] }) {
 }
 
 .dog-tail, .dog-body, .dog-head, .dog-ear {
-  fill: #1b242b;
+  fill: #232f38;
   stroke: #ccd5da;
   stroke-width: 2.2;
   stroke-linejoin: miter;
 }
-.dog-line { stroke: #3a454d; stroke-width: 1; fill: none; }
-.dog-visor { fill: #2b3540; stroke: #9aa5ad; stroke-width: 0.9; }
+.dog-line { stroke: #424e57; stroke-width: 1; fill: none; }
+.dog-visor { fill: #333f4c; stroke: #9aa5ad; stroke-width: 0.9; }
 .dog-bolt { fill: #8f9aa2; }
-.dog-tail { fill: #151c22; }
+.dog-tail { fill: #1e2831; }
 
 .gr-leg {
   transform-box: view-box;
@@ -375,13 +375,13 @@ function legStyle(l: { id: string, hip: number[] }) {
 .gr-leg.far .thigh { stroke-width: 8.5; }
 .gr-leg.far .shin { stroke-width: 5.5; }
 .gr-leg.far .paw { stroke-width: 3.2; }
-.gr-leg.far .thigh, .gr-leg.far .shin, .gr-leg.far .paw { stroke: #59646c; }
+.gr-leg.far .thigh, .gr-leg.far .shin, .gr-leg.far .paw { stroke: #616d76; }
 .gr-leg .joint {
-  fill: #090c0e;
+  fill: #141b1f;
   stroke: #d6dee3;
   stroke-width: 1.5;
 }
-.gr-leg.far .joint { stroke: #6c777f; }
+.gr-leg.far .joint { stroke: #75818a; }
 .gr-leg.hot .thigh, .gr-leg.hot .shin, .gr-leg.hot .paw { stroke: var(--accent); }
 .gr-leg.hot .joint { stroke: var(--accent); fill: var(--accent); }
 
@@ -389,7 +389,7 @@ function legStyle(l: { id: string, hip: number[] }) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #7f8b93;
+  color: #89969e;
 }
 .hud-dot {
   width: 4px;
@@ -418,7 +418,7 @@ function legStyle(l: { id: string, hip: number[] }) {
 .gr-info-top .en {
   font: 500 0.42rem/1 var(--font-mono);
   letter-spacing: 0.16em;
-  color: #4d585f;
+  color: #556169;
 }
 .gr-info-name {
   margin-top: 4px;
@@ -433,7 +433,7 @@ function legStyle(l: { id: string, hip: number[] }) {
   font: 500 0.66rem/1.6 var(--font-body);
   color: #b9c2c8;
 }
-.gr-info-lines div { border-top: 1px solid #1b2126; padding-top: 3px; }
+.gr-info-lines div { border-top: 1px solid #252d34; padding-top: 3px; }
 .gr-info-lines div + div { margin-top: 3px; }
 
 .gr-meters {
@@ -450,22 +450,22 @@ function legStyle(l: { id: string, hip: number[] }) {
 .gr-meter .k {
   font: 700 0.42rem/1 var(--font-mono);
   letter-spacing: 0.08em;
-  color: #59646c;
+  color: #616d76;
 }
 .gr-meter .track {
   display: block;
   height: 4px;
-  background: #1b2126;
+  background: #252d34;
 }
 .gr-meter .track i {
   display: block;
   height: 100%;
-  background: #7f8b93;
+  background: #89969e;
   transition: width 0.36s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease;
 }
 .gr-meter .v {
   font: 500 0.4rem/1 var(--font-mono);
-  color: #4d585f;
+  color: #556169;
   text-align: right;
 }
 
@@ -489,7 +489,7 @@ function legStyle(l: { id: string, hip: number[] }) {
   margin-left: auto;
   font: 500 0.46rem/1 var(--font-body);
   letter-spacing: 0;
-  color: #59646c;
+  color: #616d76;
 }
 
 /* ---------- direction tabs ---------- */
@@ -504,15 +504,15 @@ function legStyle(l: { id: string, hip: number[] }) {
   align-items: baseline;
   gap: 7px;
   padding: 8px 10px 7px;
-  border: 1px solid #1c2328;
-  background: #0b0e10;
+  border: 1px solid #252f36;
+  background: #171e22;
   color: var(--fg-dim);
   transition: border-color 0.24s ease, background 0.24s ease, color 0.24s ease;
 }
 .gr-tab .n {
   font: 700 0.44rem/1 var(--font-mono);
   letter-spacing: 0.08em;
-  color: #4d585f;
+  color: #556169;
 }
 .gr-tab .t {
   font-family: var(--font-display);
@@ -523,19 +523,19 @@ function legStyle(l: { id: string, hip: number[] }) {
   margin-left: auto;
   font: 500 0.38rem/1 var(--font-mono);
   letter-spacing: 0.12em;
-  color: #3f494f;
+  color: #475259;
 }
 .gr-tab .ok {
   width: 5px;
   height: 5px;
-  background: #2c343a;
+  background: #353f46;
   align-self: center;
 }
-.gr-tab.past { border-color: #26303a; color: #9aa4ab; }
+.gr-tab.past { border-color: #2e3a46; color: #9aa4ab; }
 .gr-tab.past .ok { background: rgba(200, 241, 53, 0.5); }
 .gr-tab.on {
   border-color: rgba(255, 90, 31, 0.7);
-  background: #17110d;
+  background: #281d16;
   color: var(--accent);
 }
 .gr-tab.on .n { color: var(--accent); }
@@ -558,7 +558,7 @@ function legStyle(l: { id: string, hip: number[] }) {
   padding: 7px 12px;
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
-  background: #0e1114;
+  background: #1a2025;
 }
 .gr-conc-k {
   font: 700 0.42rem/1 var(--font-mono);
@@ -592,7 +592,7 @@ function legStyle(l: { id: string, hip: number[] }) {
 .gr-conc-r .all {
   margin-top: 2px;
   font: 500 0.55rem/1.3 var(--font-body);
-  color: #7d878e;
+  color: #879299;
   white-space: nowrap;
 }
 .gr-conc-step {
@@ -601,7 +601,7 @@ function legStyle(l: { id: string, hip: number[] }) {
   gap: 4px;
   font: 500 0.4rem/1 var(--font-mono);
   letter-spacing: 0.12em;
-  color: #4d585f;
+  color: #556169;
 }
 .gr-conc-step b {
   font-size: 0.6rem;

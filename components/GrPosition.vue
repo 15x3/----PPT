@@ -19,6 +19,13 @@
         <i aria-hidden="true" />
         防控 — 巡检 — 救灾一体化，让数据从像素直达决策
       </p>
+
+      <ul class="gr-position-conds">
+        <li>断路</li>
+        <li>断网</li>
+        <li>断电</li>
+      </ul>
+      <p class="gr-position-eye">伸进火场的眼睛——让指挥端看得见、判得准</p>
     </div>
   </div>
 </template>
@@ -152,6 +159,26 @@ const isActive = useIsSlideActive()
   background: var(--accent);
 }
 
+.gr-position-conds {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.gr-position-conds li {
+  padding: 6px 13px;
+  border: 1px solid var(--accent);
+  font: 700 0.78rem/1 var(--font-display);
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.gr-position-eye {
+  margin: 14px 0 0;
+  font: 600 0.9rem/1.4 var(--font-body);
+  color: var(--fg);
+}
+
 /* ---------- entrance: hard mask wipe, 400ms per line, 120ms apart ---------- */
 .gr-position.is-active .gr-position-line-a span {
   animation: gr-pos-wipe 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) 200ms both;
@@ -164,6 +191,10 @@ const isActive = useIsSlideActive()
 }
 .gr-position.is-active .gr-position-sub {
   animation: gr-pos-fade 0.42s ease 620ms both;
+}
+.gr-position.is-active .gr-position-conds,
+.gr-position.is-active .gr-position-eye {
+  animation: gr-pos-fade 0.42s ease 720ms both;
 }
 .gr-position.is-active .gr-position-reticle {
   animation: gr-pos-frame 0.5s ease 520ms both;
@@ -187,6 +218,8 @@ const isActive = useIsSlideActive()
   .gr-position-line span,
   .gr-position-rule,
   .gr-position-sub,
+  .gr-position-conds,
+  .gr-position-eye,
   .gr-position-reticle {
     animation: none !important;
     clip-path: none !important;
@@ -198,6 +231,8 @@ const isActive = useIsSlideActive()
   .gr-position-line span,
   .gr-position-rule,
   .gr-position-sub,
+  .gr-position-conds,
+  .gr-position-eye,
   .gr-position-reticle {
     animation: none !important;
     clip-path: none !important;
