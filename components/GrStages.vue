@@ -68,19 +68,19 @@ const stages = [
   },
   {
     no: '02',
-    tag: 'URDF + IK',
+    tag: '结构建模',
     title: '建模与运动控制',
     out: '数字模型可动',
   },
   {
     no: '03',
-    tag: 'PPO 步态',
+    tag: '仿真训练',
     title: '仿真模型算法训练',
     out: '策略可收敛',
   },
   {
     no: '04',
-    tag: 'YOLO + 实机',
+    tag: '感知迁移',
     title: '视觉感知与实机迁移',
     out: '检测可迁移',
   },
