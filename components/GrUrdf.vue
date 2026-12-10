@@ -7,9 +7,9 @@
     <div class="gr-urdf-grid">
       <!-- joint schematic -->
       <section class="gr-joint" aria-label="关节示意">
-        <div class="gr-col-cap">左腿图示</div>
+        <div class="gr-col-cap">左前小腿建模</div>
 
-        <svg class="gr-joint-svg" viewBox="0 0 200 292" role="img" aria-label="大腿、小腿两段连杆，膝关节绕 X 轴转动">
+        <svg class="gr-joint-svg" viewBox="0 0 240 292" role="img" aria-label="大腿、小腿两段连杆，膝关节绕 X 轴转动">
           <!-- origin frame -->
           <g class="gr-j-origin" :class="{ lit: active === 1 }">
             <line x1="40" y1="144" x2="102" y2="144" stroke-dasharray="2 3" />
