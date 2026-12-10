@@ -7,43 +7,75 @@
       </div>
       <div class="gr-stream-meta">
         <i />
-        <span>SYSTEMD / RDK-CAMERA</span>
+        <span>SSH / CAMERA → RDK</span>
       </div>
     </header>
 
-    <div class="gr-stream-grid">
-      <section class="gr-stream-left" aria-label="推流服务命令">
-        <div class="gr-stream-cap">
-          <span><em>01</em> 四条命令，一条链路</span>
-          <b>4 × SHELL</b>
-        </div>
+    <svg class="gr-stream-svg" viewBox="0 0 868 300" role="img" aria-label="摄像头全部接入 RDK 开发板，电脑通过 SSH 连接 RDK">
+      <defs>
+        <marker id="gs-head" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+          <path d="M0 1 L6 3.5 L0 6 Z" fill="#ff5a1f" />
+        </marker>
+        <marker id="gs-head-start" markerWidth="8" markerHeight="8" refX="1.5" refY="3.5" orient="auto-start-reverse">
+          <path d="M0 1 L6 3.5 L0 6 Z" fill="#ff8a5c" />
+        </marker>
+      </defs>
 
-        <div class="gr-code-wrap">
-          <GrCode
-            :code="commands"
-            file="rdk-cam.sh"
-            meta="TASK 09 · STREAM"
-          />
-        </div>
-      </section>
+      <!-- ===== cameras ===== -->
+      <g v-for="(c, i) in cams" :key="c.name">
+        <rect :x="8" :y="c.y" width="150" height="68" rx="4" fill="#171e22" stroke="#424e56" />
+        <g :transform="`translate(20,${c.y + 18})`" fill="none" stroke="#ff8a5c" stroke-width="1.5">
+          <rect x="0" y="6" width="26" height="18" rx="2" />
+          <circle cx="13" cy="15" r="5" />
+          <path d="M26 12l8-4v14l-8-4" />
+        </g>
+        <text x="62" :y="c.y + 32" class="gs-name">{{ c.name }}</text>
+        <text x="62" :y="c.y + 52" class="gs-tag">{{ c.tag }}</text>
+      </g>
 
-      <aside class="gr-stream-right" aria-label="推流硬件">
-        <figure class="gr-hw">
-          <img
-            src="/media/s34-c097f80520.png"
-            alt="边缘算力开发板与工业摄像头接线"
-          >
-          <span class="gr-hw-tag">RDK / EDGE</span>
-          <figcaption>边缘算力开发板与工业摄像头接线</figcaption>
-        </figure>
+      <!-- camera bus -> rdk -->
+      <path d="M158 78 H196 M158 202 H196 M196 78 V202" stroke="#ff5a1f" stroke-opacity="0.6" fill="none" />
+      <path d="M196 140 H244" stroke="#ff5a1f" stroke-opacity="0.75" marker-end="url(#gs-head)" />
 
-        <div class="gr-hw-spec">
-          <div><span>UNIT</span><b>rdk-camera.service</b></div>
-          <div><span>PORT</span><b>8080 / health</b></div>
-          <div><span>INPUT</span><b>CAMERA → RDK</b></div>
-        </div>
-      </aside>
-    </div>
+      <!-- ===== RDK board ===== -->
+      <rect x="250" y="56" width="270" height="188" rx="6" fill="#1a2126" stroke="#ff5a1f" stroke-opacity="0.65" />
+      <path d="M250 80 H520" stroke="#ff5a1f" stroke-opacity="0.25" />
+      <text x="268" y="74" class="gs-board-k">RDK / EDGE COMPUTE</text>
+
+      <text x="266" y="112" class="gs-name">RDK 开发板</text>
+      <text x="266" y="134" class="gs-tag">本地运行 YOLO · 内置推流服务</text>
+
+      <g transform="translate(268,158)" fill="none" stroke="#cfd6da" stroke-width="1.5">
+        <rect x="0" y="0" width="46" height="46" rx="3" />
+        <rect x="14" y="14" width="18" height="18" rx="2" stroke="#ff8a5c" />
+        <path d="M10 0V-8M20 0V-8M30 0V-8M40 0V-8M10 46v8M20 46v8M30 46v8M40 46v8" />
+      </g>
+
+      <text x="330" y="188" class="gs-tag">CAM 1 / CAM 2 全部接入</text>
+
+      <text x="258" y="232" class="gs-tag">rdk-camera.service · 8080 / health</text>
+
+      <!-- ===== links to the PC ===== -->
+      <path d="M524 112 H612" stroke="#ff8a5c" stroke-width="1.6" stroke-dasharray="6 4"
+        marker-start="url(#gs-head-start)" marker-end="url(#gs-head)" />
+      <text x="568" y="100" class="gs-link">SSH 连接</text>
+
+      <path d="M524 196 H612" stroke="#ff5a1f" stroke-width="1.8" marker-end="url(#gs-head)" />
+      <text x="568" y="218" class="gs-link">MJPG 推流</text>
+
+      <!-- ===== PC ===== -->
+      <rect x="616" y="70" width="244" height="160" rx="6" fill="#171e22" stroke="#424e56" />
+      <g transform="translate(636,100)" fill="none" stroke="#cfd6da" stroke-width="1.5">
+        <rect x="0" y="0" width="56" height="38" rx="3" />
+        <path d="M20 38v8M9 46h38" />
+        <rect x="66" y="6" width="15" height="32" rx="2" />
+        <path d="M70 15h7M70 22h7" stroke-opacity="0.6" />
+      </g>
+      <text x="736" y="112" class="gs-name">操作端电脑</text>
+      <text x="736" y="136" class="gs-tag">SSH 登录 RDK</text>
+      <text x="736" y="158" class="gs-tag">接收推流画面</text>
+      <text x="736" y="196" class="gs-link-mono">ssh rdk@200.x</text>
+    </svg>
 
     <div class="gr-priv">
       <svg class="gr-priv-icon" viewBox="0 0 40 24" aria-hidden="true">
@@ -53,39 +85,31 @@
         <path d="M33 6v12M37 9v6" />
       </svg>
       <span class="gr-priv-k">PRIVACY / 隐私</span>
-      <p>画面可能拍到屏幕、文件、人脸等敏感信息 → 关机前自动删除不再需要的数据</p>
+      <p>画面可能拍到屏幕、文件、人脸等敏感信息 → 关机前自动删除</p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useIsSlideActive } from '@slidev/client'
-
-interface CommandLine {
-  code: string
-  note: string
-}
-
-const commands: CommandLine[] = [
-  { code: 'systemctl daemon-reload', note: '重新加载系统服务' },
-  { code: 'systemctl enable --now rdk-camera.service', note: '立即开启推流服务' },
-  { code: 'systemctl status --no-pager -l rdk-camera.service', note: '检测服务运行状态' },
-  { code: 'curl http://127.0.0.1:8080/health', note: '访问健康检查接口验活' },
-]
-
 const isActive = useIsSlideActive()
+
+const cams = [
+  { name: '厂房摄像头', tag: 'CAM 1 · 固定视角', y: 44 },
+  { name: '机器狗摄像头', tag: 'CAM 2 · 移动视角', y: 168 },
+]
 </script>
 
 <style scoped>
 .gr-stream {
-  display: grid;
-  grid-template-rows: 52px minmax(0, 1fr) auto;
-  gap: 12px;
   height: 100%;
-  padding: 18px 56px 12px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 10px 56px 10px;
+  box-sizing: border-box;
 }
 
-/* ---------- head ---------- */
 .gr-stream-head {
   display: flex;
   align-items: flex-end;
@@ -95,11 +119,11 @@ const isActive = useIsSlideActive()
   border-bottom: 1px solid var(--line);
 }
 .gr-stream-title {
-  margin: 3px 0 0;
-  font: 700 1.72rem/1.06 var(--font-display);
-  letter-spacing: -0.03em;
+  margin: 4px 0 0;
+  font: 700 1.72rem/1.05 var(--font-display);
+  letter-spacing: -0.035em;
 }
-.gr-stream-title span { color: var(--accent); }
+.gr-task-no, .gr-task-dot { color: var(--accent); }
 .gr-stream-meta {
   display: flex;
   align-items: center;
@@ -116,236 +140,71 @@ const isActive = useIsSlideActive()
   background: var(--accent);
 }
 
-/* ---------- layout ---------- */
-.gr-stream-grid {
-  display: grid;
-  grid-template-columns: 1.55fr 1fr;
-  gap: 18px;
+.gr-stream-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
   min-height: 0;
 }
-.gr-stream-left {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-  min-height: 0;
+
+.gs-name {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 15px;
+  fill: #eef1f2;
 }
-.gr-stream-cap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font: 700 0.8rem/1 var(--font-display);
-  letter-spacing: -0.01em;
-  color: var(--fg);
+.gs-tag {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  fill: #9aa5ac;
 }
-.gr-stream-cap em {
-  margin-right: 5px;
-  font: 700 0.65rem/1 var(--font-mono);
-  font-style: normal;
+.gs-board-k {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12.5px;
   letter-spacing: 0.1em;
-  color: var(--accent);
+  fill: #ff8a5c;
 }
-.gr-stream-cap b {
-  font: 700 0.65rem/1 var(--font-mono);
-  color: var(--accent);
-  letter-spacing: 0.12em;
+.gs-link {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  fill: #ff8a5c;
+  text-anchor: middle;
 }
-
-/* GrCode tuned to the available column without touching the shared component */
-.gr-code-wrap {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-.gr-code-wrap :deep(.gr-ide) {
-  flex: 1;
-  min-height: 0;
-}
-.gr-code-wrap :deep(.gr-ide-body) {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  padding: 6px 14px;
-}
-.gr-code-wrap :deep(.gr-code-line) {
-  grid-template-columns: 20px minmax(0, 1fr) 148px;
-  padding: 9px 0;
-  border-bottom: 1px solid rgba(36, 42, 47, 0.62);
-  font-size: 0.65rem;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.gr-code-wrap :deep(.gr-code-line:last-child) {
-  border-bottom: 0;
-}
-.gr-code-wrap :deep(.gr-code-note) {
-  font-size: 0.78rem;
-}
-.gr-code-wrap :deep(.gr-ide-bar) {
-  font-size: 0.65rem;
+.gs-link-mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  fill: #7d8a93;
 }
 
-/* ---------- privacy bar ---------- */
 .gr-priv {
-  display: flex;
+  display: grid;
+  grid-template-columns: 40px 132px minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
-  padding-top: 10px;
+  gap: 10px;
+  padding-top: 8px;
   border-top: 1px solid var(--line);
 }
 .gr-priv-icon {
-  flex: none;
-  width: 40px;
-  height: 24px;
+  width: 34px;
+  height: 22px;
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.6;
 }
 .gr-priv-k {
-  flex: none;
-  font: 700 0.78rem/1 var(--font-mono);
-  letter-spacing: 0.08em;
+  font: 700 0.8rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
   color: var(--accent);
-  white-space: nowrap;
 }
 .gr-priv p {
   margin: 0;
-  font: 500 0.78rem/1.4 var(--font-body);
+  font: 500 0.78rem/1.35 var(--font-body);
   color: var(--fg-dim);
 }
 
-/* ---------- hardware ---------- */
-.gr-stream-right {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-  min-height: 0;
-}
-.gr-hw {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  margin: 0;
-  border: 1px solid #434d53;
-  background: #000;
-  overflow: hidden;
-  box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.5);
-}
-.gr-hw::before,
-.gr-hw::after {
-  content: '';
-  position: absolute;
-  z-index: 2;
-  width: 15px;
-  height: 15px;
-  border: 0 solid var(--accent);
-  pointer-events: none;
-}
-.gr-hw::before {
-  left: 0;
-  top: 0;
-  border-left-width: 2px;
-  border-top-width: 2px;
-}
-.gr-hw::after {
-  right: 0;
-  bottom: 0;
-  border-right-width: 2px;
-  border-bottom-width: 2px;
-}
-.gr-hw img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.9) contrast(1.06) saturate(0.9);
-}
-.gr-hw-tag {
-  position: absolute;
-  left: 9px;
-  top: 9px;
-  z-index: 2;
-  padding: 4px 6px;
-  border: 1px solid rgba(255, 90, 31, 0.55);
-  background: rgba(7, 9, 10, 0.82);
-  font: 700 0.65rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  color: var(--accent);
-}
-.gr-hw figcaption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  padding: 9px 11px;
-  border-top: 1px solid var(--line);
-  background: rgba(7, 9, 10, 0.9);
-  font: 500 0.78rem/1.3 var(--font-body);
-  color: var(--fg);
-}
-
-.gr-hw-spec {
-  flex: none;
-  border: 1px solid var(--line);
-  background: #171e22;
-}
-.gr-hw-spec div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 7px 10px;
-  border-top: 1px solid var(--line);
-}
-.gr-hw-spec div:first-child { border-top: 0; }
-.gr-hw-spec span {
-  font: 700 0.65rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  color: var(--fg-dim);
-}
-.gr-hw-spec b {
-  font: 700 0.65rem/1.2 var(--font-mono);
-  letter-spacing: 0.02em;
-  color: var(--fg);
-  text-align: right;
-}
-
-/* ---------- motion ---------- */
-.gr-stream.is-active .gr-stream-head,
-.gr-stream.is-active .gr-stream-right {
-  animation: gr-stream-in 0.48s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.gr-stream.is-active .gr-stream-right {
-  animation-delay: 140ms;
-}
-@keyframes gr-stream-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
-
-@media print {
-  .gr-stream-head,
-  .gr-stream-right {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .gr-code-wrap :deep(.gr-code-note) {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .gr-stream.is-active .gr-stream-head,
-  .gr-stream.is-active .gr-stream-right {
-    animation: none !important;
-  }
+  .gr-stream-svg { animation: none !important; }
 }
-
-.gr-task-no,
-.gr-task-dot { color: var(--accent); }
 </style>
