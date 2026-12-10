@@ -16,7 +16,7 @@
         <p class="gr-pq-text">{{ p.text }}</p>
         <footer class="gr-pq-src">
           <b>{{ p.doc }}</b>
-          <em>{{ p.issuer }}</em>
+          <em v-if="p.issuer">{{ p.issuer }}</em>
         </footer>
       </article>
     </div>
@@ -38,7 +38,7 @@ const policies = [
     no: '政策一',
     text: '未来五年应前瞻布局具身智能产业，探索多元技术路线。',
     doc: '国家「十五五」规划',
-    issuer: '相关表述',
+    issuer: '',
   },
   {
     no: '政策二',

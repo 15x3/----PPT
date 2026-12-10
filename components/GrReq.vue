@@ -1,5 +1,7 @@
 <template>
   <div class="gr-req" :class="{ 'is-active': isActive }">
+    <p class="gr-req-kicker"><i aria-hidden="true" /><b>06</b><span>设计目标</span></p>
+
     <header class="gr-req-head">
       <div class="gr-req-lead">
         <h1 class="gr-req-title">伸进火场的<em>眼睛</em></h1>
@@ -69,10 +71,29 @@ const needs = [
   height: 100%;
   padding: 10px 56px 8px;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: 12px;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 10px;
   font-family: var(--font-body);
   color: var(--fg);
+}
+
+/* ---------- kicker ---------- */
+.gr-req-kicker {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gr-req-kicker i { width: 30px; height: 3px; background: var(--accent); }
+.gr-req-kicker b {
+  font: 700 1.05rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.gr-req-kicker span {
+  font: 700 1.05rem/1 var(--font-body);
+  letter-spacing: 0.2em;
+  color: #eef1f2;
 }
 
 /* ---------- head ---------- */
