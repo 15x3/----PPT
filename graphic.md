@@ -133,6 +133,10 @@ src: ./pages/32-board.md
 ---
 
 ---
+src: ./pages/32b-board-flow.md
+---
+
+---
 src: ./pages/30-mujoco.md
 ---
 
