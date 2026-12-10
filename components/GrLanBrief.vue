@@ -62,43 +62,37 @@
         <!-- LAN -->
         <rect x="746" y="30" width="116" height="228" rx="8" fill="rgba(255,90,31,0.05)" stroke="#ff5a1f" stroke-opacity="0.5" stroke-dasharray="6 5" />
 
-        <g transform="translate(770,52)" fill="#ff5a1f">
-          <rect x="2" y="5" width="24" height="7" rx="2.4" />
-          <path d="M3 12l-1.4 6h2l2-6zM8 12l-1.2 6h2l1.8-6zM21 12l-1.2 6h2l1.8-6zM26 12l-1.4 6h2l2-6z" />
-          <rect x="26" y="-1" width="6" height="6" rx="1.6" />
-          <path d="M28 -1v-4M30.5 -1v-4" stroke="#ff5a1f" stroke-width="1" />
+        <g transform="translate(772,62)" stroke="#aab4bb" stroke-width="1.1" fill="none">
+          <rect x="0" y="0" width="28" height="18" rx="2" fill="#1b2328" />
+          <path d="M11 18v4M5 22h18" />
+          <rect x="34" y="3" width="10" height="22" rx="2" fill="#1b2328" />
         </g>
-        <text x="784" y="82" class="glb-lan-label accent">机器狗</text>
 
-        <g transform="translate(762,118)" stroke="#aab4bb" stroke-width="1.1" fill="none">
-          <rect x="0" y="0" width="26" height="17" rx="2" fill="#1b2328" />
-          <path d="M10 17v4M4 21h16" />
-          <rect x="31" y="3" width="9" height="20" rx="2" fill="#1b2328" />
+        <g transform="translate(766,132)" fill="#ff5a1f">
+          <rect x="2" y="5" width="28" height="8" rx="2.6" />
+          <path d="M3 13l-1.5 7h2.2l2.2-7zM9 13l-1.3 7h2.2l2-7zM25 13l-1.3 7h2.2l2-7zM31 13l-1.5 7h2.2l2.2-7z" />
+          <rect x="31" y="-1" width="7" height="7" rx="1.8" />
+          <path d="M33.5 -1v-5M36 -1v-5" stroke="#ff5a1f" stroke-width="1" />
         </g>
-        <text x="784" y="140" class="glb-lan-label">电脑</text>
 
-        <g transform="translate(762,178)" stroke="#aab4bb" stroke-width="1.1" fill="none">
-          <rect x="0" y="0" width="26" height="17" rx="2" fill="#1b2328" />
-          <path d="M10 17v4M4 21h16" />
-          <rect x="31" y="3" width="9" height="20" rx="2" fill="#1b2328" />
+        <g transform="translate(772,196)" stroke="#aab4bb" stroke-width="1.1" fill="none">
+          <rect x="0" y="0" width="28" height="18" rx="2" fill="#1b2328" />
+          <path d="M11 18v4M5 22h18" />
+          <rect x="34" y="3" width="10" height="22" rx="2" fill="#1b2328" />
         </g>
-        <text x="784" y="200" class="glb-lan-label">电脑</text>
-
-        <rect x="748" y="236" width="116" height="22" rx="4" fill="#ff5a1f" />
-        <text x="806" y="252" class="glb-lan-tag">局域网（内网）</text>
 
         <!-- data flow: dog -> AP -> switch -> router -->
         <circle r="3.4" fill="#ffb394" opacity="0.95">
           <animateMotion dur="4s" repeatCount="indefinite" begin="0s"
-            path="M 790 60 L 800 120 L 744 150 L 150 150" />
+            path="M 792 148 L 744 150 L 150 150" />
         </circle>
         <circle r="3.4" fill="#ffb394" opacity="0.95">
           <animateMotion dur="4s" repeatCount="indefinite" begin="1.3s"
-            path="M 790 60 L 800 120 L 744 150 L 150 150" />
+            path="M 792 148 L 744 150 L 150 150" />
         </circle>
         <circle r="3.4" fill="#ffb394" opacity="0.95">
           <animateMotion dur="4s" repeatCount="indefinite" begin="2.6s"
-            path="M 790 60 L 800 120 L 744 150 L 150 150" />
+            path="M 792 148 L 744 150 L 150 150" />
         </circle>
         <text x="706" y="120" class="glb-flow-t">数据回流</text>
 
@@ -114,13 +108,13 @@
         <!-- callout 2: switch -->
         <path d="M365 172 V180" stroke="#ff5a1f" stroke-opacity="0.45" />
         <circle cx="365" cy="180" r="2" fill="#ff5a1f" />
-        <rect x="300" y="180" width="340" height="108" rx="4" fill="#141a1e" stroke="#2d353b" />
-        <rect x="300" y="180" width="3" height="108" fill="#ff5a1f" />
-        <text x="314" y="202" class="glb-callout-k">VLAN1 配置</text>
-        <text x="314" y="226" class="glb-callout-t">VLAN1 192.168.200.1/24</text>
-        <text x="314" y="246" class="glb-callout-t">开启 DHCP 服务</text>
-        <text x="314" y="266" class="glb-callout-t accent">自动分配 192.168.200.x</text>
-        <text x="314" y="286" class="glb-callout-t">默认路由 0.0.0.0/0 → 下一跳 192.168.100.1</text>
+        <rect x="300" y="176" width="340" height="112" rx="4" fill="#141a1e" stroke="#2d353b" />
+        <rect x="300" y="176" width="3" height="112" fill="#ff5a1f" />
+        <text x="314" y="198" class="glb-callout-k">VLAN1 配置</text>
+        <text x="314" y="222" class="glb-callout-t">VLAN1 192.168.200.1/24</text>
+        <text x="314" y="242" class="glb-callout-t">开启 DHCP 服务</text>
+        <text x="314" y="262" class="glb-callout-k">静态路由配置</text>
+        <text x="314" y="282" class="glb-callout-t">默认路由 0.0.0.0/0 → 下一跳 192.168.100.1</text>
 
         <defs>
           <marker id="glb-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
@@ -129,11 +123,6 @@
         </defs>
       </svg>
     </section>
-
-    <ol class="glb-steps">
-      <li><em>01</em><b>交换机的配置</b></li>
-      <li><em>02</em><b>路由器的配置</b></li>
-    </ol>
   </div>
 </template>
 
@@ -175,13 +164,16 @@ const isActive = useIsSlideActive()
 }
 
 .glb-figure {
-  flex: none;
-  height: 290px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
   margin: 6px 0 0;
 }
 .glb-svg {
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-height: 100%;
   display: block;
   overflow: visible;
 }
@@ -228,30 +220,6 @@ const isActive = useIsSlideActive()
   font-family: var(--font-mono);
   font-size: 12.3px;
   fill: #ffb394;
-}
-
-.glb-steps {
-  flex: none;
-  margin: 0;
-  padding: 10px 0 0;
-  list-style: none;
-  display: flex;
-  gap: 22px;
-  border-top: 1px solid var(--line);
-}
-.glb-steps li {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-.glb-steps em {
-  font: 700 1.15rem/1 var(--font-mono);
-  font-style: normal;
-  color: var(--accent);
-}
-.glb-steps b {
-  font: 700 1.1rem/1.2 var(--font-body);
-  color: var(--fg);
 }
 
 .glb.is-active .glb-figure { animation: glb-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
