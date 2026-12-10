@@ -1,13 +1,13 @@
 <template>
   <div class="gr-urdf" :class="{ 'is-active': isActive }" :data-field="active">
     <header class="gr-urdf-head">
-      <h2 class="gr-urdf-title"><span class="gr-task-no">任务二</span> · 腿部运动建模<span class="gr-task-dot">.</span></h2>
+      <h2 class="gr-urdf-title"><span class="gr-task-no">任务二</span> · URDF模型的编写<span class="gr-task-dot">.</span></h2>
     </header>
 
     <div class="gr-urdf-grid">
       <!-- joint schematic -->
       <section class="gr-joint" aria-label="关节示意">
-        <div class="gr-col-cap">URDF模型编写</div>
+        <div class="gr-col-cap">左前小腿的建模</div>
 
         <svg class="gr-joint-svg" viewBox="0 0 240 292" role="img" aria-label="大腿、小腿两段连杆，膝关节绕 X 轴转动">
           <!-- origin frame -->
