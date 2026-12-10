@@ -61,6 +61,8 @@ const bg = `${import.meta.env.BASE_URL}media/memorial-fire.jpg`
 }
 
 .gmem-kicker {
+  max-width: none;
+  width: 100%;
   margin: 0 0 4px;
   display: flex;
   align-items: center;
@@ -77,8 +79,8 @@ const bg = `${import.meta.env.BASE_URL}media/memorial-fire.jpg`
   color: var(--accent);
 }
 .gmem-kicker span {
-  font: 700 1.05rem/1 var(--font-body);
-  letter-spacing: 0.2em;
+  font: 700 1.42rem/1.15 var(--font-display);
+  letter-spacing: -0.02em;
   color: #eef1f2;
 }
 

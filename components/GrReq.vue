@@ -2,14 +2,6 @@
   <div class="gr-req" :class="{ 'is-active': isActive }">
     <p class="gr-req-kicker"><i aria-hidden="true" /><b>06</b><span>设计目标</span></p>
 
-    <header class="gr-req-head">
-      <div class="gr-req-lead">
-        <h1 class="gr-req-title">伸进火场的<em>眼睛</em></h1>
-        <p class="gr-req-sub">面向模拟工厂火灾侦察，我们提出四项需求</p>
-      </div>
-      <div class="gr-req-ticks" aria-hidden="true"><i /><i /><i /><i /></div>
-    </header>
-
     <div class="gr-req-grid">
       <article
         v-for="(r, i) in needs"
@@ -71,14 +63,16 @@ const needs = [
   height: 100%;
   padding: 10px 56px 8px;
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
-  gap: 10px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
   font-family: var(--font-body);
   color: var(--fg);
 }
 
 /* ---------- kicker ---------- */
 .gr-req-kicker {
+  max-width: none;
+  width: 100%;
   margin: 0;
   display: flex;
   align-items: center;
@@ -91,8 +85,8 @@ const needs = [
   color: var(--accent);
 }
 .gr-req-kicker span {
-  font: 700 1.05rem/1 var(--font-body);
-  letter-spacing: 0.2em;
+  font: 700 1.42rem/1.15 var(--font-display);
+  letter-spacing: -0.02em;
   color: #eef1f2;
 }
 

@@ -80,6 +80,8 @@ const policies = [
 }
 
 .gr-pq-kicker {
+  max-width: none;
+  width: 100%;
   position: relative;
   z-index: 1;
   flex: none;
@@ -97,8 +99,8 @@ const policies = [
   color: var(--accent);
 }
 .gr-pq-kicker span {
-  font: 700 1.05rem/1 var(--font-body);
-  letter-spacing: 0.2em;
+  font: 700 1.42rem/1.15 var(--font-display);
+  letter-spacing: -0.02em;
   color: #eef1f2;
 }
 

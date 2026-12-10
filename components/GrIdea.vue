@@ -25,6 +25,8 @@ const isActive = useIsSlideActive()
 }
 
 .gpi-kicker {
+  max-width: none;
+  width: 100%;
   flex: none;
   margin: 0;
   display: flex;
@@ -40,8 +42,8 @@ const isActive = useIsSlideActive()
   color: var(--accent);
 }
 .gpi-kicker span {
-  font: 700 1.05rem/1 var(--font-body);
-  letter-spacing: 0.2em;
+  font: 700 1.42rem/1.15 var(--font-display);
+  letter-spacing: -0.02em;
   color: #eef1f2;
 }
 
