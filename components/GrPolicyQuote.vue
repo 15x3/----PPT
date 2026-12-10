@@ -13,8 +13,15 @@
         :style="{ '--i': i }"
       >
         <div class="gr-pq-k">{{ p.no }}</div>
+
+        <div v-if="p.head" class="gr-pq-doc">
+          <span class="gr-pq-att">{{ p.head.att }}</span>
+          <b>{{ p.head.title }}</b>
+          <em>{{ p.head.sub }}</em>
+        </div>
+
         <p class="gr-pq-text">{{ p.text }}</p>
-        <footer class="gr-pq-src">
+        <footer v-if="p.doc" class="gr-pq-src">
           <b>{{ p.doc }}</b>
           <em v-if="p.issuer">{{ p.issuer }}</em>
         </footer>
@@ -36,8 +43,13 @@ const isActive = useIsSlideActive()
 const policies = [
   {
     no: '政策一',
-    text: '未来五年应前瞻布局具身智能产业，探索多元技术路线。',
-    doc: '国家「十五五」规划',
+    head: {
+      att: '附件',
+      title: '“十五五”消防科技创新工作指导意见',
+      sub: '（征求意见稿）',
+    },
+    text: '重点研究火灾风险识别、监测预警探测、快速响应抑制、非现场执法、火灾调查和数字消防等技术。',
+    doc: '',
     issuer: '',
   },
   {
@@ -131,6 +143,30 @@ const policies = [
   font: 700 1rem/1 var(--font-body);
   letter-spacing: 0.16em;
   color: var(--accent);
+}
+
+.gr-pq-doc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 18px 0 4px;
+  text-align: center;
+}
+.gr-pq-att {
+  font: 500 0.78rem/1 var(--font-body);
+  letter-spacing: 0.3em;
+  color: var(--fg-dim);
+}
+.gr-pq-doc b {
+  font: 700 1.18rem/1.5 var(--font-body);
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+.gr-pq-doc em {
+  font: 500 0.86rem/1 var(--font-body);
+  font-style: normal;
+  color: #eef1f2;
 }
 
 .gr-pq-text {
