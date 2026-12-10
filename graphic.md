@@ -97,10 +97,6 @@ src: ./pages/22b-lan.md
 ---
 
 ---
-src: ./pages/22-network.md
----
-
----
 src: ./pages/23-urdf.md
 ---
 

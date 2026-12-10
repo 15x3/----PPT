@@ -1,5 +1,9 @@
 <template>
   <div class="gr-layers" :class="{ 'is-active': isActive }" :data-active="active" :data-cur="cur">
+    <header class="gr-layers-head">
+      <h1 class="gr-layer-title"><em>01</em>技术架构</h1>
+    </header>
+
     <div class="gr-layers-stage">
       <svg viewBox="0 0 660 480" role="img" aria-label="技术架构示意">
         <defs>
@@ -86,7 +90,6 @@
     </div>
 
     <div class="gr-layer-panel">
-      <div class="gr-layer-title"><em>01</em>技术架构</div>
       <div class="gr-layer-list">
         <div
           v-for="(l, i) in layers"
@@ -156,8 +159,13 @@ const linkY = slabs.map(s => proj(W, D / 2, s.z)[1])
    footer strip; the selection note takes its own full-width row underneath. */
 .gr-layers {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 10px 26px;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px 26px;
+}
+.gr-layers-head {
+  grid-column: 1 / -1;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
 }
 
 .gr-layers-stage {

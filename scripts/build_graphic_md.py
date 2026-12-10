@@ -27,7 +27,6 @@ PAGES = [
     "20-gantt.md",
     "act5.md",
     "22b-lan.md",
-    "22-network.md",
     "23-urdf.md",
     "24-ik.md",
     "25-limit.md",
