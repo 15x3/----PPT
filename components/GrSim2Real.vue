@@ -52,6 +52,7 @@ const metrics: Metric[] = [
   { cn: '前倾', desc: '重心纵向控制' },
   { cn: '后仰', desc: '俯仰平滑 / 四足离地' },
   { cn: '行走', desc: '直线度与滑步量' },
+  { cn: '转向', desc: '左右转向 / 轨迹保持' },
 ]
 
 
@@ -108,7 +109,7 @@ const isActive = useIsSlideActive()
   align-self: center;
   height: 218px;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   border: 1px solid var(--line);
   background: #171e22;
   overflow: hidden;
@@ -167,7 +168,7 @@ const isActive = useIsSlideActive()
 }
 .gr-metric-name {
   margin: 0 0 10px;
-  font: 700 1.55rem/1.1 var(--font-display);
+  font: 700 1.38rem/1.1 var(--font-display);
   letter-spacing: -0.01em;
 }
 .gr-metric-desc {

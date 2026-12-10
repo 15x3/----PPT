@@ -77,16 +77,6 @@
       <text x="736" y="196" class="gs-link-mono">ssh rdk@200.x</text>
     </svg>
 
-    <div class="gr-priv">
-      <svg class="gr-priv-icon" viewBox="0 0 40 24" aria-hidden="true">
-        <rect x="1" y="4" width="16" height="12" />
-        <circle cx="9" cy="10" r="3.2" />
-        <path d="M20 10h8M25 6l4 4-4 4" />
-        <path d="M33 6v12M37 9v6" />
-      </svg>
-      <span class="gr-priv-k">PRIVACY / 隐私</span>
-      <p>画面可能拍到屏幕、文件、人脸等敏感信息 → 关机前自动删除</p>
-    </div>
   </div>
 </template>
 
@@ -104,7 +94,7 @@ const cams = [
 .gr-stream {
   height: 100%;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
   gap: 8px;
   padding: 10px 56px 10px;
   box-sizing: border-box;
@@ -178,31 +168,6 @@ const cams = [
   fill: #7d8a93;
 }
 
-.gr-priv {
-  display: grid;
-  grid-template-columns: 40px 132px minmax(0, 1fr);
-  align-items: center;
-  gap: 10px;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-}
-.gr-priv-icon {
-  width: 34px;
-  height: 22px;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.6;
-}
-.gr-priv-k {
-  font: 700 0.8rem/1 var(--font-mono);
-  letter-spacing: 0.1em;
-  color: var(--accent);
-}
-.gr-priv p {
-  margin: 0;
-  font: 500 0.78rem/1.35 var(--font-body);
-  color: var(--fg-dim);
-}
 
 @media (prefers-reduced-motion: reduce) {
   .gr-stream-svg { animation: none !important; }
