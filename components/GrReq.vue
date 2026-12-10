@@ -7,6 +7,7 @@
         v-for="(r, i) in needs"
         :key="r.no"
         class="gr-req-card"
+        :class="{ on: step >= i + 1 }"
         :style="{ '--i': i }"
       >
         <span class="gr-req-no">{{ r.no }}</span>
@@ -28,9 +29,12 @@
 </template>
 
 <script setup lang="ts">
-import { useIsSlideActive } from '@slidev/client'
+import { computed } from 'vue'
+import { useIsSlideActive, useSlideContext } from '@slidev/client'
 
 const isActive = useIsSlideActive()
+const { $clicks } = useSlideContext()
+const step = computed(() => Number($clicks.value ?? 0) + 1)
 
 const needs = [
   {
@@ -150,6 +154,17 @@ const needs = [
   flex-direction: column;
   justify-content: center;
   padding: 12px 16px;
+  --blind: 0px;
+  -webkit-mask-image: repeating-linear-gradient(
+    180deg,
+    #000 0 var(--blind),
+    transparent var(--blind) calc(var(--blind) * 2)
+  );
+  mask-image: repeating-linear-gradient(
+    180deg,
+    #000 0 var(--blind),
+    transparent var(--blind) calc(var(--blind) * 2)
+  );
   background: #171e22;
   border: 1px solid var(--line);
 }
@@ -223,9 +238,12 @@ const needs = [
   animation: gr-req-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.gr-req.is-active .gr-req-card {
-  animation: gr-req-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(80ms + var(--i) * 70ms);
+.gr-req-card.on {
+  animation: gr-req-blind 1.15s cubic-bezier(0.32, 0, 0.24, 1) both;
+}
+@keyframes gr-req-blind {
+  from { --blind: 0px; opacity: 0.9; }
+  to { --blind: 260px; opacity: 1; }
 }
 
 .gr-req.is-active .gr-req-foot {
@@ -243,7 +261,14 @@ const needs = [
   }
 }
 
+@property --blind {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .gr-req-card { --blind: 200px !important; }
   .gr-req-head,
   .gr-req-card,
   .gr-req-foot {
@@ -254,6 +279,7 @@ const needs = [
 }
 
 @media print {
+  .gr-req-card { --blind: 200px !important; }
   .gr-req-head,
   .gr-req-card,
   .gr-req-foot {
