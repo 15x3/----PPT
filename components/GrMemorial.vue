@@ -3,42 +3,21 @@
     <div class="gmem-bg" :style="{ backgroundImage: `url(${bg})` }" aria-hidden="true" />
     <div class="gmem-veil" aria-hidden="true" />
 
-    <header class="gmem-head">
-      <h1 class="gmem-title">28 个生命，定格在这场火灾里</h1>
-    </header>
-
     <div class="gmem-body">
-      <div class="gmem-count">
-        <b>28</b>
-      </div>
+      <p class="gmem-when">
+        <time>2026.07.09</time>
+        <span>某公司鞋厂发生火灾</span>
+      </p>
 
-      <div class="gmem-list">
-        <article v-for="a in accidents" :key="a.date" class="gmem-item">
-          <div class="gmem-meta">
-            <time>{{ a.date }}</time>
-            <em>{{ a.toll }}</em>
-          </div>
-          <b class="gmem-place">{{ a.place }}</b>
-        </article>
-      </div>
+      <p class="gmem-line">
+        <b>28</b><span>条生命定格在这场火灾里</span>
+      </p>
     </div>
-
-    <footer class="gmem-foot">
-      <p class="gmem-mourn">深切缅怀每一位遇难者，向所有逆火而行的消防救援人员致敬</p>
-    </footer>
   </div>
 </template>
 
 <script setup lang="ts">
 const bg = `${import.meta.env.BASE_URL}media/memorial-fire.jpg`
-
-const accidents = [
-  {
-    date: '2026.07.09',
-    place: '晋江市陈埭镇 · 某鞋业有限公司厂房',
-    toll: '28 人遇难',
-  },
-]
 </script>
 
 <style scoped>
@@ -48,6 +27,7 @@ const accidents = [
   height: 100%;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   padding: 6px 56px 0;
   box-sizing: border-box;
 }
@@ -58,86 +38,58 @@ const accidents = [
   background-position: center 42%;
   background-size: cover;
   background-repeat: no-repeat;
-  filter: saturate(0.95) brightness(0.9);
+  filter: saturate(0.85) brightness(0.62);
 }
 .gmem-veil {
   position: absolute;
   inset: -92px -56px -54px;
   z-index: 0;
   background:
-    linear-gradient(90deg, rgba(7, 9, 10, 0.9) 0%, rgba(7, 9, 10, 0.68) 42%, rgba(7, 9, 10, 0.22) 100%),
-    linear-gradient(180deg, rgba(7, 9, 10, 0.72) 0%, rgba(7, 9, 10, 0.16) 42%, rgba(7, 9, 10, 0.86) 100%);
-}
-.gmem-head, .gmem-body, .gmem-foot { position: relative; z-index: 1; }
-.gmem-head { flex: none; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.gmem-title {
-  margin: 10px 0 0;
-  font: 700 1.9rem/1.1 var(--font-display);
-  letter-spacing: -0.03em;
-  color: var(--fg);
+    linear-gradient(90deg, rgba(7, 9, 10, 0.94) 0%, rgba(7, 9, 10, 0.78) 46%, rgba(7, 9, 10, 0.34) 100%),
+    linear-gradient(180deg, rgba(7, 9, 10, 0.72) 0%, rgba(7, 9, 10, 0.18) 40%, rgba(7, 9, 10, 0.82) 100%);
 }
 
 .gmem-body {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  gap: 36px;
-  align-items: center;
-  padding: 16px 0;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-bottom: 10px;
 }
-.gmem-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
-.gmem-count b {
-  font: 700 8.6rem/0.82 var(--font-display);
-  letter-spacing: -0.06em;
+
+.gmem-when {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+.gmem-when time {
+  font: 700 1.05rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.gmem-when span {
+  font: 500 1.08rem/1.3 var(--font-body);
+  color: #e2e7e9;
+}
+
+.gmem-line {
+  margin: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+}
+.gmem-line b {
+  font: 700 9.4rem/0.78 var(--font-display);
+  letter-spacing: -0.07em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
-
-.gmem-list { display: flex; flex-direction: column; justify-content: center; align-self: stretch; padding: 8px 0; }
-.gmem-item {
-  display: grid;
-  padding: 34px 0;
-  border-top: 1px solid var(--line);
-}
-.gmem-item:last-child { border-bottom: 1px solid var(--line); }
-.gmem-item time {
-  font: 600 1.05rem/1.3 var(--font-mono);
-  letter-spacing: 0.04em;
-  color: var(--accent);
-}
-.gmem-meta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 18px;
-}
-.gmem-place {
-  display: block;
-  margin-top: 12px;
-  font: 700 1.4rem/1.35 var(--font-body);
+.gmem-line span {
+  padding-bottom: 0.22em;
+  font: 700 1.55rem/1.25 var(--font-body);
+  letter-spacing: 0.01em;
   color: var(--fg);
 }
-.gmem-item em {
-  justify-self: end;
-  font: 700 1.5rem/1.2 var(--font-display);
-  font-style: normal;
-  color: var(--fg);
-  text-align: right;
-  white-space: nowrap;
-}
-
-.gmem-foot {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 24px;
-  padding: 12px 0 0;
-  border-top: 1px solid var(--line);
-}
-.gmem-foot p { margin: 0; }
-.gmem-mourn { font: 500 0.82rem/1.5 var(--font-body); color: var(--fg-dim); }
-.gmem-question { font: 700 1.05rem/1.3 var(--font-display); color: var(--accent); white-space: nowrap; }
 </style>
