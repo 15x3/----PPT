@@ -2,8 +2,7 @@
   <div class="gr-ik" :class="{ 'is-active': isActive }" :data-step="active">
     <header class="gr-ik-head">
       <div class="gr-ik-headl">
-        <p class="gr-ik-kick"><i aria-hidden="true" />IK值的编写</p>
-        <h2 class="gr-ik-title"><span class="gr-task-no">任务三</span> · 数值迭代求逆解<span class="gr-task-dot">.</span></h2>
+        <h2 class="gr-ik-title"><span class="gr-task-no">任务三</span> · IK值的编写<span class="gr-task-dot">.</span></h2>
       </div>
       <p class="gr-ik-why"><b>非线性 · 多解</b>不走解析公式，用数值迭代</p>
     </header>
@@ -163,20 +162,6 @@ const steps = [
   flex-direction: column;
   gap: 6px;
   min-width: 0;
-}
-.gr-ik-kick {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font: 700 0.78rem/1 var(--font-mono);
-  letter-spacing: 0.16em;
-  color: var(--accent);
-}
-.gr-ik-kick i {
-  width: 18px;
-  height: 2px;
-  background: var(--accent);
 }
 .gr-ik-title {
   margin: 0;
