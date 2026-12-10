@@ -1,7 +1,7 @@
 <template>
   <div class="gbf" :class="{ 'is-active': isActive }">
     <header class="gbf-head">
-      <h2 class="gbf-title"><span class="gbf-no">任务七</span> · 数据链路与验收<span class="gbf-dot">.</span></h2>
+      <h2 class="gbf-title"><span class="gbf-no">任务七</span> · 数据链路<span class="gbf-dot">.</span></h2>
       <p class="gbf-sub">容器 → ROS2 → 视频 → 浏览器</p>
     </header>
 

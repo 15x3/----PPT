@@ -1,8 +1,8 @@
 <template>
   <div class="gbs" :class="{ 'is-active': isActive }">
     <header class="gbs-head">
-      <h2 class="gbs-title"><span class="gbs-task">任务七</span> · 看板编写与数据接入<span class="gbs-dot">.</span></h2>
-      <p class="gbs-sub">部署四步 · 一步一步把看板接起来</p>
+      <h2 class="gbs-title"><span class="gbs-task">任务七</span> · 看板编写<span class="gbs-dot">.</span></h2>
+      <p class="gbs-sub">部署四步</p>
     </header>
 
     <ol class="gbs-list">
@@ -102,7 +102,7 @@ const steps = [
 .gbs-step:not(.on) + .gbs-step.on { background: linear-gradient(90deg, rgba(255, 90, 31, 0.06), transparent 60%); }
 
 .gbs-no {
-  font: 700 2.6rem/1 var(--font-mono);
+  font: 700 2.2rem/1 var(--font-mono);
   letter-spacing: -0.03em;
   color: #414c54;
 }
@@ -110,14 +110,14 @@ const steps = [
 
 .gbs-body b {
   display: block;
-  font: 700 1.5rem/1.2 var(--font-display);
+  font: 700 1.2rem/1.25 var(--font-display);
   letter-spacing: -0.02em;
   color: var(--fg);
 }
 .gbs-body em {
   display: block;
   margin-top: 8px;
-  font: 500 0.9rem/1.45 var(--font-body);
+  font: 500 0.84rem/1.45 var(--font-body);
   font-style: normal;
   color: var(--fg-dim);
 }
