@@ -3,7 +3,7 @@
     <div v-if="bg" class="gpn-bg" :style="{ backgroundImage: `url(${bgUrl})` }" aria-hidden="true" />
     <div v-if="bg" class="gpn-veil" aria-hidden="true" />
 
-    <h1 class="gpn-title"><em>04</em><span>痛点分析</span></h1>
+    <h1 class="gpn-title"><i aria-hidden="true" /><em>04</em><span>痛点分析</span></h1>
 
     <div class="gpn-grid">
       <article v-for="p in pains" :key="p.key" class="gpn-col">
@@ -84,6 +84,9 @@ const pains = [
   position: relative;
   z-index: 1;
   flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
   margin: 2px 0 0;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
@@ -91,13 +94,17 @@ const pains = [
   letter-spacing: -0.035em;
   color: var(--fg);
 }
+.gpn-title i {
+  flex: none;
+  width: 30px;
+  height: 3px;
+  background: var(--accent);
+}
 .gpn-title em {
-  margin-right: 16px;
   font: 700 1.05rem/1 var(--font-mono);
   font-style: normal;
   letter-spacing: 0.12em;
   color: var(--accent);
-  vertical-align: 0.5em;
 }
 .gpn-title span { color: var(--fg); }
 
