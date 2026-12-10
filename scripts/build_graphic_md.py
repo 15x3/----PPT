@@ -15,6 +15,7 @@ PAGES = [
     "07-memorial.md",
     "07b-pivot.md",
     "07c-fieldwork.md",
+    "07d-visit.md",
     "09-pains.md",
     "09c-policy.md",
     "09d-need.md",

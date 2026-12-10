@@ -3,7 +3,7 @@
     <div v-if="bg" class="gpn-bg" :style="{ backgroundImage: `url(${bgUrl})` }" aria-hidden="true" />
     <div v-if="bg" class="gpn-veil" aria-hidden="true" />
 
-    <h1 class="gpn-title">仓库火灾现场<span>四大痛点</span></h1>
+    <h1 class="gpn-title"><em>04</em><span>痛点分析</span></h1>
 
     <div class="gpn-grid">
       <article v-for="p in pains" :key="p.key" class="gpn-col">
@@ -29,25 +29,25 @@ const pains = [
     no: '01',
     key: '进不去',
     sub: '复杂空间限制救援',
-    cause: '易燃物集中堆积，通道几分钟内封堵，人员出不来、救援进不去。',
+    cause: '通道被封堵，人员出不来、救援进不去。',
   },
   {
     no: '02',
     key: '看不见',
     sub: '高温浓烟遮蔽现场',
-    cause: '高温浓烟遮蔽，能见度急剧下降，火点、通道、被困人员难以判断。',
+    cause: '浓烟遮蔽，火点与通道难以判断。',
   },
   {
     no: '03',
     key: '靠不近',
     sub: '环境变化增加风险',
-    cause: '风向一变，安全区变危险区，救援人员被迫撤离，无法持续抵近。',
+    cause: '风向一变，安全区变危险区。',
   },
   {
     no: '04',
     key: '传不出',
     sub: '网络中断影响回传',
-    cause: '供电通信受损、外部网络中断，机器狗获取的信息传不回来。',
+    cause: '外部网络一断，信息就传不回来。',
   },
 ]
 </script>
@@ -91,7 +91,15 @@ const pains = [
   letter-spacing: -0.035em;
   color: var(--fg);
 }
-.gpn-title span { color: var(--accent); }
+.gpn-title em {
+  margin-right: 16px;
+  font: 700 1.05rem/1 var(--font-mono);
+  font-style: normal;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  vertical-align: 0.5em;
+}
+.gpn-title span { color: var(--fg); }
 
 .gpn-grid {
   position: relative;

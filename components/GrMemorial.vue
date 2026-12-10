@@ -64,22 +64,22 @@ const bg = `${import.meta.env.BASE_URL}media/memorial-fire.jpg`
   margin: 0 0 4px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 .gmem-kicker i {
-  width: 22px;
-  height: 2px;
+  width: 30px;
+  height: 3px;
   background: var(--accent);
 }
 .gmem-kicker b {
-  font: 700 0.78rem/1 var(--font-mono);
-  letter-spacing: 0.1em;
+  font: 700 1.05rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
   color: var(--accent);
 }
 .gmem-kicker span {
-  font: 600 0.78rem/1 var(--font-body);
-  letter-spacing: 0.22em;
-  color: #dfe4e6;
+  font: 700 1.05rem/1 var(--font-body);
+  letter-spacing: 0.2em;
+  color: #eef1f2;
 }
 
 .gmem-when {

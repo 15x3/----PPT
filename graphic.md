@@ -49,6 +49,10 @@ src: ./pages/07c-fieldwork.md
 ---
 
 ---
+src: ./pages/07d-visit.md
+---
+
+---
 src: ./pages/09-pains.md
 ---
 
