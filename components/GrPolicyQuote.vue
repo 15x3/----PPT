@@ -45,8 +45,8 @@ const policies = [
   {
     no: '政策一',
     head: `${import.meta.env.BASE_URL}media/policy-head.png`,
-    text: '重点研究火灾风险识别、监测预警探测、快速响应抑制、非现场执法、火灾调查和数字消防等技术。',
-    doc: '',
+    text: '未来五年应前瞻布局具身智能产业，探索多元技术路线。',
+    doc: '国家「十五五」规划',
     issuer: '',
   },
   {
