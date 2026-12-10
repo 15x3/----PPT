@@ -7,7 +7,7 @@
     <header class="gr-sim-head">
       <div>
         <div class="gr-eyebrow">TASK 10 / SIM2REAL</div>
-        <h2 class="gr-sim-title"><span class="gr-task-no">任务十</span> · 实机测试与修正<span class="gr-task-dot">.</span></h2>
+        <h2 class="gr-sim-title"><span class="gr-task-no">任务十</span> · 实机测试<span class="gr-task-dot">.</span></h2>
       </div>
       <div class="gr-sim-spec">
         <span>FEEDBACK PARAMS</span>
@@ -31,52 +31,7 @@
       </article>
     </section>
 
-    <section class="gr-loop">
-      <div class="gr-loop-head">
-        <div class="gr-loop-title">修正闭环</div>
-        <div class="gr-loop-note">SIM VERIFY / MEASURE / WRITE BACK</div>
-      </div>
 
-      <div class="gr-steps">
-        <div
-          v-for="(s, i) in steps"
-          :key="s.cn"
-          class="gr-step"
-          :class="{ on: active >= i + 1, 'next-on': active >= i + 2 }"
-        >
-          <span class="gr-step-no">0{{ i + 1 }}</span>
-          <div class="gr-step-body">
-            <div class="gr-step-cn">{{ s.cn }}</div>
-            <div class="gr-step-desc">{{ s.desc }}</div>
-          </div>
-          <span class="gr-step-led" />
-        </div>
-      </div>
-
-      <div class="gr-return">
-        <svg viewBox="0 0 868 30" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <marker id="gr-sim-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-              <path d="M0,0 L6,3 L0,6 Z" fill="#ff5a1f" />
-            </marker>
-          </defs>
-          <path class="gr-return-base" d="M733 0 V18 H135 V2" />
-          <path
-            class="gr-return-flow"
-            :class="{ on: active >= 4 }"
-            d="M733 0 V18 H135 V2"
-            marker-end="url(#gr-sim-arrow)"
-          />
-        </svg>
-        <span class="gr-return-label" :class="{ on: active >= 4 }">闭环 / LOOP</span>
-      </div>
-    </section>
-
-    <footer class="gr-sim-foot">
-      <b>SIM2REAL</b>
-      <i />
-      <span>仿真验证 — 实机测量 — 参数回填，修正闭环正式跑通</span>
-    </footer>
   </div>
 </template>
 
@@ -90,10 +45,6 @@ interface Metric {
   desc: string
 }
 
-interface Step {
-  cn: string
-  desc: string
-}
 
 const metrics: Metric[] = [
   { cn: '站立', desc: '机身水平 / 静态抖动' },
@@ -103,11 +54,6 @@ const metrics: Metric[] = [
   { cn: '行走', desc: '直线度与滑步量' },
 ]
 
-const steps: Step[] = [
-  { cn: '仿真验证', desc: '步态在 MuJoCo 中通过' },
-  { cn: '实机测量', desc: '五项功能量到实数' },
-  { cn: '参数回填', desc: '四项参数逐项写回' },
-]
 
 const isActive = useIsSlideActive()
 </script>
@@ -116,7 +62,7 @@ const isActive = useIsSlideActive()
 .gr-sim {
   position: relative;
   display: grid;
-  grid-template-rows: 54px 120px minmax(0, 1fr) 26px;
+  grid-template-rows: 54px minmax(0, 1fr);
   gap: 10px;
   height: 100%;
   padding: 18px 56px 12px;
@@ -159,6 +105,8 @@ const isActive = useIsSlideActive()
 /* ---------- five measurements ---------- */
 .gr-sim-metrics {
   position: relative;
+  align-self: center;
+  height: 218px;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   border: 1px solid var(--line);
@@ -191,7 +139,8 @@ const isActive = useIsSlideActive()
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 12px 13px 10px;
+  justify-content: center;
+  padding: 16px 18px;
   border-right: 1px solid var(--line);
   min-width: 0;
 }
@@ -217,13 +166,13 @@ const isActive = useIsSlideActive()
   color: rgba(255, 255, 255, 0.28);
 }
 .gr-metric-name {
-  margin: auto 0 5px;
-  font: 700 1.12rem/1.1 var(--font-display);
+  margin: 0 0 10px;
+  font: 700 1.55rem/1.1 var(--font-display);
   letter-spacing: -0.01em;
 }
 .gr-metric-desc {
   margin: 0;
-  font: 500 0.78rem/1.35 var(--font-body);
+  font: 500 0.86rem/1.42 var(--font-body);
   color: var(--fg-dim);
 }
 .gr-metric-tick {
@@ -240,194 +189,4 @@ const isActive = useIsSlideActive()
   background: var(--accent);
 }
 
-/* ---------- correction loop ---------- */
-.gr-loop {
-  display: grid;
-  grid-template-rows: 20px minmax(0, 1fr) 30px;
-  min-height: 0;
-}
-.gr-loop-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 20px;
-}
-.gr-loop-title {
-  font: 700 1.05rem/1 var(--font-display);
-  letter-spacing: -0.01em;
-}
-.gr-loop-title::before {
-  content: '';
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 8px;
-  background: var(--accent);
-  vertical-align: 1px;
-}
-.gr-loop-note {
-  font: 600 0.65rem/1 var(--font-mono);
-  letter-spacing: 0.16em;
-  color: var(--fg-dim);
-}
-
-.gr-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-  align-items: stretch;
-  min-height: 0;
-}
-.gr-step {
-  position: relative;
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  gap: 10px;
-  align-items: center;
-  padding: 11px 13px;
-  border: 1px solid var(--line);
-  background: #171e22;
-  opacity: 0.5;
-  transition: opacity 0.3s ease, border-color 0.3s ease, background 0.3s ease;
-}
-.gr-step.on {
-  opacity: 1;
-  border-color: rgba(255, 90, 31, 0.62);
-  background: #221c17;
-}
-.gr-step::after {
-  content: '';
-  position: absolute;
-  right: -22px;
-  top: 50%;
-  width: 11px;
-  height: 1px;
-  background: var(--line);
-  transition: background 0.25s ease;
-}
-.gr-step::before {
-  content: '';
-  position: absolute;
-  right: -12px;
-  top: calc(50% - 3px);
-  border-left: 5px solid var(--line);
-  border-top: 3px solid transparent;
-  border-bottom: 3px solid transparent;
-  transition: border-left-color 0.25s ease;
-}
-.gr-step:last-child::after,
-.gr-step:last-child::before { display: none; }
-.gr-step.next-on::after { background: var(--accent); }
-.gr-step.next-on::before { border-left-color: var(--accent); }
-
-.gr-step-no {
-  font: 700 0.8rem/1.3 var(--font-mono);
-  color: var(--fg-dim);
-}
-.gr-step.on .gr-step-no { color: var(--accent); }
-.gr-step-cn {
-  font: 700 1rem/1 var(--font-display);
-  letter-spacing: -0.01em;
-}
-.gr-step-desc {
-  margin-top: 7px;
-  font: 500 0.78rem/1.35 var(--font-body);
-  color: var(--fg-dim);
-  transition: color 0.25s ease;
-}
-.gr-step.on .gr-step-desc { color: var(--fg); }
-.gr-step-led {
-  position: absolute;
-  right: 10px;
-  top: 10px;
-  width: 5px;
-  height: 5px;
-  background: var(--line);
-  transition: background 0.25s ease;
-}
-.gr-step.on .gr-step-led { background: var(--good); }
-
-.gr-return {
-  position: relative;
-  min-height: 0;
-}
-.gr-return svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: visible;
-}
-.gr-return-base,
-.gr-return-flow {
-  fill: none;
-  stroke-width: 1;
-}
-.gr-return-base {
-  stroke: var(--line);
-  stroke-dasharray: 3 5;
-}
-.gr-return-flow {
-  stroke: var(--accent);
-  stroke-dasharray: 3 5;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.gr-return-flow.on { opacity: 1; }
-.gr-return-label {
-  position: absolute;
-  right: 62px;
-  top: 3px;
-  font: 700 0.78rem/1 var(--font-mono);
-  letter-spacing: 0.1em;
-  color: rgba(139, 149, 156, 0.55);
-  transition: color 0.25s ease;
-}
-.gr-return-label.on { color: var(--accent); }
-
-/* ---------- foot ---------- */
-.gr-sim-foot {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
-  font: 500 0.78rem/1.2 var(--font-mono);
-  letter-spacing: 0.02em;
-  color: var(--fg-dim);
-  white-space: nowrap;
-  overflow: hidden;
-}
-.gr-sim-foot b {
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--accent);
-}
-.gr-sim-foot i {
-  flex: none;
-  width: 4px;
-  height: 4px;
-  background: var(--line);
-}
-
-@media print {
-  .gr-metric,
-  .gr-step {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .gr-sim-metrics::after { display: none !important; }
-  .gr-return-flow { opacity: 1 !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .gr-sim.is-active .gr-metric,
-  .gr-sim.is-active .gr-sim-metrics::after {
-    animation: none !important;
-  }
-}
-
-.gr-task-no,
-.gr-task-dot { color: var(--accent); }
 </style>
