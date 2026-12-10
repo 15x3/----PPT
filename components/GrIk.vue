@@ -1,19 +1,23 @@
 <template>
   <div class="gr-ik" :class="{ 'is-active': isActive }" :data-step="active">
     <header class="gr-ik-head">
-      <h2 class="gr-ik-title"><span class="gr-task-no">任务三</span> · 数值迭代求逆解<span class="gr-task-dot">.</span></h2>
+      <div class="gr-ik-headl">
+        <p class="gr-ik-kick"><i aria-hidden="true" />IK值的编写</p>
+        <h2 class="gr-ik-title"><span class="gr-task-no">任务三</span> · 数值迭代求逆解<span class="gr-task-dot">.</span></h2>
+      </div>
       <p class="gr-ik-why"><b>非线性 · 多解</b>不走解析公式，用数值迭代</p>
     </header>
 
     <div class="gr-ik-body">
       <!-- code + vector figure: the evidence -->
       <section class="gr-ik-main" aria-label="IK 迭代求解代码与示意">
+        <div class="gr-col-cap">关键代码</div>
         <div class="gr-ik-code">
           <GrCode :code="lines" file="ik_solver.py" meta="TASK 03 · IK / CORE LOOP" />
         </div>
 
         <figure class="gr-ik-figure">
-          <figcaption class="gr-fig-cap">FIG. 03 / 足端目标 → 关节增量</figcaption>
+          <figcaption class="gr-fig-cap">IK原理展示</figcaption>
           <svg class="gr-fig-svg" viewBox="0 0 604 152" role="img" aria-label="足端目标点、误差向量 e，经阻尼雅可比映射为关节增量 delta q">
             <defs>
               <marker id="gr-ik-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
@@ -25,8 +29,10 @@
             <g class="gr-fig-leg">
               <rect x="100" y="10" width="18" height="10" />
               <line x1="109" y1="20" x2="86" y2="62" />
-              <line x1="86" y1="62" x2="120" y2="114" />
-              <line x1="106" y1="119" x2="134" y2="119" />
+              <g class="gr-fig-shank">
+                <line x1="86" y1="62" x2="120" y2="114" />
+                <line x1="106" y1="119" x2="134" y2="119" />
+              </g>
             </g>
             <circle class="gr-fig-knee" cx="86" cy="62" r="6" />
             <text class="gr-fig-tx gr-fig-mini" x="128" y="143">p_site</text>
@@ -152,9 +158,29 @@ const steps = [
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
 }
+.gr-ik-headl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.gr-ik-kick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+.gr-ik-kick i {
+  width: 18px;
+  height: 2px;
+  background: var(--accent);
+}
 .gr-ik-title {
   margin: 0;
-  font: 700 1.72rem/1.06 var(--font-display);
+  font: 700 1.58rem/1.06 var(--font-display);
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
@@ -204,11 +230,19 @@ const steps = [
   grid-template-columns: 20px minmax(0, 1fr);
   gap: 8px;
 }
+.gr-col-cap {
+  margin: 0 0 5px;
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
 .gr-ik-code :deep(.gr-code-note) { display: none; }
 
 .gr-ik-figure {
   margin: 0;
   min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
 }
@@ -222,7 +256,10 @@ const steps = [
 .gr-fig-svg {
   display: block;
   width: 100%;
-  height: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  max-height: 160px;
   overflow: visible;
 }
 
@@ -341,14 +378,14 @@ const steps = [
   color: var(--accent);
 }
 .gr-step-name {
-  font: 700 1.05rem/1.1 var(--font-display);
+  font: 700 0.94rem/1.15 var(--font-display);
   letter-spacing: -0.02em;
   color: var(--fg);
   white-space: nowrap;
 }
 .gr-step-en {
   margin-left: auto;
-  font: 600 0.65rem/1 var(--font-mono);
+  font: 600 0.66rem/1 var(--font-mono);
   font-style: normal;
   letter-spacing: 0.14em;
   color: var(--fg-dim);

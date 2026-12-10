@@ -7,7 +7,7 @@
     <div class="gr-urdf-grid">
       <!-- joint schematic -->
       <section class="gr-joint" aria-label="关节示意">
-        <div class="gr-col-cap">左前小腿建模</div>
+        <div class="gr-col-cap">URDF模型编写</div>
 
         <svg class="gr-joint-svg" viewBox="0 0 240 292" role="img" aria-label="大腿、小腿两段连杆，膝关节绕 X 轴转动">
           <!-- origin frame -->
