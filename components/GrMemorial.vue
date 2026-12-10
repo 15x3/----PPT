@@ -4,6 +4,8 @@
     <div class="gmem-veil" aria-hidden="true" />
 
     <div class="gmem-body">
+      <p class="gmem-kicker"><i aria-hidden="true" /><b>01</b><span>事故警醒</span></p>
+
       <p class="gmem-when">
         <time>2026.07.09</time>
         <span>某公司鞋厂发生火灾</span>
@@ -56,6 +58,28 @@ const bg = `${import.meta.env.BASE_URL}media/memorial-fire.jpg`
   flex-direction: column;
   gap: 22px;
   padding-bottom: 10px;
+}
+
+.gmem-kicker {
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gmem-kicker i {
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+}
+.gmem-kicker b {
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.gmem-kicker span {
+  font: 600 0.78rem/1 var(--font-body);
+  letter-spacing: 0.22em;
+  color: #dfe4e6;
 }
 
 .gmem-when {
