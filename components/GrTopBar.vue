@@ -23,7 +23,7 @@ const props = defineProps({
 
 const chapters = [
   { no: '01', name: '项目亮相' },
-  { no: '02', name: '情景导入' },
+  { no: '02', name: '项目背景' },
   { no: '03', name: '方案架构' },
   { no: '04', name: '工作流程' },
   { no: '05', name: '核心技能' },
