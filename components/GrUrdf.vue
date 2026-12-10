@@ -21,13 +21,24 @@
           <!-- links -->
           <g class="gr-j-link" :class="{ lit: active === 2 }">
             <line class="gr-j-seg" x1="100" y1="36" x2="70" y2="142" />
+          </g>
+          <g class="gr-j-swing">
             <line class="gr-j-seg" x1="70" y1="146" x2="118" y2="248" />
+            <text class="gr-j-tx gr-j-link" :class="{ lit: active === 2 }" x="122" y="228">lf_link2</text>
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              values="-15 70 144; 15 70 144; -15 70 144"
+              dur="3.4s"
+              repeatCount="indefinite"
+              calcMode="spline"
+              keyTimes="0; 0.5; 1"
+              keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+            />
           </g>
 
           <!-- link labels -->
           <text class="gr-j-tx gr-j-link" :class="{ lit: active === 2 }" x="104" y="74">lf_link1</text>
-          <text class="gr-j-tx gr-j-link" :class="{ lit: active === 2 }" x="122" y="228">lf_link2</text>
-
           <!-- joint name -->
           <text class="gr-j-tx gr-j-name" :class="{ lit: active === 0 }" x="4" y="96">lf_joint2</text>
 
@@ -66,13 +77,6 @@
         </div>
       </section>
 
-      <!-- code -->
-      <section class="gr-urdf-codecol">
-        <div class="gr-col-cap">详细代码</div>
-        <div class="gr-urdf-codebody">
-          <GrCode :code="lines" file="lf_leg.urdf" meta="TASK 02 · URDF" />
-        </div>
-      </section>
 
       <!-- fields -->
       <aside class="gr-fields">
@@ -97,18 +101,6 @@ import { useIsSlideActive } from '@slidev/client'
 defineProps({ active: { type: Number, default: 0 } })
 const isActive = useIsSlideActive()
 
-const lines = [
-  { code: '<joint name="lf_joint2"', note: '' },
-  { code: 'type="revolute">', note: '' },
-  { code: '<origin xyz="..." rpy="0 0 0"/>', note: '' },
-  { code: '<parent link="lf_link1"/>', note: '' },
-  { code: '<child link="lf_link2"/>', note: '' },
-  { code: '<axis xyz="1 0 0"/>', note: '' },
-  { code: '<limit lower="-2" upper="2"', note: '' },
-  { code: 'effort="${motor_torque}"', note: '' },
-  { code: 'velocity="${motor_vec}"/>', note: '' },
-  { code: '</joint>', note: '' },
-]
 
 const fields = [
   { k: 'name / type', v: '关节命名与转动关节类型' },
@@ -163,7 +155,7 @@ const fields = [
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 212px 320px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   gap: 14px;
   padding-top: 9px;
@@ -186,12 +178,10 @@ const fields = [
 }
 .gr-joint-svg {
   display: block;
+  max-height: 392px;
   width: auto;
-  height: auto;
-  max-height: 272px;
   max-width: 100%;
   margin: 0 auto;
-  overflow: visible;
 }
 .gr-joint-foot {
   display: flex;
@@ -330,6 +320,9 @@ const fields = [
   padding-left: 14px;
 }
 .gr-field {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.4s ease, transform 0.4s ease, background 0.4s ease;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -344,11 +337,19 @@ const fields = [
   opacity: 0.55;
   transition: opacity 0.22s ease, border-color 0.22s ease, background 0.22s ease;
 }
-.gr-field.on { opacity: 0.82; }
+.gr-field.on {
+  opacity: 0.82;
+  transform: none;
+}
 .gr-field.cur {
   opacity: 1;
   border-left-color: var(--accent);
   background: linear-gradient(90deg, rgba(255, 90, 31, 0.11), transparent 72%);
+  animation: gr-field-hl 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes gr-field-hl {
+  from { background-color: rgba(255, 90, 31, 0.42); }
+  to { background-color: rgba(255, 90, 31, 0.05); }
 }
 .gr-field-k {
   font: 700 0.72rem/1.3 var(--font-mono);
@@ -400,7 +401,10 @@ const fields = [
     transform: none !important;
     clip-path: none !important;
   }
-  .gr-field { opacity: 0.85 !important; }
+  .gr-field {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.4s ease, transform 0.4s ease, background 0.4s ease; opacity: 0.85 !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gr-urdf-head,

@@ -154,17 +154,6 @@ const needs = [
   flex-direction: column;
   justify-content: center;
   padding: 12px 16px;
-  --blind: 0px;
-  -webkit-mask-image: repeating-linear-gradient(
-    180deg,
-    #000 0 var(--blind),
-    transparent var(--blind) calc(var(--blind) * 2)
-  );
-  mask-image: repeating-linear-gradient(
-    180deg,
-    #000 0 var(--blind),
-    transparent var(--blind) calc(var(--blind) * 2)
-  );
   background: #171e22;
   border: 1px solid var(--line);
 }
@@ -238,12 +227,14 @@ const needs = [
   animation: gr-req-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.gr-req-card.on {
-  animation: gr-req-blind 1.15s cubic-bezier(0.32, 0, 0.24, 1) both;
+.gr-req-card {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s cubic-bezier(0.2, 0, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0, 0.2, 1);
 }
-@keyframes gr-req-blind {
-  from { --blind: 0px; opacity: 0.9; }
-  to { --blind: 260px; opacity: 1; }
+.gr-req-card.on {
+  opacity: 1;
+  transform: none;
 }
 
 .gr-req.is-active .gr-req-foot {
@@ -261,14 +252,8 @@ const needs = [
   }
 }
 
-@property --blind {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .gr-req-card { --blind: 200px !important; }
+  .gr-req-card { opacity: 1 !important; transform: none !important; }
   .gr-req-head,
   .gr-req-card,
   .gr-req-foot {
@@ -279,7 +264,7 @@ const needs = [
 }
 
 @media print {
-  .gr-req-card { --blind: 200px !important; }
+  .gr-req-card { opacity: 1 !important; transform: none !important; }
   .gr-req-head,
   .gr-req-card,
   .gr-req-foot {
