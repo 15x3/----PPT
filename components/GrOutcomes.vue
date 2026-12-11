@@ -1,13 +1,5 @@
 <template>
   <div class="gr-outcomes" :class="{ 'is-active': isActive }">
-    <header class="gr-oc-head">
-      <div class="gr-eyebrow">THREE OUTCOMES / 全链条成果</div>
-      <h1 class="gr-oc-title">
-        技能与素养<span class="gr-oc-sep">·</span>仿真与实机<span class="gr-oc-sep">·</span>感知与决策
-      </h1>
-      <div class="gr-sub">THREE GAINS</div>
-    </header>
-
     <div class="gr-oc-grid">
       <article
         v-for="(c, i) in cols"
