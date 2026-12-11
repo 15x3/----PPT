@@ -67,7 +67,7 @@ const isActive = useIsSlideActive()
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(7, 9, 10, 0.96) 0%, rgba(7, 9, 10, 0.9) 34%, rgba(7, 9, 10, 0.6) 60%, rgba(7, 9, 10, 0.16) 100%),
+    linear-gradient(90deg, rgba(7, 9, 10, 0.96) 0%, rgba(7, 9, 10, 0.9) 30%, rgba(7, 9, 10, 0.45) 58%, rgba(7, 9, 10, 0.1) 100%),
     linear-gradient(180deg, rgba(7, 9, 10, 0.72) 0%, rgba(7, 9, 10, 0) 28%, rgba(7, 9, 10, 0.16) 62%, rgba(7, 9, 10, 0.86) 100%);
 }
 
