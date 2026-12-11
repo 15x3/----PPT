@@ -39,7 +39,7 @@ PAGES = [
     "30-mujoco.md",
     "34-stream.md",
     "33-sim2real.md",
-    "35-dash.md",
+    "35-chain.md",
     "act6.md",
     "37-scenario.md",
     "act7.md",
