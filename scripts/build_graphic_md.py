@@ -42,7 +42,6 @@ PAGES = [
     "35-chain.md",
     "act6.md",
     "37-scenario.md",
-    "38-loop.md",
     "act7.md",
     "40-outcomes.md",
     "41-score.md",

@@ -28,8 +28,8 @@ const chapters = [
   { no: '02', name: '架构与流程', from: 13, to: 18 },
   { no: '03', name: '基础与建模', from: 19, to: 24 },
   { no: '04', name: '算法与感知', from: 25, to: 33 },
-  { no: '05', name: '实机与演练', from: 34, to: 36 },
-  { no: '06', name: '成果与展望', from: 37, to: 43 },
+  { no: '05', name: '实机与演练', from: 34, to: 35 },
+  { no: '06', name: '成果与展望', from: 36, to: 42 },
 ]
 
 const { $page } = useSlideContext()

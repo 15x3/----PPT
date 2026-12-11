@@ -157,10 +157,6 @@ src: ./pages/37-scenario.md
 ---
 
 ---
-src: ./pages/38-loop.md
----
-
----
 src: ./pages/act7.md
 ---
 
