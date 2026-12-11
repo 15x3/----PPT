@@ -1,12 +1,12 @@
 <template>
-  <div class="gr-sim" :class="{ 'is-active': isActive }" :data-step="step">
+  <div class="gr-sim" :class="{ 'is-active': isActive }">
     <header class="gr-sim-head">
       <div>
         <h2 class="gr-sim-title"><span class="gr-task-no">任务十</span> · 实机测试<span class="gr-task-dot">.</span></h2>
       </div>
 
       <div class="gr-sim-meter" aria-hidden="true">
-        <i v-for="(m, i) in metrics" :key="m.cn" :class="{ on: step > i, cur: step - 1 === i }" />
+        <i v-for="m in metrics" :key="m.cn" class="on" />
       </div>
     </header>
 
@@ -15,8 +15,7 @@
         <li
           v-for="(m, i) in metrics"
           :key="m.cn"
-          class="gr-act"
-          :class="{ on: step > i, cur: step - 1 === i }"
+          class="gr-act on"
           :style="{ '--i': i }"
         >
           <span class="gr-act-bar" aria-hidden="true" />
@@ -42,7 +41,7 @@
           preload="auto"
         />
 
-        <span :key="`scan-${step}`" class="gr-stage-scan" aria-hidden="true" />
+        <span class="gr-stage-scan" aria-hidden="true" />
       </figure>
     </div>
 
@@ -54,13 +53,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { useIsSlideActive } from '@slidev/client'
 
-const props = defineProps({ active: { type: Number, default: 0 } })
 const isActive = useIsSlideActive()
-
-const step = computed(() => Math.max(0, Math.min(props.active, 6)))
 
 const videoEl = ref<HTMLVideoElement | null>(null)
 
@@ -169,7 +165,6 @@ const metrics = [
 }
 .gr-act:last-child { border-bottom: 0; }
 .gr-act.on { opacity: 1; transform: none; }
-.gr-act.on:not(.cur) { opacity: 0.52; }
 
 .gr-act-bar {
   position: absolute;
@@ -181,7 +176,7 @@ const metrics = [
   transform: scaleY(0);
   transform-origin: 50% 50%;
 }
-.gr-act.cur .gr-act-bar { animation: gr-bar 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.gr-act.on .gr-act-bar { animation: gr-bar 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes gr-bar {
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
@@ -192,7 +187,7 @@ const metrics = [
   letter-spacing: 0.1em;
   color: #5c686f;
 }
-.gr-act.cur .gr-act-no { color: var(--accent); }
+.gr-act-no { color: var(--accent); }
 
 .gr-act-name {
   font: 700 1.1rem/1.15 var(--font-display);
@@ -327,8 +322,7 @@ const metrics = [
 @media (prefers-reduced-motion: reduce) {
   .gr-act { transition: none !important; }
   .gr-act.on { opacity: 1 !important; }
-  .gr-act.on:not(.cur) { opacity: 0.52 !important; }
-  .gr-act.cur .gr-act-bar, .gr-stage-video { animation: none !important; }
+    .gr-act.on .gr-act-bar, .gr-stage-video { animation: none !important; }
   .gr-stage-scan { display: none !important; }
 }
 </style>

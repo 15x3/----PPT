@@ -59,7 +59,7 @@ const isActive = useIsSlideActive()
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: url('/media/section-fire.jpg') center 55% / cover no-repeat;
+  background: url('/media/closing-dog.jpg') center 55% / cover no-repeat;
   filter: saturate(0.9) brightness(0.82);
 }
 .gq-veil {
@@ -67,7 +67,7 @@ const isActive = useIsSlideActive()
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(7, 9, 10, 0.96) 0%, rgba(7, 9, 10, 0.9) 38%, rgba(7, 9, 10, 0.7) 68%, rgba(7, 9, 10, 0.32) 100%),
+    linear-gradient(90deg, rgba(7, 9, 10, 0.96) 0%, rgba(7, 9, 10, 0.9) 34%, rgba(7, 9, 10, 0.6) 60%, rgba(7, 9, 10, 0.16) 100%),
     linear-gradient(180deg, rgba(7, 9, 10, 0.72) 0%, rgba(7, 9, 10, 0) 28%, rgba(7, 9, 10, 0.16) 62%, rgba(7, 9, 10, 0.86) 100%);
 }
 
