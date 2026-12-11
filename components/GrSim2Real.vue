@@ -61,12 +61,12 @@ const step = computed(() => Math.max(0, Math.min(props.active, 6)))
 const imgIdx = computed(() => step.value - 1)
 
 const metrics = [
-  { cn: '站立', desc: '机身水平 / 静态抖动', img: '/media/p32-1.jpg' },
-  { cn: '蹲下', desc: '关节行程余量', img: '/media/p32-2.jpg' },
-  { cn: '前倾', desc: '重心纵向控制', img: '/media/p32-3.jpg' },
-  { cn: '后仰', desc: '俯仰平滑 / 四足离地', img: '/media/p32-4.jpg' },
-  { cn: '行走', desc: '直线度与滑步量', img: '/media/p32-5.jpg' },
-  { cn: '转向', desc: '左右转向 / 轨迹保持', img: '/media/p32-6.jpg' },
+  { cn: '站立', desc: '机身水平 / 静态抖动', img: '/media/p32-1.png' },
+  { cn: '蹲下', desc: '关节行程余量', img: '/media/p32-2.png' },
+  { cn: '前倾', desc: '重心纵向控制', img: '/media/p32-3.png' },
+  { cn: '后仰', desc: '俯仰平滑 / 四足离地', img: '/media/p32-4.png' },
+  { cn: '行走', desc: '直线度与滑步量', img: '/media/p32-5.png' },
+  { cn: '转向', desc: '左右转向 / 轨迹保持', img: '/media/p32-6.png' },
 ]
 </script>
 
@@ -196,7 +196,7 @@ const metrics = [
   margin: 0;
   min-width: 0;
   min-height: 0;
-  width: min(100%, 392px);
+  width: min(100%, 468px);
   justify-self: center;
   overflow: hidden;
   background: #ffffff;
@@ -211,27 +211,58 @@ const metrics = [
   border: 0 solid rgba(18, 23, 26, 0.32);
   z-index: 2;
 }
-.gr-stage:not(.has-photo) .gr-stage-mark { border-color: rgba(255, 255, 255, 0.28); }
+.gr-stage-mark { border-color: rgba(255, 255, 255, 0.26); }
 .gr-stage-mark.m1 { left: 10px; top: 10px; border-left-width: 1px; border-top-width: 1px; }
 .gr-stage-mark.m2 { right: 10px; top: 10px; border-right-width: 1px; border-top-width: 1px; }
 .gr-stage-mark.m3 { left: 10px; bottom: 10px; border-left-width: 1px; border-bottom-width: 1px; }
 .gr-stage-mark.m4 { right: 10px; bottom: 10px; border-right-width: 1px; border-bottom-width: 1px; }
 
-.gr-stage.has-photo {
-  background: #ffffff;
-  border-color: rgba(255, 255, 255, 0.14);
+.gr-stage {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+/* warm pool of light behind the machine */
+.gr-stage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 86%;
+  height: 82%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 90, 31, 0.26), rgba(255, 90, 31, 0.06) 55%, transparent 78%);
+  pointer-events: none;
+  z-index: 0;
+}
+/* stage floor */
+.gr-stage::after {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 5%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 150, 90, 0.55), transparent);
+  pointer-events: none;
+  z-index: 0;
 }
 .gr-stage:not(.has-photo) {
-  background: transparent;
   border: 1px dashed rgba(255, 255, 255, 0.16);
-  box-shadow: none;
 }
 .gr-stage-photo {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  filter:
+    brightness(1.16)
+    contrast(1.04)
+    saturate(1.05)
+    drop-shadow(0 22px 30px rgba(0, 0, 0, 0.65))
+    drop-shadow(0 0 1.5px rgba(255, 186, 156, 0.4));
   animation: gr-photo 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.16s both;
 }
 @keyframes gr-photo {
@@ -242,6 +273,7 @@ const metrics = [
 /* a scan line crosses the print as each measurement lands */
 .gr-stage-scan {
   position: absolute;
+  z-index: 2;
   left: 0;
   right: 0;
   top: 0;
