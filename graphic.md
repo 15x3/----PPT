@@ -149,10 +149,6 @@ src: ./pages/35-chain.md
 ---
 
 ---
-src: ./pages/33b-pitfalls.md
----
-
----
 src: ./pages/act6.md
 ---
 

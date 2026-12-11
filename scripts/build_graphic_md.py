@@ -40,7 +40,6 @@ PAGES = [
     "34-stream.md",
     "33-sim2real.md",
     "35-chain.md",
-    "33b-pitfalls.md",
     "act6.md",
     "37-scenario.md",
     "38-loop.md",
