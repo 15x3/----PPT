@@ -177,14 +177,6 @@ src: ./pages/40b-compare.md
 ---
 
 ---
-src: ./pages/42-answer.md
----
-
----
-src: ./pages/43-future.md
----
-
----
 src: ./pages/45-quote.md
 ---
 

@@ -29,7 +29,7 @@ const chapters = [
   { no: '03', name: '基础与建模', from: 19, to: 24 },
   { no: '04', name: '算法与感知', from: 25, to: 33 },
   { no: '05', name: '实机与演练', from: 34, to: 36 },
-  { no: '06', name: '成果与展望', from: 37, to: 45 },
+  { no: '06', name: '成果与展望', from: 37, to: 43 },
 ]
 
 const { $page } = useSlideContext()

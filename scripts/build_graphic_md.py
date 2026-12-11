@@ -47,8 +47,6 @@ PAGES = [
     "40-outcomes.md",
     "41-score.md",
     "40b-compare.md",
-    "42-answer.md",
-    "43-future.md",
     "45-quote.md",
     "99-end.md",
     "99-gantt-focus.md",
