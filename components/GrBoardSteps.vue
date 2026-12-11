@@ -1,7 +1,7 @@
 <template>
   <div class="gbs" :class="{ 'is-active': isActive }">
     <header class="gbs-head">
-      <h2 class="gbs-title"><span class="gbs-task">任务七</span> · 看板编写<span class="gbs-dot">.</span></h2>
+      <h2 class="gbs-title"><span class="gbs-task">任务七</span> · 数据看板的编写<span class="gbs-dot">.</span></h2>
       <p class="gbs-sub">部署四步</p>
     </header>
 

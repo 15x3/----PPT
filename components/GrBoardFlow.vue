@@ -12,13 +12,16 @@
         <!-- 01 -->
         <g class="bn" :class="{ on: step >= 1 }">
           <rect class="n-box" x="0" y="24" width="100" height="118" />
-          <g class="n-ico">
-            <rect x="30" y="50" width="32" height="10" />
-            <rect x="62" y="42" width="11" height="10" />
-            <path d="M68 42 V36" />
-            <path d="M34 60 V76 M40 60 V76 M52 60 V76 M58 60 V76" />
-            <path d="M30 50 L26 44" />
-          </g>
+          <rect class="n-plate" x="8" y="28" width="84" height="60" rx="3" />
+          <image
+            class="n-photo"
+            x="12"
+            y="32"
+            width="76"
+            height="52"
+            href="/media/p32-1.png"
+            preserveAspectRatio="xMidYMid meet"
+          />
           <text class="n-name" x="50" y="103">机器狗</text>
           <text class="n-tag" x="50" y="125">PUPPYPI</text>
         </g>
@@ -185,6 +188,8 @@ const checks = [
   stroke: #cfd6da;
   stroke-width: 1.6;
 }
+.n-plate { fill: #e9eef0; }
+.n-photo { opacity: 1; }
 .n-dot { fill: var(--accent); stroke: none; }
 .n-name {
   font-family: var(--font-body);

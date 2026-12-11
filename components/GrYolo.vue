@@ -2,7 +2,7 @@
   <div class="gr-yolo" :class="{ 'is-active': isActive }" :data-active="active">
     <header class="gr-yh">
       <div class="gr-yh-main">
-        <h2 class="gr-yolo-title"><span class="gr-task-no">任务五</span> · 火焰数据集与训练<span class="gr-task-dot">.</span></h2>
+        <h2 class="gr-yolo-title"><span class="gr-task-no">任务五</span> · 数据标注与 YOLO 模型训练<span class="gr-task-dot">.</span></h2>
       </div>
       <div class="gr-yh-note">
         <span class="tag">TASK 05</span>
@@ -105,7 +105,7 @@ const isHot = (i: number) => i === props.active
 .gr-yh-main { min-width: 0; }
 .gr-yolo-title {
   margin: 0;
-  font: 700 1.72rem/1.06 var(--font-display);
+  font: 700 1.46rem/1.12 var(--font-display);
   letter-spacing: -0.03em;
   white-space: nowrap;
 }

@@ -68,12 +68,15 @@
           <rect x="34" y="3" width="10" height="22" rx="2" fill="#1b2328" />
         </g>
 
-        <g transform="translate(766,132)" fill="#ff5a1f">
-          <rect x="2" y="5" width="28" height="8" rx="2.6" />
-          <path d="M3 13l-1.5 7h2.2l2.2-7zM9 13l-1.3 7h2.2l2-7zM25 13l-1.3 7h2.2l2-7zM31 13l-1.5 7h2.2l2.2-7z" />
-          <rect x="31" y="-1" width="7" height="7" rx="1.8" />
-          <path d="M33.5 -1v-5M36 -1v-5" stroke="#ff5a1f" stroke-width="1" />
-        </g>
+        <rect x="757" y="107" width="64" height="56" rx="4" fill="#e9eef0" opacity="0.94" />
+        <image
+          x="762"
+          y="112"
+          width="54"
+          height="46"
+          href="/media/p32-1.png"
+          preserveAspectRatio="xMidYMid meet"
+        />
 
         <g transform="translate(772,196)" stroke="#aab4bb" stroke-width="1.1" fill="none">
           <rect x="0" y="0" width="28" height="18" rx="2" fill="#1b2328" />
