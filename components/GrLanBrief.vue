@@ -15,11 +15,11 @@
           <path d="M6 11l3.2 2.2M14.6 15.8l3.2 2.2M6.4 17.6l3-2M14.8 13.4l3-2" stroke-width="1.1" />
         </g>
         <text x="62" y="155" class="glb-dev">路由器</text>
+        <path d="M40 172 V182" stroke="#ff5a1f" stroke-opacity="0.4" />
+        <text x="20" y="196" class="glb-ip">G0 · 192.168.100.1</text>
 
         <!-- router -> switch link -->
         <path d="M150 150 H296" stroke="#ff5a1f" stroke-opacity="0.55" marker-end="url(#glb-arrow)" />
-        <text x="158" y="143" class="glb-ip">G5 · 192.168.100.2</text>
-        <text x="158" y="168" class="glb-ip">G0 · 192.168.100.1</text>
 
         <!-- switch -->
         <g transform="translate(300,128)">
@@ -31,6 +31,9 @@
           </g>
           <text x="50" y="29" class="glb-dev">三层交换机</text>
         </g>
+
+        <path d="M420 123 V129" stroke="#ff5a1f" stroke-opacity="0.4" />
+        <text x="330" y="118" class="glb-ip">G5 · 192.168.100.2</text>
 
         <!-- switch -> splitter -->
         <path d="M431 150 H476" stroke="#ff5a1f" stroke-opacity="0.55" marker-end="url(#glb-arrow)" />
