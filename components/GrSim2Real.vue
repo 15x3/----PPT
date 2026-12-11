@@ -26,20 +26,23 @@
         </li>
       </ol>
 
-      <figure class="gr-stage" :class="{ 'has-photo': imgIdx >= 0 }">
+      <figure class="gr-stage">
         <span class="gr-stage-mark m1" aria-hidden="true" />
         <span class="gr-stage-mark m2" aria-hidden="true" />
         <span class="gr-stage-mark m3" aria-hidden="true" />
         <span class="gr-stage-mark m4" aria-hidden="true" />
 
-        <img
-          v-if="imgIdx >= 0"
-          :key="imgIdx"
-          class="gr-stage-photo"
-          :src="metrics[imgIdx].img"
-          :alt="`${metrics[imgIdx].cn}实测照片`"
-        >
-        <span v-if="imgIdx >= 0" :key="`scan-${imgIdx}`" class="gr-stage-scan" aria-hidden="true" />
+        <video
+          ref="videoEl"
+          class="gr-stage-video"
+          src="/media/p32-demo.mp4"
+          muted
+          loop
+          playsinline
+          preload="auto"
+        />
+
+        <span :key="`scan-${step}`" class="gr-stage-scan" aria-hidden="true" />
       </figure>
     </div>
 
@@ -51,22 +54,40 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useIsSlideActive } from '@slidev/client'
 
 const props = defineProps({ active: { type: Number, default: 0 } })
 const isActive = useIsSlideActive()
 
 const step = computed(() => Math.max(0, Math.min(props.active, 6)))
-const imgIdx = computed(() => step.value - 1)
+
+const videoEl = ref<HTMLVideoElement | null>(null)
+
+function play() {
+  const v = videoEl.value
+  if (!v) return
+  v.play().catch(() => {})
+}
+
+watch(isActive, (on) => {
+  const v = videoEl.value
+  if (!v) return
+  if (on) play()
+  else v.pause()
+})
+
+onMounted(() => {
+  if (isActive.value) play()
+})
 
 const metrics = [
-  { cn: '站立', desc: '机身水平 / 静态抖动', img: '/media/p32-1.png' },
-  { cn: '蹲下', desc: '关节行程余量', img: '/media/p32-2.png' },
-  { cn: '前倾', desc: '重心纵向控制', img: '/media/p32-3.png' },
-  { cn: '后仰', desc: '俯仰平滑 / 四足离地', img: '/media/p32-4.png' },
-  { cn: '行走', desc: '直线度与滑步量', img: '/media/p32-5.png' },
-  { cn: '转向', desc: '左右转向 / 轨迹保持', img: '/media/p32-6.png' },
+  { cn: '站立', desc: '机身水平 / 静态抖动' },
+  { cn: '蹲下', desc: '关节行程余量' },
+  { cn: '前倾', desc: '重心纵向控制' },
+  { cn: '后仰', desc: '俯仰平滑 / 四足离地' },
+  { cn: '行走', desc: '直线度与滑步量' },
+  { cn: '转向', desc: '左右转向 / 轨迹保持' },
 ]
 </script>
 
@@ -196,7 +217,7 @@ const metrics = [
   margin: 0;
   min-width: 0;
   min-height: 0;
-  width: min(100%, 468px);
+  width: min(100%, 510px);
   justify-self: center;
   overflow: hidden;
   background: #ffffff;
@@ -221,6 +242,16 @@ const metrics = [
   background: transparent;
   border-color: transparent;
   box-shadow: none;
+}
+.gr-stage-video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0b0f12;
+  animation: gr-photo 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 /* warm pool of light behind the machine */
 .gr-stage::before {
@@ -247,24 +278,10 @@ const metrics = [
   pointer-events: none;
   z-index: 0;
 }
-.gr-stage:not(.has-photo) {
-  border: 1px dashed rgba(255, 255, 255, 0.16);
+.gr-stage {
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
-.gr-stage-photo {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter:
-    brightness(1.16)
-    contrast(1.04)
-    saturate(1.05)
-    drop-shadow(0 22px 30px rgba(0, 0, 0, 0.65))
-    drop-shadow(0 0 1.5px rgba(255, 186, 156, 0.4));
-  animation: gr-photo 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.16s both;
-}
+
 @keyframes gr-photo {
   from { opacity: 0; transform: scale(1.05); }
   to { opacity: 1; transform: none; }
@@ -311,7 +328,7 @@ const metrics = [
   .gr-act { transition: none !important; }
   .gr-act.on { opacity: 1 !important; }
   .gr-act.on:not(.cur) { opacity: 0.52 !important; }
-  .gr-act.cur .gr-act-bar, .gr-stage-photo { animation: none !important; }
+  .gr-act.cur .gr-act-bar, .gr-stage-video { animation: none !important; }
   .gr-stage-scan { display: none !important; }
 }
 </style>
