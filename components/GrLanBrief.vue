@@ -68,8 +68,8 @@
           <rect x="34" y="3" width="10" height="22" rx="2" fill="#1b2328" />
         </g>
 
-        <rect x="757" y="107" width="64" height="56" rx="4" fill="#e9eef0" opacity="0.94" />
         <image
+          class="glb-dog"
           x="762"
           y="112"
           width="54"
@@ -135,6 +135,10 @@ const isActive = useIsSlideActive()
 </script>
 
 <style scoped>
+.glb-dog {
+  filter: brightness(1.75) contrast(1.12) saturate(1.1) drop-shadow(0 0 6px rgba(255, 138, 92, 0.6));
+}
+
 .glb {
   height: 100%;
   display: flex;

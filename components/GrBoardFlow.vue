@@ -12,7 +12,6 @@
         <!-- 01 -->
         <g class="bn" :class="{ on: step >= 1 }">
           <rect class="n-box" x="0" y="24" width="100" height="118" />
-          <rect class="n-plate" x="8" y="28" width="84" height="60" rx="3" />
           <image
             class="n-photo"
             x="12"
@@ -188,8 +187,10 @@ const checks = [
   stroke: #cfd6da;
   stroke-width: 1.6;
 }
-.n-plate { fill: #e9eef0; }
-.n-photo { opacity: 1; }
+.n-photo {
+  opacity: 1;
+  filter: brightness(1.75) contrast(1.12) saturate(1.1) drop-shadow(0 0 6px rgba(255, 138, 92, 0.6));
+}
 .n-dot { fill: var(--accent); stroke: none; }
 .n-name {
   font-family: var(--font-body);
