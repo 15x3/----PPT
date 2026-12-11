@@ -3,14 +3,9 @@
     <header class="gr-fu-head">
       <div>
         <div class="gr-eyebrow">THREE-STEP OUTLOOK / 下一步</div>
-        <h1 class="gr-fu-title">
-          从「<span class="past">看得见</span>」走向「<span class="now">管得住</span>」
-        </h1>
+        <h1 class="gr-fu-title">未来展望<span class="gr-fu-dot">.</span></h1>
       </div>
-      <div class="gr-fu-headmeta">
-        <span>ROADMAP</span>
-        <span>03 STEPS</span>
-      </div>
+      <p class="gr-fu-goal">从「看得见」走向「管得住」</p>
     </header>
 
     <p class="gr-fu-limit">
@@ -94,20 +89,6 @@ const steps = [
   color: var(--fg-dim);
 }
 .gr-fu-title .now {
-  color: var(--accent);
-}
-.gr-fu-headmeta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  padding-bottom: 2px;
-  font: 500 0.65rem/1.4 var(--font-mono);
-  letter-spacing: 0.1em;
-  color: var(--fg-dim);
-  text-align: right;
-}
-.gr-fu-headmeta span:first-child {
   color: var(--accent);
 }
 
