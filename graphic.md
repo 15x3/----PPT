@@ -169,17 +169,17 @@ src: ./pages/41-score.md
 ---
 
 ---
-src: ./pages/40b-compare.md
+src: ./pages/42-crew.md
+---
+
+---
+src: ./pages/43-inno.md
+---
+
+---
+src: ./pages/44-future.md
 ---
 
 ---
 src: ./pages/45-quote.md
----
-
----
-src: ./pages/99-end.md
----
-
----
-src: ./pages/99-gantt-focus.md
 ---

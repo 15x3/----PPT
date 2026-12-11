@@ -20,6 +20,8 @@
         践行「人工智能+」行动与制造强国、安全发展战略<br />
         以职教之力守护生产安全
       </p>
+
+      <p class="gq-thanks">谢谢各位评委老师</p>
     </div>
 
     <div class="gq-foot">
@@ -127,6 +129,14 @@ const isActive = useIsSlideActive()
 }
 
 /* ---------- bottom tag rail ---------- */
+.gq-thanks {
+  margin: 22px 0 0;
+  max-width: none;
+  font: 500 1rem/1.4 var(--font-body);
+  letter-spacing: 0.08em;
+  color: var(--fg-dim);
+}
+
 .gq-foot {
   position: relative;
   z-index: 2;
@@ -165,7 +175,15 @@ const isActive = useIsSlideActive()
 .gq-page.is-active .gq-sub {
   animation: gq-fade 0.44s cubic-bezier(0.2, 0.8, 0.2, 1) 380ms both;
 }
-.gq-page.is-active .gq-foot {
+.gq-page.is-active .gq-thanks {
+  margin: 22px 0 0;
+  max-width: none;
+  font: 500 1rem/1.4 var(--font-body);
+  letter-spacing: 0.08em;
+  color: var(--fg-dim);
+}
+
+.gq-foot {
   animation: gq-fade 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) 470ms both;
 }
 
@@ -202,7 +220,15 @@ const isActive = useIsSlideActive()
   .gq-page.is-active .gq-line .gq-inner,
   .gq-page.is-active .gq-rule,
   .gq-page.is-active .gq-sub,
-  .gq-page.is-active .gq-foot {
+  .gq-page.is-active .gq-thanks {
+  margin: 22px 0 0;
+  max-width: none;
+  font: 500 1rem/1.4 var(--font-body);
+  letter-spacing: 0.08em;
+  color: var(--fg-dim);
+}
+
+.gq-foot {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

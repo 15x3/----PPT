@@ -13,6 +13,10 @@
       </div>
     </header>
 
+    <p class="gr-fu-limit">
+      <i aria-hidden="true" />现存局限：浓烟、漏电等火情前兆暂无法准确识别；目前只能预警，无法直接干涉火情
+    </p>
+
     <div class="gr-fu-track">
       <div class="gr-fu-inner">
         <div class="gr-fu-rail" aria-hidden="true">
@@ -36,14 +40,13 @@
       </div>
 
       <div class="gr-fu-hint">
-        <span>CLICK TO ADVANCE</span>
         <span><b>0{{ cur }}</b> / 03</span>
       </div>
     </div>
 
     <footer class="gr-fu-foot">
       <span>扩展感知类别 → 打通处置链路 → 沉淀隐患数据</span>
-      <span>NEXT / THREE STEPS</span>
+      <span>三步走</span>
     </footer>
   </div>
 </template>
@@ -109,6 +112,22 @@ const steps = [
 }
 
 /* ---------- timeline ---------- */
+.gr-fu-limit {
+  flex: none;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0 0;
+  font: 500 0.82rem/1.4 var(--font-body);
+  color: var(--fg-dim);
+}
+.gr-fu-limit i {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+
 .gr-fu-track {
   position: relative;
   flex: 1;
