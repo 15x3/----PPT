@@ -49,6 +49,9 @@
           <!-- delta chip -->
           <text class="gil-tx gil-tx-d" :x="knee.x + 10" :y="knee.y - 10">&#916;q {{ dqTxt }}</text>
           <text class="gil-tx gil-tx-dim" x="20" y="24">迭代 {{ iters }} / 8</text>
+          <text class="gil-tx gil-tx-limit" x="360" y="24" text-anchor="end">
+            单步限幅 ±{{ DQ_MAX.toFixed(2) }} rad{{ clamped ? '（已限幅）' : '' }}
+          </text>
         </svg>
 
         <div class="gil-stats">
@@ -87,6 +90,8 @@ const q = reactive({ a1: 0.42, a2: 1.05 })
 const target = reactive({ x: 300, y: 196 })
 const iters = ref(0)
 const dq = ref(0)
+const clamped = ref(false)
+const DQ_MAX = 0.15
 
 const pose = computed(() => {
   const kx = hip.x + L1 * Math.cos(q.a1)
@@ -121,6 +126,7 @@ function reset() {
   q.a2 = 0.9 + Math.random() * 0.5
   iters.value = 0
   dq.value = 0
+  clamped.value = false
   newTarget()
 }
 
@@ -158,11 +164,12 @@ function step() {
   const ux = (d * ex - b * ey) / det
   const uy = (a * ey - b * ex) / det
 
-  const g1 = (j11 * ux + j21 * uy) * 0.3
-  const g2 = (j12 * ux + j22 * uy) * 0.3
+  const g1 = (j11 * ux + j21 * uy) * 0.45
+  const g2 = (j12 * ux + j22 * uy) * 0.45
 
-  const a1 = Math.max(-0.22, Math.min(0.22, g1))
-  const a2 = Math.max(-0.22, Math.min(0.22, g2))
+  const a1 = Math.max(-DQ_MAX, Math.min(DQ_MAX, g1))
+  const a2 = Math.max(-DQ_MAX, Math.min(DQ_MAX, g2))
+  clamped.value = Math.abs(g1) > DQ_MAX + 1e-6 || Math.abs(g2) > DQ_MAX + 1e-6
 
   q.a1 += a1
   q.a2 += a2
@@ -322,6 +329,7 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
 }
 .gil-tx-d { fill: #9aa5ac; }
 .gil-tx-dim { fill: #6f7b82; }
+.gil-tx-limit { fill: #ff8a5c; }
 
 /* ---------- stats ---------- */
 .gil-stats {
