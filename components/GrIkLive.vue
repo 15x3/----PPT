@@ -1,7 +1,7 @@
 <template>
   <div class="gil" :class="{ 'is-active': isActive }">
     <header class="gil-head">
-      <h2 class="gil-title"><span class="gil-no">任务三</span> · IK 值的动态原理<span class="gil-dot">.</span></h2>
+      <h2 class="gil-title"><span class="gil-no">任务三</span> · IK值的编写<span class="gil-dot">.</span></h2>
       <p class="gil-note"><b>数值迭代</b>误差 → 雅可比 → 增量，一轮轮逼近目标点</p>
     </header>
 
@@ -12,6 +12,7 @@
       </figure>
 
       <section class="gil-live">
+        <div class="gil-cap">IK值的动态原理</div>
         <svg class="gil-svg" viewBox="0 0 380 250" role="img" aria-label="两连杆腿部按阻尼最小二乘迭代逼近目标点">
           <defs>
             <marker id="gil-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
@@ -262,6 +263,13 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
   display: flex;
   flex-direction: column;
   min-height: 0;
+}
+.gil-cap {
+  flex: none;
+  margin-bottom: 6px;
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--accent);
 }
 .gil-svg {
   display: block;
