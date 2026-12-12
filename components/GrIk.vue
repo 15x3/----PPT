@@ -15,12 +15,15 @@
           <GrCode :code="lines" file="ik_solver.py" meta="TASK 03 · IK / CORE LOOP" />
         </div>
 
-        <figure class="gr-ik-figure">
-          <figcaption class="gr-fig-cap">IK原理展示</figcaption>
-          <div class="gr-fig-photo">
-            <img src="/media/p32-1.png" alt="机器狗腿部实物">
-          </div>
-        </figure>
+        <div class="gr-ik-note">
+          <div class="gr-col-cap">代码原理</div>
+          <ul>
+            <li>最多 8 轮，每轮先更新正运动学，取当前足端位置</li>
+            <li>目标点减足端，得到三维误差 e</li>
+            <li>求雅可比 J，按阻尼最小二乘解出增量 &Delta;q</li>
+            <li>增量叠回关节角，误差小于容差即提前结束</li>
+          </ul>
+        </div>
       </section>
 
       <!-- the three steps: the point of the page -->
@@ -188,6 +191,36 @@ const steps = [
   color: var(--fg-dim);
   white-space: nowrap;
 }
+.gr-ik-note {
+  flex: none;
+  margin-top: 12px;
+  min-height: 0;
+}
+.gr-ik-note ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gr-ik-note li {
+  position: relative;
+  margin: 0;
+  padding-left: 14px;
+  font: 500 0.8rem/1.45 var(--font-body);
+  color: var(--fg-dim);
+}
+.gr-ik-note li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+
 .gr-fig-photo {
   position: relative;
   flex: 1 1 auto;
