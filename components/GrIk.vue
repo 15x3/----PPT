@@ -17,57 +17,15 @@
 
         <figure class="gr-ik-figure">
           <figcaption class="gr-fig-cap">IK原理展示</figcaption>
-          <svg class="gr-fig-svg" viewBox="0 0 604 152" role="img" aria-label="足端目标点、误差向量 e，经阻尼雅可比映射为关节增量 delta q">
-            <defs>
-              <marker id="gr-ik-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L6,3 L0,6 Z" fill="#ff5a1f" />
-              </marker>
-            </defs>
-
-            <!-- leg -->
-            <g class="gr-fig-leg">
-              <rect x="100" y="10" width="18" height="10" />
-              <line x1="109" y1="20" x2="86" y2="62" />
-              <g class="gr-fig-shank">
-                <line x1="86" y1="62" x2="120" y2="114" />
-                <line x1="106" y1="119" x2="134" y2="119" />
-              </g>
-            </g>
-            <circle class="gr-fig-knee" cx="86" cy="62" r="6" />
-            <text class="gr-fig-tx gr-fig-mini" x="128" y="143">p_site</text>
-
-            <!-- joint delta -->
-            <g class="gr-fig-dq" :class="{ lit: active >= 2 }">
-              <path d="M100.7 51.7 A18 18 0 0 1 100.7 72.3" fill="none" />
-              <text class="gr-fig-tx gr-fig-dq-t" x="112" y="66">&#916;q</text>
-            </g>
-
-            <!-- target -->
-            <g class="gr-fig-target lit">
-              <circle cx="500" cy="38" r="7" />
-              <line x1="500" y1="24" x2="500" y2="52" />
-              <line x1="486" y1="38" x2="514" y2="38" />
-              <text class="gr-fig-tx gr-fig-mini" x="500" y="18" text-anchor="middle">TARGET</text>
-              <text class="gr-fig-tx" x="514" y="34">p*</text>
-            </g>
-
-            <!-- error vector -->
-            <g class="gr-fig-err lit">
-              <line x1="124" y1="110" x2="491" y2="42" pathLength="1" marker-end="url(#gr-ik-arrow)" />
-              <text class="gr-fig-tx gr-fig-e" x="300" y="64">e</text>
-            </g>
-
-            <!-- damped jacobian mapping back to the joint -->
-            <g class="gr-fig-jac" :class="{ lit: active >= 1 }">
-              <path d="M494 52 C 440 128, 240 150, 98 96" fill="none" stroke-dasharray="4 4" marker-end="url(#gr-ik-arrow)" />
-              <text class="gr-fig-tx gr-fig-mini" x="330" y="147" text-anchor="middle">J&#7488;(JJ&#7488;+&#949;I)&#8315;&#185;</text>
-            </g>
-          </svg>
+          <div class="gr-fig-photo">
+            <img src="/media/p32-1.png" alt="机器狗腿部实物">
+          </div>
         </figure>
       </section>
 
       <!-- the three steps: the point of the page -->
       <section class="gr-ik-steps" aria-label="三步迭代">
+        <div class="gr-col-cap">重要变量</div>
         <article
           v-for="(s, i) in steps"
           :key="s.no"
@@ -82,14 +40,6 @@
           <div class="gr-step-tex" v-html="tex(s.m)" />
           <p class="gr-step-v">{{ s.v }}</p>
         </article>
-
-        <div class="gr-ik-result" :class="{ on: active >= 2 }">
-          <b>8</b>
-          <div class="gr-ik-result-tx">
-            <strong>次迭代内收敛</strong>
-            <span>误差小于容差即提前终止</span>
-          </div>
-        </div>
       </section>
     </div>
   </div>
@@ -238,6 +188,23 @@ const steps = [
   color: var(--fg-dim);
   white-space: nowrap;
 }
+.gr-fig-photo {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0e1317;
+}
+.gr-fig-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: brightness(1.55) contrast(1.06) saturate(1.05);
+}
+
 .gr-fig-svg {
   display: block;
   width: 100%;
