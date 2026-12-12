@@ -7,7 +7,7 @@
 
     <div class="gil-body">
       <figure class="gil-photo">
-        <img src="/media/p32-1.png" alt="机器狗实机">
+        <img src="/media/p23-dog.png" alt="机器狗实机">
         <figcaption>机器狗前腿目标位姿</figcaption>
       </figure>
 

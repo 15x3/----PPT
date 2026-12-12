@@ -45,9 +45,14 @@
       </figure>
     </div>
 
-    <footer class="gr-sim-foot">
-      <span class="gr-sim-foot-k">标定回填</span>
-      <span class="gr-sim-foot-t">零位 / 增益 / 摩擦 / 限位</span>
+    <footer class="gr-loop3" aria-label="仿真验证、实际测量、参数回填三层闭环">
+      <span class="gr-loop3-k">三层闭环</span>
+      <ol class="gr-loop3-steps">
+        <li>仿真验证</li>
+        <li>实际测量</li>
+        <li>参数回填</li>
+      </ol>
+      <span class="gr-loop3-note">零位 / 增益 / 摩擦 / 限位</span>
     </footer>
   </div>
 </template>
@@ -302,21 +307,55 @@ const metrics = [
 }
 
 /* ---------- foot ---------- */
-.gr-sim-foot {
+.gr-loop3 {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding-top: 8px;
+  align-items: center;
+  gap: 14px;
+  padding-top: 9px;
   border-top: 1px solid var(--line);
 }
-.gr-sim-foot-k {
+.gr-loop3-k {
   font: 700 0.78rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   color: var(--accent);
+  white-space: nowrap;
 }
-.gr-sim-foot-t {
-  font: 500 0.8rem/1.3 var(--font-body);
+.gr-loop3-steps {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: 0;
+}
+.gr-loop3-steps li {
+  position: relative;
+  padding: 5px 16px 5px 14px;
+  border: 1px solid rgba(255, 90, 31, 0.42);
+  background: rgba(255, 90, 31, 0.07);
+  font: 700 0.84rem/1.2 var(--font-body);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.gr-loop3-steps li + li { margin-left: 26px; }
+.gr-loop3-steps li + li::before {
+  content: '\2192';
+  position: absolute;
+  left: -22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 700 0.9rem/1 var(--font-mono);
+  color: var(--accent);
+}
+.gr-loop3-steps li:last-child {
+  border-color: var(--accent);
+  background: rgba(255, 90, 31, 0.16);
+}
+.gr-loop3-note {
+  margin-left: auto;
+  font: 500 0.78rem/1.3 var(--font-body);
   color: var(--fg-dim);
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
