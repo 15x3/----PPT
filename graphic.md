@@ -153,6 +153,10 @@ src: ./pages/37-scenario.md
 ---
 
 ---
+src: ./pages/37b-real-fire.md
+---
+
+---
 src: ./pages/act7.md
 ---
 

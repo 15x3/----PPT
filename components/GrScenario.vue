@@ -5,10 +5,6 @@
     </header>
 
     <div class="gsc-body">
-      <figure class="gsc-shot">
-        <img src="/media/s37-2cde30d9bc.png" alt="夜间厂房例行巡检现场">
-      </figure>
-
       <section class="gsc-side">
         <div class="gsc-k">场景设定</div>
         <p class="gsc-p">
@@ -58,27 +54,12 @@ const flow = ['摄像头监控', '触发预警', '派出机械狗', '灾情判�
 .gsc-body {
   flex: 1;
   min-height: 0;
-  display: grid;
-  grid-template-columns: 430px minmax(0, 1fr);
-  gap: 34px;
-  padding: 16px 0 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 0 8px;
 }
 
-.gsc-shot {
-  margin: 0;
-  min-height: 0;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #12181c;
-}
-.gsc-shot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 52%;
-  filter: saturate(0.95) contrast(1.02);
-}
 
 .gsc-side {
   min-width: 0;
@@ -87,18 +68,19 @@ const flow = ['摄像头监控', '触发预警', '派出机械狗', '灾情判�
   flex-direction: column;
 }
 .gsc-k {
-  font: 700 1rem/1 var(--font-body);
-  letter-spacing: 0.16em;
+  font: 700 0.9rem/1 var(--font-mono);
+  letter-spacing: 0.18em;
   color: var(--accent);
 }
 .gsc-p {
-  margin: 12px 0 0;
-  font: 500 1.02rem/1.7 var(--font-body);
+  margin: 16px 0 0;
+  max-width: 34ch;
+  font: 500 1.3rem/1.75 var(--font-body);
   color: var(--fg);
 }
 
 .gsc-flow {
-  margin: auto 0 6px;
+  margin: 40px 0 0;
   padding: 0;
   list-style: none;
   display: grid;
@@ -111,8 +93,8 @@ const flow = ['摄像头监控', '触发预警', '派出机械狗', '灾情判�
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 14px 5px 12px 7px;
+  gap: 8px;
+  padding: 20px 6px 18px 8px;
   border-bottom: 1px solid var(--line);
 }
 .gsc-flow li + li {
@@ -130,26 +112,25 @@ const flow = ['摄像头监控', '触发预警', '派出机械狗', '灾情判�
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 .gsc-flow em {
-  font: 700 0.78rem/1 var(--font-mono);
+  font: 700 0.8rem/1 var(--font-mono);
   font-style: normal;
   letter-spacing: 0.1em;
   color: var(--accent);
 }
 .gsc-flow b {
-  font: 700 0.9rem/1.25 var(--font-body);
+  font: 700 1.14rem/1.25 var(--font-display);
   color: var(--fg);
 }
 
-.gsc.is-active .gsc-shot { animation: gsc-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .gsc.is-active .gsc-flow li {
   animation: gsc-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(0.25s + var(--i) * 0.12s);
+  animation-delay: calc(0.12s + var(--i) * 0.1s);
 }
 @keyframes gsc-in {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gsc-shot, .gsc-flow li { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .gsc-flow li { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 </style>
