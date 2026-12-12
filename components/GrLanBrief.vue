@@ -100,7 +100,6 @@
           <animateMotion dur="4s" repeatCount="indefinite" begin="2.6s"
             path="M 792 148 L 744 150 L 150 150" />
         </circle>
-        <text x="706" y="120" class="glb-flow-t">数据回流</text>
 
         <!-- callout 1: router -->
         <path d="M85 128 V100" stroke="#ff5a1f" stroke-opacity="0.45" />
