@@ -47,7 +47,7 @@
 
           <!-- delta chip -->
           <text class="gil-tx gil-tx-d" :x="knee.x + 10" :y="knee.y - 10">&#916;q {{ dqTxt }}</text>
-          <text class="gil-tx gil-tx-dim" x="20" y="24">迭代 {{ iters }}</text>
+          <text class="gil-tx gil-tx-dim" x="20" y="24">迭代 {{ iters }} / 8</text>
         </svg>
 
         <div class="gil-stats">
@@ -127,7 +127,7 @@ function step() {
   const { knee: k, foot: f } = pose.value
   const ex = target.x - f.x
   const ey = target.y - f.y
-  if (Math.hypot(ex, ey) < 7 || iters.value >= 24) {
+  if (iters.value >= 8) {
     if (!resting) {
       resting = true
       window.setTimeout(() => { resting = false; reset() }, 1100)
@@ -157,8 +157,8 @@ function step() {
   const ux = (d * ex - b * ey) / det
   const uy = (a * ey - b * ex) / det
 
-  const g1 = (j11 * ux + j21 * uy) * 0.5
-  const g2 = (j12 * ux + j22 * uy) * 0.5
+  const g1 = (j11 * ux + j21 * uy) * 0.3
+  const g2 = (j12 * ux + j22 * uy) * 0.3
 
   const a1 = Math.max(-0.22, Math.min(0.22, g1))
   const a2 = Math.max(-0.22, Math.min(0.22, g2))
@@ -332,7 +332,7 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
   background: #161c21;
 }
 .gil-stat span {
-  font: 500 0.72rem/1.2 var(--font-body);
+  font: 500 0.8rem/1.2 var(--font-body);
   color: var(--fg-dim);
   white-space: nowrap;
 }
@@ -343,7 +343,7 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
   font-variant-numeric: tabular-nums;
 }
 .gil-stat em {
-  font: 500 0.65rem/1 var(--font-mono);
+  font: 500 0.8rem/1 var(--font-mono);
   font-style: normal;
   color: var(--accent);
 }

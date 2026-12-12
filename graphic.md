@@ -125,10 +125,6 @@ src: ./pages/28-dash.md
 ---
 
 ---
-src: ./pages/32-board.md
----
-
----
 src: ./pages/32b-board-flow.md
 ---
 

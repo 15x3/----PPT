@@ -34,7 +34,6 @@ PAGES = [
     "03b-ppo-end.md",
     "27-yolo.md",
     "28-dash.md",
-    "32-board.md",
     "32b-board-flow.md",
     "30-mujoco.md",
     "34-stream.md",
