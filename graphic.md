@@ -49,6 +49,10 @@ src: ./pages/07c-fieldwork.md
 ---
 
 ---
+src: ./pages/07d-visit.md
+---
+
+---
 src: ./pages/09-pains.md
 ---
 
@@ -89,7 +93,7 @@ src: ./pages/act5.md
 ---
 
 ---
-src: ./pages/22-network.md
+src: ./pages/22b-lan.md
 ---
 
 ---
@@ -121,7 +125,7 @@ src: ./pages/28-dash.md
 ---
 
 ---
-src: ./pages/32-board.md
+src: ./pages/32b-board-flow.md
 ---
 
 ---
@@ -141,10 +145,6 @@ src: ./pages/35-chain.md
 ---
 
 ---
-src: ./pages/33b-pitfalls.md
----
-
----
 src: ./pages/act6.md
 ---
 
@@ -153,7 +153,7 @@ src: ./pages/37-scenario.md
 ---
 
 ---
-src: ./pages/38-loop.md
+src: ./pages/37b-real-fire.md
 ---
 
 ---
@@ -169,25 +169,17 @@ src: ./pages/41-score.md
 ---
 
 ---
-src: ./pages/40b-compare.md
+src: ./pages/42-crew.md
 ---
 
 ---
-src: ./pages/42-answer.md
+src: ./pages/43-inno.md
 ---
 
 ---
-src: ./pages/43-future.md
+src: ./pages/44-future.md
 ---
 
 ---
 src: ./pages/45-quote.md
----
-
----
-src: ./pages/99-end.md
----
-
----
-src: ./pages/99-gantt-focus.md
 ---

@@ -22,16 +22,6 @@
             <em>{{ s.desc }}</em>
           </div>
         </div>
-
-        <div class="rail-checks">
-          <div class="rail-checks-k"><b>验收机制</b><em>ACCEPTANCE</em></div>
-          <div class="rail-check-row">
-            <span v-for="c in checks" :key="c.cn" class="rail-check">
-              <span class="ck-cn"><i>✓</i>{{ c.cn }}</span>
-              <em>{{ c.en }}</em>
-            </span>
-          </div>
-        </div>
       </aside>
 
       <section class="gr-flow">
@@ -96,12 +86,13 @@
           <path class="n-head" d="M119 78 L128 83 L119 88 Z M251 78 L260 83 L251 88 Z M383 78 L392 83 L383 88 Z" />
         </svg>
 
-        <div class="kpi-head"><b>看板实时数据</b><em>LIVE TELEMETRY</em></div>
-
-        <div class="kpis">
-          <div v-for="(k, i) in kpis" :key="k.cn" class="kpi" :style="{ '--i': i }">
-            <div class="kpi-k"><b>{{ k.cn }}</b><em>{{ k.en }}</em></div>
-            <div class="kpi-v">{{ k.v }}<i v-if="k.u">{{ k.u }}</i></div>
+        <div class="flow-checks">
+          <div class="flow-checks-k"><b>验收机制</b><em>ACCEPTANCE</em></div>
+          <div class="flow-check-row">
+            <span v-for="c in checks" :key="c.cn" class="flow-check">
+              <span class="ck-cn"><i>✓</i>{{ c.cn }}</span>
+              <em>{{ c.en }}</em>
+            </span>
           </div>
         </div>
       </section>
@@ -128,11 +119,6 @@ const checks = [
   { cn: '话题回传', en: 'TOPIC' },
 ]
 
-const kpis = [
-  { cn: '电压', en: 'VOLTAGE', v: '5.89', u: 'V' },
-  { cn: '姿态', en: 'ATTITUDE', v: '-0.3', u: '°' },
-  { cn: '关节', en: 'JOINT', v: '0.80/-1.02', u: '' },
-]
 </script>
 
 <style scoped>
@@ -194,9 +180,8 @@ const kpis = [
   border-right: 1px solid var(--line);
 }
 .rail-head,
-.rail-checks-k,
-.flow-head,
-.kpi-head {
+.flow-checks-k,
+.flow-head {
   display: flex;
   align-items: baseline;
   gap: 8px;
@@ -204,16 +189,14 @@ const kpis = [
   border-bottom: 1px solid var(--line);
 }
 .rail-head b,
-.rail-checks-k b,
-.flow-head b,
-.kpi-head b {
+.flow-checks-k b,
+.flow-head b {
   font: 700 0.78rem/1 var(--font-display);
   color: var(--accent);
 }
 .rail-head em,
-.rail-checks-k em,
-.flow-head em,
-.kpi-head em {
+.flow-checks-k em,
+.flow-head em {
   font: 500 0.65rem/1 var(--font-mono);
   font-style: normal;
   letter-spacing: 0.12em;
@@ -244,36 +227,37 @@ const kpis = [
   color: var(--fg-dim);
 }
 
-.rail-checks {
+.flow-checks {
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
 }
-.rail-checks-k {
+.flow-checks-k {
   margin-bottom: 5px;
 }
-.rail-check-row {
+.flow-check-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
-.rail-check {
+.flow-check {
   display: flex;
   flex-direction: column;
   gap: 2px;
   padding: 5px 6px;
   border: 1px solid #354049;
 }
-.rail-check .ck-cn {
+.flow-check .ck-cn {
   font: 600 0.78rem/1.15 var(--font-body);
   color: var(--fg);
   white-space: nowrap;
 }
-.rail-check .ck-cn i {
+.flow-check .ck-cn i {
   margin-right: 4px;
   font-style: normal;
   color: var(--accent);
 }
-.rail-check em {
+.flow-check em {
   font: 500 0.65rem/1.2 var(--font-mono);
   font-style: normal;
   letter-spacing: 0.06em;
@@ -336,72 +320,31 @@ const kpis = [
 }
 
 /* ---------- 右栏：三个大数字块 ---------- */
-.kpi-head {
-  margin-top: auto;
-}
-.kpis {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 10px;
-  margin-top: 8px;
-}
-.kpi {
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid var(--line);
-  background: #12191e;
-}
-.kpi-k {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-.kpi-k b {
-  font: 700 0.78rem/1.1 var(--font-body);
-  color: var(--fg);
-}
-.kpi-k em {
-  font: 500 0.65rem/1 var(--font-mono);
-  font-style: normal;
-  letter-spacing: 0.08em;
-  color: #7d8a93;
-}
-.kpi-v {
-  margin-top: 5px;
-  font: 700 1.35rem/1.05 var(--font-display);
-  color: var(--fg);
-  white-space: nowrap;
-}
-.kpi-v i {
-  margin-left: 2px;
-  font: 500 0.9rem/1 var(--font-mono);
-  font-style: normal;
-  color: var(--accent);
-}
 
 /* ---------- motion ---------- */
 .gr-board.is-active .rail-step,
+.gr-board.is-active .flow-head,
 .gr-board.is-active .flow-svg,
-.gr-board.is-active .kpi {
-  animation: gr-bd-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+.gr-board.is-active .flow-checks {
+  animation: gr-bd-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
+/* 部署四步 → 数据链路 → 验收机制，按动作先后依次出现 */
 .gr-board.is-active .rail-step {
-  animation-delay: calc(60ms + var(--i) * 70ms);
+  animation-delay: calc(80ms + var(--i) * 80ms);
 }
-.gr-board.is-active .flow-svg { animation-delay: 180ms; }
-.gr-board.is-active .kpi {
-  animation-delay: calc(260ms + var(--i) * 60ms);
-}
+.gr-board.is-active .flow-head { animation-delay: 620ms; }
+.gr-board.is-active .flow-svg { animation-delay: 700ms; }
+.gr-board.is-active .flow-checks { animation-delay: 1080ms; }
 @keyframes gr-bd-in {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 
 @media print {
-  .rail-step, .flow-svg, .kpi { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .rail-step, .flow-head, .flow-svg, .flow-checks { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rail-step, .flow-svg, .kpi { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .rail-step, .flow-head, .flow-svg, .flow-checks { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
 .gr-task-no,

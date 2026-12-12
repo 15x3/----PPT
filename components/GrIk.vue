@@ -1,68 +1,34 @@
 <template>
   <div class="gr-ik" :class="{ 'is-active': isActive }" :data-step="active">
     <header class="gr-ik-head">
-      <h2 class="gr-ik-title"><span class="gr-task-no">任务三</span> · 数值迭代求逆解<span class="gr-task-dot">.</span></h2>
+      <div class="gr-ik-headl">
+        <h2 class="gr-ik-title"><span class="gr-task-no">任务三</span> · IK值的编写<span class="gr-task-dot">.</span></h2>
+      </div>
       <p class="gr-ik-why"><b>非线性 · 多解</b>不走解析公式，用数值迭代</p>
     </header>
 
     <div class="gr-ik-body">
       <!-- code + vector figure: the evidence -->
       <section class="gr-ik-main" aria-label="IK 迭代求解代码与示意">
+        <div class="gr-col-cap">关键代码</div>
         <div class="gr-ik-code">
           <GrCode :code="lines" file="ik_solver.py" meta="TASK 03 · IK / CORE LOOP" />
         </div>
 
-        <figure class="gr-ik-figure">
-          <figcaption class="gr-fig-cap">FIG. 03 / 足端目标 → 关节增量</figcaption>
-          <svg class="gr-fig-svg" viewBox="0 0 604 152" role="img" aria-label="足端目标点、误差向量 e，经阻尼雅可比映射为关节增量 delta q">
-            <defs>
-              <marker id="gr-ik-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L6,3 L0,6 Z" fill="#ff5a1f" />
-              </marker>
-            </defs>
-
-            <!-- leg -->
-            <g class="gr-fig-leg">
-              <rect x="100" y="10" width="18" height="10" />
-              <line x1="109" y1="20" x2="86" y2="62" />
-              <line x1="86" y1="62" x2="120" y2="114" />
-              <line x1="106" y1="119" x2="134" y2="119" />
-            </g>
-            <circle class="gr-fig-knee" cx="86" cy="62" r="6" />
-            <text class="gr-fig-tx gr-fig-mini" x="128" y="143">p_site</text>
-
-            <!-- joint delta -->
-            <g class="gr-fig-dq" :class="{ lit: active >= 2 }">
-              <path d="M100.7 51.7 A18 18 0 0 1 100.7 72.3" fill="none" />
-              <text class="gr-fig-tx gr-fig-dq-t" x="112" y="66">&#916;q</text>
-            </g>
-
-            <!-- target -->
-            <g class="gr-fig-target lit">
-              <circle cx="500" cy="38" r="7" />
-              <line x1="500" y1="24" x2="500" y2="52" />
-              <line x1="486" y1="38" x2="514" y2="38" />
-              <text class="gr-fig-tx gr-fig-mini" x="500" y="18" text-anchor="middle">TARGET</text>
-              <text class="gr-fig-tx" x="514" y="34">p*</text>
-            </g>
-
-            <!-- error vector -->
-            <g class="gr-fig-err lit">
-              <line x1="124" y1="110" x2="491" y2="42" pathLength="1" marker-end="url(#gr-ik-arrow)" />
-              <text class="gr-fig-tx gr-fig-e" x="300" y="64">e</text>
-            </g>
-
-            <!-- damped jacobian mapping back to the joint -->
-            <g class="gr-fig-jac" :class="{ lit: active >= 1 }">
-              <path d="M494 52 C 440 128, 240 150, 98 96" fill="none" stroke-dasharray="4 4" marker-end="url(#gr-ik-arrow)" />
-              <text class="gr-fig-tx gr-fig-mini" x="330" y="147" text-anchor="middle">J&#7488;(JJ&#7488;+&#949;I)&#8315;&#185;</text>
-            </g>
-          </svg>
-        </figure>
+        <div class="gr-ik-note">
+          <div class="gr-col-cap">代码原理</div>
+          <ul>
+            <li>最多 8 轮，每轮先更新正运动学，取当前足端位置</li>
+            <li>目标点减足端，得到三维误差 e</li>
+            <li>求雅可比 J，按阻尼最小二乘解出增量 &Delta;q</li>
+            <li>增量叠回关节角，误差小于容差即提前结束</li>
+          </ul>
+        </div>
       </section>
 
       <!-- the three steps: the point of the page -->
       <section class="gr-ik-steps" aria-label="三步迭代">
+        <div class="gr-col-cap">重要变量</div>
         <article
           v-for="(s, i) in steps"
           :key="s.no"
@@ -77,14 +43,6 @@
           <div class="gr-step-tex" v-html="tex(s.m)" />
           <p class="gr-step-v">{{ s.v }}</p>
         </article>
-
-        <div class="gr-ik-result" :class="{ on: active >= 2 }">
-          <b>8</b>
-          <div class="gr-ik-result-tx">
-            <strong>次迭代内收敛</strong>
-            <span>误差小于容差即提前终止</span>
-          </div>
-        </div>
       </section>
     </div>
   </div>
@@ -152,9 +110,15 @@ const steps = [
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
 }
+.gr-ik-headl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
 .gr-ik-title {
   margin: 0;
-  font: 700 1.72rem/1.06 var(--font-display);
+  font: 700 1.58rem/1.06 var(--font-display);
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
@@ -204,11 +168,19 @@ const steps = [
   grid-template-columns: 20px minmax(0, 1fr);
   gap: 8px;
 }
+.gr-col-cap {
+  margin: 0 0 5px;
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
 .gr-ik-code :deep(.gr-code-note) { display: none; }
 
 .gr-ik-figure {
   margin: 0;
   min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
 }
@@ -219,10 +191,60 @@ const steps = [
   color: var(--fg-dim);
   white-space: nowrap;
 }
+.gr-ik-note {
+  flex: none;
+  margin-top: 12px;
+  min-height: 0;
+}
+.gr-ik-note ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gr-ik-note li {
+  position: relative;
+  margin: 0;
+  padding-left: 14px;
+  font: 500 0.8rem/1.45 var(--font-body);
+  color: var(--fg-dim);
+}
+.gr-ik-note li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+
+.gr-fig-photo {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0e1317;
+}
+.gr-fig-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: brightness(1.55) contrast(1.06) saturate(1.05);
+}
+
 .gr-fig-svg {
   display: block;
   width: 100%;
-  height: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  max-height: 160px;
   overflow: visible;
 }
 
@@ -341,14 +363,14 @@ const steps = [
   color: var(--accent);
 }
 .gr-step-name {
-  font: 700 1.05rem/1.1 var(--font-display);
+  font: 700 0.94rem/1.15 var(--font-display);
   letter-spacing: -0.02em;
   color: var(--fg);
   white-space: nowrap;
 }
 .gr-step-en {
   margin-left: auto;
-  font: 600 0.65rem/1 var(--font-mono);
+  font: 600 0.66rem/1 var(--font-mono);
   font-style: normal;
   letter-spacing: 0.14em;
   color: var(--fg-dim);

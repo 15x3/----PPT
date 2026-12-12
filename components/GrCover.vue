@@ -7,7 +7,6 @@
     </div>
 
     <div class="gr-cover-main">
-      <div class="gr-cover-kicker">全国职业院校技能大赛 · 展演汇报</div>
       <h1 class="gr-cover-title"><span class="accent">侦火</span>驰援</h1>
       <div class="gr-cover-bar" />
       <div class="gr-cover-sub">基于多模态的厂区火灾防控与救灾机械狗</div>

@@ -2,10 +2,10 @@
 layout: gr
 chrome: true
 kicker: '05 / 07 · 核心技能'
-clicks: 0
+clicks: 3
 ---
 
-<GrBoard :active="$clicks" />
+<GrBoardSteps />
 
 <!--
 任务七 看板编写与看板接入（四号队员）
