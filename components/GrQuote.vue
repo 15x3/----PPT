@@ -97,7 +97,7 @@ const isActive = useIsSlideActive()
 
 .gq-title {
   margin: 0.7rem 0 0;
-  font: 700 3.5rem/1.08 var(--font-display);
+  font: 700 4.2rem/1.06 var(--font-display);
   letter-spacing: -0.06em;
   color: var(--fg);
 }
