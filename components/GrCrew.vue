@@ -81,7 +81,7 @@ const flow = ['需求调研', '场景测试', '成果验收']
   justify-content: center;
   padding: 0 40px;
 }
-.gcr-a { padding-left: 0; }
+.gcr-a { padding-left: 0; padding-right: 20px; }
 .gcr-b { padding-right: 0; }
 
 /* the divider draws itself between the two columns */
@@ -104,7 +104,7 @@ const flow = ['需求调研', '场景测试', '成果验收']
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 700 1.15rem/1.2 var(--font-display);
+  font: 700 1.3rem/1.2 var(--font-display);
   letter-spacing: 0.01em;
   color: var(--accent);
 }
@@ -115,7 +115,7 @@ const flow = ['需求调研', '场景测试', '成果验收']
   background: var(--accent);
 }
 .gcr-k-b {
-  font: 700 0.98rem/1.3 var(--font-body);
+  font: 700 1.08rem/1.3 var(--font-body);
   color: var(--fg);
 }
 .gcr.is-active .gcr-a .gcr-k {
@@ -169,7 +169,7 @@ const flow = ['需求调研', '场景测试', '成果验收']
 .gcr-list p {
   margin: 0;
   max-width: none;
-  font: 500 1.12rem/1.5 var(--font-body);
+  font: 500 1.18rem/1.5 var(--font-body);
   color: var(--fg);
   white-space: nowrap;
 }
@@ -190,7 +190,7 @@ const flow = ['需求调研', '场景测试', '成果验收']
 .gcr-say {
   margin: 22px 0 0;
   max-width: none;
-  font: 700 1.42rem/1.45 var(--font-display);
+  font: 700 1.56rem/1.45 var(--font-display);
   letter-spacing: -0.01em;
   color: var(--fg);
 }
@@ -268,7 +268,7 @@ const flow = ['需求调研', '场景测试', '成果验收']
   border: 2px solid var(--accent);
 }
 .gcr-step b {
-  font: 500 0.9rem/1.3 var(--font-body);
+  font: 500 1rem/1.3 var(--font-body);
   color: var(--fg-dim);
   white-space: nowrap;
 }
@@ -284,7 +284,7 @@ const flow = ['需求调研', '场景测试', '成果验收']
 .gcr-sep {
   justify-self: center;
   padding-top: 21px;
-  font: 500 0.9rem/1.3 var(--font-mono);
+  font: 500 1rem/1.3 var(--font-mono);
   color: var(--accent);
 }
 .gcr.is-active .gcr-sep { animation: gcr-rise 0.45s ease var(--d) both; }
