@@ -3,16 +3,20 @@
     <p class="gfl-kicker"><i aria-hidden="true" /><b>03</b><span>实地调研</span></p>
 
     <div class="gfl-body">
-      <figure class="gfl-shot">
-        <img :src="main" alt="团队走进生产车间实地勘察" />
-        <span class="gfl-tag">厂区车间 · 实地勘察</span>
-        <figcaption>物料挤占通道，巡检仍靠双脚。</figcaption>
-
-        <div class="gfl-inset">
-          <img :src="inset" alt="团队在实验室讨论机器狗方案" />
-          <span>实验室 · 方案讨论</span>
+      <section class="gfl-gallery" aria-label="实地调研影像">
+        <div class="gfl-stage">
+          <img
+            v-for="(g, i) in photos"
+            :key="g.src"
+            class="gfl-frame"
+            :class="{ on: i === idx, past: i < idx }"
+            :src="g.src"
+            :alt="g.cap"
+          />
+          <span class="gfl-tag">{{ photos[idx] ? photos[idx].cap : '' }}</span>
         </div>
-      </figure>
+
+      </section>
 
       <ol class="gfl-steps">
         <li v-for="(s, i) in steps" :key="s.no" :style="{ '--i': i }">
@@ -24,16 +28,51 @@
         </li>
       </ol>
     </div>
+
+    <div class="gfl-wall" aria-hidden="true">
+      <img
+        v-for="(g, i) in photos"
+        :key="`w-${g.src}`"
+        class="gfl-thumb"
+        :class="{ on: i < idx }"
+        :src="g.src"
+        alt=""
+      />
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useIsSlideActive } from '@slidev/client'
 
 const isActive = useIsSlideActive()
-const base = import.meta.env.BASE_URL
-const main = `${base}media/scene-factory.jpg`
-const inset = `${base}media/scene-team.jpg`
+
+const photos = [
+  { src: '/media/p9-1.jpg', cap: '应急管理部指导意见（政策文件）' },
+  { src: '/media/p9-2.jpg', cap: '国务院「十四五」国家应急体系规划（政策文件）' },
+  { src: '/media/p9-3.jpg', cap: '「十五五」消防科技创新工作指导意见（征求意见稿）' },
+  { src: '/media/p9-4.jpg', cap: '全国火灾形势通报（公开数据）' },
+  { src: '/media/p9-5.jpg', cap: '实验室 · 方案讨论' },
+  { src: '/media/p9-6.jpg', cap: '企业走访 · 进厂' },
+  { src: '/media/p9-7.jpg', cap: '企业仓库 · 物料挤占通道' },
+  { src: '/media/p9-8.jpg', cap: '企业仓库 · 货架与货物' },
+  { src: '/media/p9-9.jpg', cap: '车间 · 夜间作业' },
+  { src: '/media/p9-10.jpg', cap: '车间 · 设备与通道' },
+  { src: '/media/p9-11.jpg', cap: '车间 · 人员与通道' },
+  { src: '/media/p9-12.jpg', cap: '车间 · 现场讨论' },
+]
+
+const idx = ref(0)
+let timer: number | undefined
+
+function tick() {
+  if (!isActive.value) return
+  if (idx.value < photos.length - 1) idx.value += 1
+}
+
+onMounted(() => { timer = window.setInterval(tick, 2200) })
+onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
 
 const steps = [
   { no: '01', name: '实地走访', desc: '走进本地服装企业仓库' },
@@ -84,74 +123,70 @@ const steps = [
   padding: 20px 0 22px;
 }
 
-.gfl-shot {
+.gfl-gallery {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.gfl-stage {
   position: relative;
-  margin: 0;
+  flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #1a242a;
+  background: #12181c;
 }
-.gfl-shot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 58%;
-  filter: saturate(0.96) contrast(1.02);
-}
-.gfl-shot::after {
-  content: '';
+.gfl-frame {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7, 9, 10, 0) 42%, rgba(7, 9, 10, 0.88) 100%);
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0e1418;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  filter: saturate(0.98) contrast(1.02);
 }
+.gfl-frame.on { opacity: 1; transform: none; }
+.gfl-frame.past { opacity: 0; }
+
 .gfl-tag {
   position: absolute;
   left: 0;
   top: 0;
-  z-index: 2;
+  z-index: 3;
   padding: 5px 9px;
   font: 600 0.78rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   color: var(--ink);
   background: var(--accent);
 }
-.gfl-shot figcaption {
-  position: absolute;
-  left: 14px;
-  right: 190px;
-  bottom: 12px;
-  z-index: 2;
-  margin: 0;
-  font: 500 0.78rem/1.45 var(--font-body);
-  color: #e7ebec;
+
+/* the wall of thumbnails the finished frames shrink into */
+.gfl-wall {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 46px;
+  gap: 4px;
+  margin-top: 10px;
 }
-.gfl-inset {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  z-index: 3;
-  width: 164px;
-  padding: 4px;
-  background: var(--ink-2);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6);
-}
-.gfl-inset img {
-  display: block;
+.gfl-thumb {
   width: 100%;
-  height: 104px;
+  height: 100%;
   object-fit: cover;
-  object-position: center 40%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  opacity: 0.12;
+  filter: saturate(0.6) brightness(0.7);
+  transform: scale(0.86);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 1.2, 0.4, 1), filter 0.5s ease;
 }
-.gfl-inset span {
-  display: block;
-  padding: 5px 2px 2px;
-  font: 600 0.78rem/1.2 var(--font-mono);
-  letter-spacing: 0.04em;
-  color: var(--fg-dim);
-  white-space: nowrap;
+.gfl-thumb.on {
+  opacity: 0.86;
+  transform: none;
+  filter: saturate(0.95) brightness(0.95);
 }
 
 .gfl-steps {
