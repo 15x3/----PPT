@@ -3,7 +3,7 @@
     <header class="gr-mjh">
       <div>
         <div class="gr-eyebrow">MUJOCO SIMULATION / WHY FIRST</div>
-        <h2 class="gr-mjh-title"><span class="gr-task-no">任务八</span> · 2ms 步长零成本试错<span class="gr-task-dot">.</span></h2>
+        <h2 class="gr-mjh-title"><span class="gr-task-no">任务八</span> · MuJoCo 仿真验证<span class="gr-task-dot">.</span></h2>
       </div>
       <div class="gr-mjh-meta">
         <span class="badge">STEP 2 ms</span>

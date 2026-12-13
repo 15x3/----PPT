@@ -1,7 +1,7 @@
 <template>
   <div class="gr-chain" :class="{ 'is-active': isActive }">
     <header class="gr-chain-head">
-      <h2 class="gr-chain-title"><span class="gr-task-no">任务十一</span> · 一屏之内全链路<span class="gr-task-dot">.</span></h2>
+      <h2 class="gr-chain-title"><span class="gr-task-no">任务十一</span> · 数据看板的呈现与测试<span class="gr-task-dot">.</span></h2>
       <p class="gr-chain-sub">四区各有数据来源，看板只做汇总</p>
     </header>
 
@@ -88,28 +88,8 @@
         </article>
       </section>
 
-      <aside class="gr-lat" aria-label="全链路时延">
-        <div class="gr-lat-k">全链路时延</div>
-        <div class="gr-lat-title">从火焰出现<br>到看板告警</div>
-        <div class="gr-lat-big">1.8<span>秒</span></div>
-        <div class="gr-lat-rule" />
-        <p class="gr-lat-desc">火源移除后，告警自动消除<br>回归正常巡检。</p>
-        <div class="gr-lat-status">
-          <i />
-          <span>看板测试通过</span>
-        </div>
-      </aside>
     </div>
 
-    <div class="gr-pipe" aria-label="全链路事件流">
-      <template v-for="(p, i) in pipe" :key="p.cn">
-        <div class="gr-pipe-node" :style="{ '--i': i }">
-          <b>{{ p.cn }}</b>
-          <small>{{ p.src }}</small>
-        </div>
-        <span v-if="i < pipe.length - 1" class="gr-pipe-link" aria-hidden="true" />
-      </template>
-    </div>
   </div>
 </template>
 
@@ -151,13 +131,6 @@ const zones = [
 ]
 
 // 事件流：每一格下面标的是数据从哪来
-const pipe = [
-  { cn: '火焰', src: '厂区摄像头' },
-  { cn: '检测', src: '边缘端 RDK' },
-  { cn: '告警', src: '局域网 → 看板' },
-  { cn: '派狗', src: '值守人员' },
-  { cn: '处置', src: '机器狗回传' },
-]
 </script>
 
 <style scoped>
@@ -201,7 +174,7 @@ const pipe = [
 /* ---------- four-zone wall ---------- */
 .gr-chain-main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 210px;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   min-height: 0;
 }
@@ -335,46 +308,11 @@ const pipe = [
 }
 
 /* ---------- latency rail ---------- */
-.gr-lat {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  padding: 12px 12px 11px;
-  border: 1px solid var(--line);
-  background: #171e22;
-  overflow: hidden;
-}
-.gr-lat-k {
-  font: 700 0.78rem/1 var(--font-mono);
-  letter-spacing: 0.1em;
-  color: var(--accent);
-}
-.gr-lat-title {
-  margin-top: 7px;
-  font: 700 0.92rem/1.32 var(--font-display);
-  letter-spacing: -0.01em;
-}
 .gr-lat-big {
   margin: 9px 0 7px;
   font: 700 4.6rem/0.82 var(--font-display);
   letter-spacing: -0.07em;
   color: var(--accent);
-}
-.gr-lat-big span {
-  margin-left: 3px;
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--fg);
-}
-.gr-lat-rule {
-  height: 1px;
-  background: var(--line);
-}
-.gr-lat-desc {
-  margin: 8px 0 0;
-  font: 500 0.78rem/1.45 var(--font-body);
-  color: var(--fg);
 }
 .gr-lat-status {
   display: flex;
@@ -387,31 +325,14 @@ const pipe = [
   letter-spacing: 0.04em;
   color: var(--fg-dim);
 }
-.gr-lat-status i {
-  width: 5px;
-  height: 5px;
-  background: var(--good);
-}
 
 /* ---------- event pipeline ---------- */
-.gr-pipe {
-  display: flex;
-  align-items: flex-start;
-  min-width: 0;
-  padding-top: 5px;
-  border-top: 1px solid var(--line);
-}
 .gr-pipe-node {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 3px;
   min-width: 0;
-}
-.gr-pipe-node b {
-  font: 700 0.86rem/1 var(--font-display);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
 }
 .gr-pipe-node small {
   overflow: hidden;
@@ -421,22 +342,7 @@ const pipe = [
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.gr-pipe-node::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  margin-bottom: 2px;
-  background: #414c54;
-}
 .gr-pipe-node:first-child::before { background: var(--accent); }
-.gr-pipe-link {
-  position: relative;
-  flex: none;
-  width: 24px;
-  height: 1px;
-  margin: 10px 10px 0;
-  background: rgba(255, 90, 31, 0.55);
-}
 .gr-pipe-link::after {
   content: '';
   position: absolute;

@@ -1,18 +1,13 @@
 <template>
   <div class="gr-req" :class="{ 'is-active': isActive }">
-    <header class="gr-req-head">
-      <div class="gr-req-lead">
-        <h1 class="gr-req-title">伸进火场的<em>眼睛</em></h1>
-        <p class="gr-req-sub">面向模拟工厂火灾侦察，我们提出四项需求</p>
-      </div>
-      <div class="gr-req-ticks" aria-hidden="true"><i /><i /><i /><i /></div>
-    </header>
+    <p class="gr-req-kicker"><i aria-hidden="true" /><b>06</b><span>设计目标</span></p>
 
     <div class="gr-req-grid">
       <article
         v-for="(r, i) in needs"
         :key="r.no"
         class="gr-req-card"
+        :class="{ on: step >= i + 1 }"
         :style="{ '--i': i }"
       >
         <span class="gr-req-no">{{ r.no }}</span>
@@ -34,9 +29,12 @@
 </template>
 
 <script setup lang="ts">
-import { useIsSlideActive } from '@slidev/client'
+import { computed } from 'vue'
+import { useIsSlideActive, useSlideContext } from '@slidev/client'
 
 const isActive = useIsSlideActive()
+const { $clicks } = useSlideContext()
+const step = computed(() => Number($clicks.value ?? 0) + 1)
 
 const needs = [
   {
@@ -73,6 +71,27 @@ const needs = [
   gap: 12px;
   font-family: var(--font-body);
   color: var(--fg);
+}
+
+/* ---------- kicker ---------- */
+.gr-req-kicker {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gr-req-kicker i { width: 30px; height: 3px; background: var(--accent); }
+.gr-req-kicker b {
+  font: 700 1.05rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.gr-req-kicker span {
+  font: 700 1.42rem/1.15 var(--font-display);
+  letter-spacing: -0.02em;
+  color: #eef1f2;
 }
 
 /* ---------- head ---------- */
@@ -208,9 +227,14 @@ const needs = [
   animation: gr-req-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.gr-req.is-active .gr-req-card {
-  animation: gr-req-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(80ms + var(--i) * 70ms);
+.gr-req-card {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s cubic-bezier(0.2, 0, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0, 0.2, 1);
+}
+.gr-req-card.on {
+  opacity: 1;
+  transform: none;
 }
 
 .gr-req.is-active .gr-req-foot {
@@ -229,6 +253,7 @@ const needs = [
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gr-req-card { opacity: 1 !important; transform: none !important; }
   .gr-req-head,
   .gr-req-card,
   .gr-req-foot {
@@ -239,6 +264,7 @@ const needs = [
 }
 
 @media print {
+  .gr-req-card { opacity: 1 !important; transform: none !important; }
   .gr-req-head,
   .gr-req-card,
   .gr-req-foot {

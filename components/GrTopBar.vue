@@ -15,25 +15,28 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useSlideContext } from '@slidev/client'
 
-const props = defineProps({
+defineProps({
   act: { type: Number, default: 0 },
   kicker: { type: String, default: '' },
 })
 
+// 六幕结构，参照参考稿：开场与背景 / 架构与流程 / 基础与建模 / 算法与感知 / 实机与演练 / 成果与展望
 const chapters = [
-  { no: '01', name: '项目亮相' },
-  { no: '02', name: '情景导入' },
-  { no: '03', name: '方案架构' },
-  { no: '04', name: '工作流程' },
-  { no: '05', name: '核心技能' },
-  { no: '06', name: '整体演示' },
-  { no: '07', name: '成果总结' },
+  { no: '01', name: '开场与背景', from: 1, to: 12 },
+  { no: '02', name: '架构与流程', from: 13, to: 18 },
+  { no: '03', name: '基础与建模', from: 19, to: 24 },
+  { no: '04', name: '算法与感知', from: 25, to: 32 },
+  { no: '05', name: '实机与演练', from: 33, to: 35 },
+  { no: '06', name: '成果与展望', from: 36, to: 42 },
 ]
 
+const { $page } = useSlideContext()
+
 const activeNo = computed(() => {
-  if (props.act) return String(props.act).padStart(2, '0')
-  const m = String(props.kicker || '').match(/^(\d+)/)
-  return m ? m[1].padStart(2, '0') : ''
+  const p = Number($page.value || 1)
+  const hit = chapters.find(c => p >= c.from && p <= c.to)
+  return hit ? hit.no : ''
 })
 </script>

@@ -1,125 +1,105 @@
 <template>
-  <div
-    class="gr-sim"
-    :class="{ 'is-active': isActive }"
-    :data-active="active"
-  >
+  <div class="gr-sim" :class="{ 'is-active': isActive }">
     <header class="gr-sim-head">
       <div>
-        <div class="gr-eyebrow">TASK 10 / SIM2REAL</div>
-        <h2 class="gr-sim-title"><span class="gr-task-no">任务十</span> · 实机测试与修正<span class="gr-task-dot">.</span></h2>
+        <h2 class="gr-sim-title"><span class="gr-task-no">任务十</span> · 实机测试<span class="gr-task-dot">.</span></h2>
       </div>
-      <div class="gr-sim-spec">
-        <span>FEEDBACK PARAMS</span>
-        <strong>零位 / 增益 / 摩擦 / 限位</strong>
+
+      <div class="gr-sim-meter" aria-hidden="true">
+        <i v-for="m in metrics" :key="m.cn" class="on" />
       </div>
     </header>
 
-    <section class="gr-sim-metrics" aria-label="五项功能量测">
-      <article
-        v-for="(m, i) in metrics"
-        :key="m.cn"
-        class="gr-metric"
-        :style="{ '--i': i }"
-      >
-        <div class="gr-metric-top">
-          <span class="gr-metric-no">M0{{ i + 1 }}</span>
-        </div>
-        <h3 class="gr-metric-name">{{ m.cn }}</h3>
-        <p class="gr-metric-desc">{{ m.desc }}</p>
-        <span class="gr-metric-tick" />
-      </article>
-    </section>
-
-    <section class="gr-loop">
-      <div class="gr-loop-head">
-        <div class="gr-loop-title">修正闭环</div>
-        <div class="gr-loop-note">SIM VERIFY / MEASURE / WRITE BACK</div>
-      </div>
-
-      <div class="gr-steps">
-        <div
-          v-for="(s, i) in steps"
-          :key="s.cn"
-          class="gr-step"
-          :class="{ on: active >= i + 1, 'next-on': active >= i + 2 }"
+    <div class="gr-sim-body">
+      <ol class="gr-acts">
+        <li
+          v-for="(m, i) in metrics"
+          :key="m.cn"
+          class="gr-act on"
+          :style="{ '--i': i }"
         >
-          <span class="gr-step-no">0{{ i + 1 }}</span>
-          <div class="gr-step-body">
-            <div class="gr-step-cn">{{ s.cn }}</div>
-            <div class="gr-step-desc">{{ s.desc }}</div>
-          </div>
-          <span class="gr-step-led" />
-        </div>
-      </div>
+          <span class="gr-act-bar" aria-hidden="true" />
+          <span class="gr-act-no">M0{{ i + 1 }}</span>
+          <b class="gr-act-name">{{ m.cn }}</b>
+          <em class="gr-act-desc">{{ m.desc }}</em>
+        </li>
+      </ol>
 
-      <div class="gr-return">
-        <svg viewBox="0 0 868 30" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <marker id="gr-sim-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-              <path d="M0,0 L6,3 L0,6 Z" fill="#ff5a1f" />
-            </marker>
-          </defs>
-          <path class="gr-return-base" d="M733 0 V18 H135 V2" />
-          <path
-            class="gr-return-flow"
-            :class="{ on: active >= 4 }"
-            d="M733 0 V18 H135 V2"
-            marker-end="url(#gr-sim-arrow)"
-          />
-        </svg>
-        <span class="gr-return-label" :class="{ on: active >= 4 }">闭环 / LOOP</span>
-      </div>
-    </section>
+      <figure class="gr-stage">
+        <span class="gr-stage-mark m1" aria-hidden="true" />
+        <span class="gr-stage-mark m2" aria-hidden="true" />
+        <span class="gr-stage-mark m3" aria-hidden="true" />
+        <span class="gr-stage-mark m4" aria-hidden="true" />
 
-    <footer class="gr-sim-foot">
-      <b>SIM2REAL</b>
-      <i />
-      <span>仿真验证 — 实机测量 — 参数回填，修正闭环正式跑通</span>
+        <video
+          ref="videoEl"
+          class="gr-stage-video"
+          src="/media/p32-demo.mp4"
+          muted
+          loop
+          playsinline
+          preload="auto"
+        />
+
+        <span class="gr-stage-scan" aria-hidden="true" />
+      </figure>
+    </div>
+
+    <footer class="gr-loop3" aria-label="仿真验证、实际测量、参数回填三层闭环">
+      <span class="gr-loop3-k">三层闭环</span>
+      <ol class="gr-loop3-steps">
+        <li>仿真验证</li>
+        <li>实际测量</li>
+        <li>参数回填</li>
+      </ol>
+      <span class="gr-loop3-note">零位 / 增益 / 摩擦 / 限位</span>
     </footer>
   </div>
 </template>
 
 <script setup lang="ts">
+import { onMounted, ref, watch } from 'vue'
 import { useIsSlideActive } from '@slidev/client'
 
-defineProps({ active: { type: Number, default: 0 } })
+const isActive = useIsSlideActive()
 
-interface Metric {
-  cn: string
-  desc: string
+const videoEl = ref<HTMLVideoElement | null>(null)
+
+function play() {
+  const v = videoEl.value
+  if (!v) return
+  v.play().catch(() => {})
 }
 
-interface Step {
-  cn: string
-  desc: string
-}
+watch(isActive, (on) => {
+  const v = videoEl.value
+  if (!v) return
+  if (on) play()
+  else v.pause()
+})
 
-const metrics: Metric[] = [
+onMounted(() => {
+  if (isActive.value) play()
+})
+
+const metrics = [
   { cn: '站立', desc: '机身水平 / 静态抖动' },
   { cn: '蹲下', desc: '关节行程余量' },
   { cn: '前倾', desc: '重心纵向控制' },
   { cn: '后仰', desc: '俯仰平滑 / 四足离地' },
   { cn: '行走', desc: '直线度与滑步量' },
+  { cn: '转向', desc: '左右转向 / 轨迹保持' },
 ]
-
-const steps: Step[] = [
-  { cn: '仿真验证', desc: '步态在 MuJoCo 中通过' },
-  { cn: '实机测量', desc: '五项功能量到实数' },
-  { cn: '参数回填', desc: '四项参数逐项写回' },
-]
-
-const isActive = useIsSlideActive()
 </script>
 
 <style scoped>
 .gr-sim {
-  position: relative;
-  display: grid;
-  grid-template-rows: 54px 120px minmax(0, 1fr) 26px;
-  gap: 10px;
   height: 100%;
-  padding: 18px 56px 12px;
+  display: grid;
+  grid-template-rows: 54px minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 16px 56px 12px;
+  box-sizing: border-box;
 }
 
 /* ---------- head ---------- */
@@ -128,306 +108,260 @@ const isActive = useIsSlideActive()
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  border-bottom: 1px solid var(--line);
   padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
 }
 .gr-sim-title {
-  margin: 3px 0 0;
+  margin: 0;
   font: 700 1.72rem/1.06 var(--font-display);
   letter-spacing: -0.03em;
 }
-.gr-sim-title span { color: var(--accent); }
-.gr-sim-spec {
+.gr-task-no,
+.gr-task-dot { color: var(--accent); }
+
+.gr-sim-meter {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  padding-bottom: 2px;
-  white-space: nowrap;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 5px;
 }
-.gr-sim-spec span {
-  font: 700 0.65rem/1 var(--font-mono);
-  letter-spacing: 0.18em;
-  color: var(--fg-dim);
+.gr-sim-meter i {
+  width: 26px;
+  height: 4px;
+  background: #2a3339;
+  transition: background 0.35s ease;
 }
-.gr-sim-spec strong {
-  font: 700 0.78rem/1.2 var(--font-mono);
-  letter-spacing: 0.04em;
-  color: var(--fg);
+.gr-sim-meter i.on { background: var(--accent); }
+.gr-sim-meter i.cur { animation: gr-tick 1.5s ease-in-out infinite; }
+@keyframes gr-tick {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
 }
 
-/* ---------- five measurements ---------- */
-.gr-sim-metrics {
+/* ---------- body ---------- */
+.gr-sim-body {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 306px minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* ---------- action list ---------- */
+.gr-acts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.gr-act {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  border: 1px solid var(--line);
-  background: #171e22;
-  overflow: hidden;
-}
-.gr-sim-metrics::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 3;
-  width: 1px;
-  background: rgba(255, 90, 31, 0.65);
+  grid-template-columns: 30px auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 0 8px 14px;
+  border-bottom: 1px solid #232b31;
   opacity: 0;
-  pointer-events: none;
+  transform: translateX(-12px);
+  transition: opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.gr-sim.is-active .gr-sim-metrics::after {
-  animation: gr-scan 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) 220ms both;
+.gr-act:last-child { border-bottom: 0; }
+.gr-act.on { opacity: 1; transform: none; }
+
+.gr-act-bar {
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: 50% 50%;
 }
-@keyframes gr-scan {
-  0% { opacity: 0; transform: translateX(0); }
-  12% { opacity: 1; }
-  88% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(867px); }
+.gr-act.on .gr-act-bar { animation: gr-bar 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes gr-bar {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 
-.gr-metric {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 12px 13px 10px;
-  border-right: 1px solid var(--line);
+.gr-act-no {
+  font: 700 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  color: #5c686f;
+}
+.gr-act-no { color: var(--accent); }
+
+.gr-act-name {
+  font: 700 1.1rem/1.15 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.gr-act-desc {
   min-width: 0;
+  font: 500 0.78rem/1.3 var(--font-body);
+  font-style: normal;
+  color: var(--fg-dim);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.gr-metric:last-child { border-right: 0; }
-.gr-sim.is-active .gr-metric {
-  animation: gr-metric-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(60ms + var(--i) * 70ms);
+
+/* ---------- stage ---------- */
+.gr-stage {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  width: min(100%, 510px);
+  justify-self: center;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
 }
-@keyframes gr-metric-in {
-  from { opacity: 0; transform: translateY(9px); }
+
+.gr-stage-mark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid rgba(18, 23, 26, 0.32);
+  z-index: 2;
+}
+.gr-stage-mark { border-color: rgba(255, 255, 255, 0.26); }
+.gr-stage-mark.m1 { left: 10px; top: 10px; border-left-width: 1px; border-top-width: 1px; }
+.gr-stage-mark.m2 { right: 10px; top: 10px; border-right-width: 1px; border-top-width: 1px; }
+.gr-stage-mark.m3 { left: 10px; bottom: 10px; border-left-width: 1px; border-bottom-width: 1px; }
+.gr-stage-mark.m4 { right: 10px; bottom: 10px; border-right-width: 1px; border-bottom-width: 1px; }
+
+.gr-stage {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.gr-stage-video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0b0f12;
+  animation: gr-photo 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+/* warm pool of light behind the machine */
+.gr-stage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 86%;
+  height: 82%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 90, 31, 0.26), rgba(255, 90, 31, 0.06) 55%, transparent 78%);
+  pointer-events: none;
+  z-index: 0;
+}
+/* stage floor */
+.gr-stage::after {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 5%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 150, 90, 0.55), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+.gr-stage {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@keyframes gr-photo {
+  from { opacity: 0; transform: scale(1.05); }
   to { opacity: 1; transform: none; }
 }
 
-.gr-metric-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: flex-end;
-  color: #aab3b8;
-}
-.gr-metric-no {
-  font: 700 0.65rem/1 var(--font-mono);
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.28);
-}
-.gr-metric-name {
-  margin: auto 0 5px;
-  font: 700 1.12rem/1.1 var(--font-display);
-  letter-spacing: -0.01em;
-}
-.gr-metric-desc {
-  margin: 0;
-  font: 500 0.78rem/1.35 var(--font-body);
-  color: var(--fg-dim);
-}
-.gr-metric-tick {
+/* a scan line crosses the print as each measurement lands */
+.gr-stage-scan {
   position: absolute;
-  left: 13px;
-  bottom: 0;
-  width: 22px;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 0;
   height: 2px;
-  background: var(--line);
-  transition: background 0.25s ease, width 0.25s ease;
-}
-.gr-metric:first-child .gr-metric-tick {
-  width: 34px;
-  background: var(--accent);
-}
-
-/* ---------- correction loop ---------- */
-.gr-loop {
-  display: grid;
-  grid-template-rows: 20px minmax(0, 1fr) 30px;
-  min-height: 0;
-}
-.gr-loop-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 20px;
-}
-.gr-loop-title {
-  font: 700 1.05rem/1 var(--font-display);
-  letter-spacing: -0.01em;
-}
-.gr-loop-title::before {
-  content: '';
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 8px;
-  background: var(--accent);
-  vertical-align: 1px;
-}
-.gr-loop-note {
-  font: 600 0.65rem/1 var(--font-mono);
-  letter-spacing: 0.16em;
-  color: var(--fg-dim);
-}
-
-.gr-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-  align-items: stretch;
-  min-height: 0;
-}
-.gr-step {
-  position: relative;
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  gap: 10px;
-  align-items: center;
-  padding: 11px 13px;
-  border: 1px solid var(--line);
-  background: #171e22;
-  opacity: 0.5;
-  transition: opacity 0.3s ease, border-color 0.3s ease, background 0.3s ease;
-}
-.gr-step.on {
-  opacity: 1;
-  border-color: rgba(255, 90, 31, 0.62);
-  background: #221c17;
-}
-.gr-step::after {
-  content: '';
-  position: absolute;
-  right: -22px;
-  top: 50%;
-  width: 11px;
-  height: 1px;
-  background: var(--line);
-  transition: background 0.25s ease;
-}
-.gr-step::before {
-  content: '';
-  position: absolute;
-  right: -12px;
-  top: calc(50% - 3px);
-  border-left: 5px solid var(--line);
-  border-top: 3px solid transparent;
-  border-bottom: 3px solid transparent;
-  transition: border-left-color 0.25s ease;
-}
-.gr-step:last-child::after,
-.gr-step:last-child::before { display: none; }
-.gr-step.next-on::after { background: var(--accent); }
-.gr-step.next-on::before { border-left-color: var(--accent); }
-
-.gr-step-no {
-  font: 700 0.8rem/1.3 var(--font-mono);
-  color: var(--fg-dim);
-}
-.gr-step.on .gr-step-no { color: var(--accent); }
-.gr-step-cn {
-  font: 700 1rem/1 var(--font-display);
-  letter-spacing: -0.01em;
-}
-.gr-step-desc {
-  margin-top: 7px;
-  font: 500 0.78rem/1.35 var(--font-body);
-  color: var(--fg-dim);
-  transition: color 0.25s ease;
-}
-.gr-step.on .gr-step-desc { color: var(--fg); }
-.gr-step-led {
-  position: absolute;
-  right: 10px;
-  top: 10px;
-  width: 5px;
-  height: 5px;
-  background: var(--line);
-  transition: background 0.25s ease;
-}
-.gr-step.on .gr-step-led { background: var(--good); }
-
-.gr-return {
-  position: relative;
-  min-height: 0;
-}
-.gr-return svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: visible;
-}
-.gr-return-base,
-.gr-return-flow {
-  fill: none;
-  stroke-width: 1;
-}
-.gr-return-base {
-  stroke: var(--line);
-  stroke-dasharray: 3 5;
-}
-.gr-return-flow {
-  stroke: var(--accent);
-  stroke-dasharray: 3 5;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  animation: gr-scanline 1.05s cubic-bezier(0.35, 0, 0.35, 1) 0.1s both;
 }
-.gr-return-flow.on { opacity: 1; }
-.gr-return-label {
-  position: absolute;
-  right: 62px;
-  top: 3px;
-  font: 700 0.78rem/1 var(--font-mono);
-  letter-spacing: 0.1em;
-  color: rgba(139, 149, 156, 0.55);
-  transition: color 0.25s ease;
+@keyframes gr-scanline {
+  0% { top: 0; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
 }
-.gr-return-label.on { color: var(--accent); }
 
 /* ---------- foot ---------- */
-.gr-sim-foot {
+.gr-loop3 {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding-top: 6px;
+  gap: 14px;
+  padding-top: 9px;
   border-top: 1px solid var(--line);
-  font: 500 0.78rem/1.2 var(--font-mono);
-  letter-spacing: 0.02em;
-  color: var(--fg-dim);
-  white-space: nowrap;
-  overflow: hidden;
 }
-.gr-sim-foot b {
-  font-weight: 700;
+.gr-loop3-k {
+  font: 700 0.78rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   color: var(--accent);
+  white-space: nowrap;
 }
-.gr-sim-foot i {
-  flex: none;
-  width: 4px;
-  height: 4px;
-  background: var(--line);
+.gr-loop3-steps {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: 0;
+}
+.gr-loop3-steps li {
+  position: relative;
+  padding: 5px 16px 5px 14px;
+  border: 1px solid rgba(255, 90, 31, 0.42);
+  background: rgba(255, 90, 31, 0.07);
+  font: 700 0.84rem/1.2 var(--font-body);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.gr-loop3-steps li + li { margin-left: 26px; }
+.gr-loop3-steps li + li::before {
+  content: '\2192';
+  position: absolute;
+  left: -22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 700 0.9rem/1 var(--font-mono);
+  color: var(--accent);
+}
+.gr-loop3-steps li:last-child {
+  border-color: var(--accent);
+  background: rgba(255, 90, 31, 0.16);
+}
+.gr-loop3-note {
+  margin-left: auto;
+  font: 500 0.78rem/1.3 var(--font-body);
+  color: var(--fg-dim);
+  white-space: nowrap;
 }
 
-@media print {
-  .gr-metric,
-  .gr-step {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .gr-sim-metrics::after { display: none !important; }
-  .gr-return-flow { opacity: 1 !important; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .gr-sim.is-active .gr-metric,
-  .gr-sim.is-active .gr-sim-metrics::after {
-    animation: none !important;
-  }
+  .gr-act { transition: none !important; }
+  .gr-act.on { opacity: 1 !important; }
+    .gr-act.on .gr-act-bar, .gr-stage-video { animation: none !important; }
+  .gr-stage-scan { display: none !important; }
 }
-
-.gr-task-no,
-.gr-task-dot { color: var(--accent); }
 </style>

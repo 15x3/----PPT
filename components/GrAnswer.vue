@@ -2,12 +2,12 @@
   <div class="gr-answer" :class="{ 'is-active': isActive }">
     <header class="gr-an-head">
       <div>
-        <div class="gr-eyebrow">PAIN POINTS REVISITED / 三块石头</div>
-        <h1 class="gr-an-title">三块石头，如何<em>搬开</em></h1>
+        <div class="gr-eyebrow">PAIN POINTS REVISITED / 四块石头</div>
+        <h1 class="gr-an-title">四块石头，如何<em>搬开</em></h1>
       </div>
       <div class="gr-an-headmeta">
-        <span>03 BLOCKERS</span>
-        <span>03 VERIFIED ANSWERS</span>
+        <span>04 BLOCKERS</span>
+        <span>04 VERIFIED ANSWERS</span>
       </div>
     </header>
 
@@ -21,7 +21,7 @@
         <div class="gr-an-problem">
           <div class="gr-an-q">
             <span class="gr-an-no">0{{ i + 1 }}</span>
-            <h2>{{ r.q.slice(0, -1) }}<em>{{ r.q.slice(-1) }}</em></h2>
+            <h2>{{ r.q }}</h2>
           </div>
           <p class="gr-an-why">{{ r.why }}</p>
         </div>
@@ -39,8 +39,8 @@
     </div>
 
     <footer class="gr-an-foot">
-      <span>当初的三个问题，如今各有一个可验证的答案</span>
-      <span>03 / 03 ANSWERED</span>
+      <span>当初的四个问题，如今各有一个可验证的答案</span>
+      <span>04 / 04 ANSWERED</span>
     </footer>
   </div>
 </template>
@@ -52,19 +52,24 @@ const isActive = useIsSlideActive()
 
 const rows = [
   {
-    q: '覆盖难',
-    why: '高温浓烟与坍塌风险，人员无法靠近核心区',
-    a: '四足平台进了人工不敢进的区域',
+    q: '进不去',
+    why: '台阶与窄道挡住去路',
+    a: '四足平台跨台阶、钻窄道',
   },
   {
-    q: '通行难',
-    why: '传统控制依赖专家经验，跨障通过性不足',
-    a: '强化学习迈过了专家经验的门槛',
+    q: '看不见',
+    why: '浓烟里看不清火点与通道',
+    a: '火焰识别 + 环境建图，现场逐渐清晰',
   },
   {
-    q: '汇聚难',
-    why: '断路断网断电，指挥端缺少实时数据',
-    a: '一块看板装下了整个巡检现场',
+    q: '靠不近',
+    why: '人员贸然抵近风险高',
+    a: '机器狗先行，人员远程研判',
+  },
+  {
+    q: '传不出',
+    why: '断网后数据困在机器狗里',
+    a: '独立局域网 + 一块看板，数据汇到操作端',
   },
 ]
 </script>

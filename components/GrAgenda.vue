@@ -40,7 +40,7 @@ const isActive = useIsSlideActive()
 
 const acts = [
   { title: '开场亮相', desc: '团队与项目定位', time: '约 2 min' },
-  { title: '情景导入', desc: '行业形势与三大核心痛点', time: '约 3 min' },
+  { title: '项目背景', desc: '行业形势与三大核心痛点', time: '约 3 min' },
   { title: '方案总述', desc: '三层架构与数据流转', time: '约 3 min' },
   { title: '工作流程展示', desc: '五阶段与十一项任务全景', time: '串场' },
   { title: '核心技能展示', desc: '十一项任务逐一实操汇报', time: '约 40 min' },

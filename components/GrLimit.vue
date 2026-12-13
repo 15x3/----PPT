@@ -81,11 +81,22 @@
       </article>
     </div>
 
-    <div class="gr-limit-foot" :class="{ cur: active >= 2 }">
-      <span class="gr-foot-k">遗留问题</span>
-      <p class="gr-foot-q">平地稳定，但跨越障碍时通过性不足</p>
-      <span class="gr-foot-arrow" aria-hidden="true">&#8594;</span>
-      <p class="gr-foot-to">交给二号队员的 PPO 强化学习</p>
+    <div class="gr-limit-bottom">
+      <figure class="gr-ik-fig">
+        <figcaption>IK原理展示</figcaption>
+        <img src="/media/p32-1.png" alt="机器狗腿部实物">
+      </figure>
+
+      <div class="gr-limit-foot" :class="{ cur: active >= 2 }">
+        <div class="gr-foot-row">
+          <span class="gr-foot-k">遗留问题</span>
+          <p class="gr-foot-q">平地稳定，但跨越障碍时通过性不足</p>
+        </div>
+        <div class="gr-foot-row">
+          <span class="gr-foot-arrow" aria-hidden="true">&#8594;</span>
+          <p class="gr-foot-to">交给二号队员的 PPO 强化学习</p>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -223,6 +234,7 @@ const isActive = useIsSlideActive()
 .gr-lay-svg {
   display: block;
   width: 100%;
+  max-height: 62px;
   height: auto;
   margin-top: 14px;
   overflow: visible;
@@ -292,13 +304,52 @@ const isActive = useIsSlideActive()
 .gr-lay.cur .gr-needle rect { fill: var(--accent); }
 
 /* ---------- hand-off ---------- */
-.gr-limit-foot {
+.gr-limit-bottom {
   flex: none;
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 14px;
+  height: 104px;
+}
+
+.gr-ik-fig {
+  margin: 0;
+  min-height: 0;
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 5px;
+}
+.gr-ik-fig figcaption {
+  flex: none;
+  font: 700 0.8rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.gr-ik-fig img {
+  display: block;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 42%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  filter: brightness(1.5) contrast(1.05) saturate(1.05);
+}
+
+.gr-foot-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.gr-limit-foot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
   padding: 0 16px;
-  height: 58px;
+  height: 100%;
   border: 1px solid rgba(255, 90, 31, 0.4);
   background: rgba(255, 90, 31, 0.06);
   opacity: 0.5;

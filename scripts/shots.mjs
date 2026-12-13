@@ -33,6 +33,8 @@ for (let n = from; n <= to; n++) {
     content: '*{animation-duration:0.001s !important;animation-delay:0s !important;transition:none !important}',
   })
   await page.waitForTimeout(3800)
+  // P5 is the news clip: let it run past the bumper so the still shows footage
+  if (n === 5) await page.waitForTimeout(6500)
   const file = `${out}/p${String(n).padStart(2, '0')}.png`
   await page.screenshot({ path: file })
 

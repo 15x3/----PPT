@@ -5,11 +5,6 @@
         <div class="gr-eyebrow">WORKFLOW / FIVE STAGES</div>
         <h1 class="gr-stages-title">五步完成智能巡检系统<span>.</span></h1>
       </div>
-      <div class="gr-stages-state" aria-live="polite">
-        <span>DEPENDENCY / ACTIVE</span>
-        <strong>STAGE 0{{ cur + 1 }} / 05</strong>
-        <small>{{ stages[cur].tag }}</small>
-      </div>
     </header>
 
     <div class="gr-stages-track">
@@ -26,18 +21,12 @@
             </div>
             <div class="gr-stage-node-rule" aria-hidden="true" />
             <h2>{{ stage.title }}</h2>
-            <div class="gr-stage-node-en">{{ stage.en }}</div>
-            <span class="gr-stage-node-state">
-              {{ cur === i ? 'ACTIVE' : cur > i ? 'DONE' : 'WAIT' }}
-            </span>
+
+            <div class="gr-stage-output">
+              <span class="gr-stage-out-label">产出</span>
+              <strong><i aria-hidden="true" />{{ stage.out }}</strong>
+            </div>
           </article>
-
-          <div class="gr-stage-drop" aria-hidden="true" />
-
-          <div class="gr-stage-output">
-            <span class="gr-stage-out-label">产出 <i>/</i> <b>OUTPUT</b></span>
-            <strong><i aria-hidden="true" />{{ stage.out }}</strong>
-          </div>
         </div>
 
         <div
@@ -52,8 +41,8 @@
     </div>
 
     <footer class="gr-stages-conclusion">
-      <span class="gr-stages-conclusion-tag">CHAIN / <b>交付物</b></span>
-      <strong>阶段交付物逐层累加，最终形成可演示的完整系统</strong>
+      <span class="gr-stages-conclusion-tag">交付物</span>
+      <strong>逐层累加，最终形成可演示的完整系统</strong>
       <span class="gr-stages-conclusion-meta">最终：摄像头预警，机器狗自主行进</span>
     </footer>
   </section>
@@ -75,35 +64,30 @@ const stages = [
     no: '01',
     tag: '网络底座',
     title: '基础环境搭建',
-    en: 'NETWORK FOUNDATION',
     out: '局域网通',
   },
   {
     no: '02',
-    tag: 'URDF + IK',
+    tag: '结构建模',
     title: '建模与运动控制',
-    en: 'MODEL / MOTION',
     out: '数字模型可动',
   },
   {
     no: '03',
-    tag: 'PPO 步态',
+    tag: '仿真训练',
     title: '仿真模型算法训练',
-    en: 'SIMULATION / POLICY',
     out: '策略可收敛',
   },
   {
     no: '04',
-    tag: 'YOLO + 实机',
+    tag: '感知迁移',
     title: '视觉感知与实机迁移',
-    en: 'PERCEPTION / SIM2REAL',
     out: '检测可迁移',
   },
   {
     no: '05',
     tag: '看板联调',
     title: '数据呈现与演示',
-    en: 'DASHBOARD / DEMO',
     out: '看板可演示',
   },
 ]
@@ -137,32 +121,6 @@ const stages = [
   letter-spacing: -0.045em;
 }
 .gr-stages-title span { color: var(--accent); }
-.gr-stages-state {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  padding-left: 16px;
-  border-left: 1px solid var(--line);
-  text-align: right;
-}
-.gr-stages-state span {
-  font: 600 0.78rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  color: var(--fg-dim);
-}
-.gr-stages-state strong {
-  margin-top: 3px;
-  font: 700 0.96rem/1 var(--font-display);
-  letter-spacing: -0.02em;
-  color: var(--accent);
-}
-.gr-stages-state small {
-  margin-top: 3px;
-  font: 500 0.78rem/1 var(--font-body);
-  letter-spacing: 0.02em;
-  color: var(--fg-dim);
-}
 
 .gr-stages-track {
   flex: 1;
@@ -183,7 +141,7 @@ const stages = [
 
 .gr-stage-node {
   position: relative;
-  height: 220px;
+  height: 200px;
   display: flex;
   flex-direction: column;
   padding: 12px 13px 11px;
@@ -230,46 +188,26 @@ const stages = [
 .gr-stage-node h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 0.94rem;
+  font-size: 1.04rem;
   font-weight: 700;
   line-height: 1.36;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.gr-stage-node-en {
-  margin-top: 7px;
-  font: 500 0.65rem/1.22 var(--font-mono);
-  letter-spacing: 0.06em;
-  color: var(--fg-dim);
-}
-.gr-stage-node-state {
-  margin-top: auto;
-  padding-top: 10px;
-  font: 500 0.65rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  color: rgba(238, 241, 242, 0.26);
-}
-.gr-stage-cell.on .gr-stage-node-state { color: var(--accent); }
 
-.gr-stage-drop {
-  width: 1px;
-  height: 14px;
-  margin: 0 auto;
-  background: #424e56;
-}
-.gr-stage-cell.on .gr-stage-drop { background: var(--accent); }
-.gr-stage-cell.done .gr-stage-drop { background: rgba(200, 241, 53, 0.48); }
 
 .gr-stage-output {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #2d353b;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  text-align: center;
+  align-items: flex-start;
+  gap: 5px;
 }
 .gr-stage-out-label {
-  font: 500 0.78rem/1 var(--font-mono);
-  letter-spacing: 0.04em;
+  font: 600 0.8rem/1 var(--font-body);
+  letter-spacing: 0.06em;
   color: rgba(238, 241, 242, 0.3);
 }
 .gr-stage-out-label i {
@@ -299,7 +237,7 @@ const stages = [
 .gr-stage-arrow {
   align-self: start;
   height: 1px;
-  margin-top: 110px;
+  margin-top: 100px;
   display: flex;
   align-items: center;
   opacity: 0.2;
@@ -342,7 +280,7 @@ const stages = [
   border-left: 3px solid var(--accent);
 }
 .gr-stages-conclusion-tag {
-  font: 600 0.65rem/1 var(--font-mono);
+  font: 700 0.78rem/1 var(--font-body);
   letter-spacing: 0.1em;
   color: var(--accent);
   white-space: nowrap;
