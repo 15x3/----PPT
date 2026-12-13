@@ -7,8 +7,6 @@
     <div class="gq-hairline" aria-hidden="true" />
 
     <div class="gq-main">
-      <div class="gq-kicker">07 / 07 · 成果总结</div>
-
       <h1 class="gq-title">
         <span class="gq-line"><span class="gq-inner">足下生<em>智</em></span></span>
         <span class="gq-line"><span class="gq-inner">慧眼巡<em>安</em></span></span>
@@ -97,7 +95,7 @@ const isActive = useIsSlideActive()
 
 .gq-title {
   margin: 0.7rem 0 0;
-  font: 700 3.5rem/1.08 var(--font-display);
+  font: 700 4.2rem/1.06 var(--font-display);
   letter-spacing: -0.06em;
   color: var(--fg);
 }

@@ -98,29 +98,29 @@ const cards = [
 .gin-card:first-child { padding-left: 0; }
 
 .gin-no {
-  font: 700 1.6rem/1 var(--font-mono);
+  font: 700 1.75rem/1 var(--font-mono);
   letter-spacing: 0.04em;
   color: var(--accent);
 }
 .gin-card h2 {
-  margin: 26px 0 0;
+  margin: 18px 0 0;
   min-height: 2.6em;
-  font: 700 1.28rem/1.25 var(--font-display);
+  font: 700 1.42rem/1.25 var(--font-display);
   letter-spacing: -0.02em;
   color: var(--fg);
 }
 .gin-list {
-  margin: 18px 0 0;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 .gin-list li {
   position: relative;
   padding-left: 16px;
-  font: 500 0.9rem/1.55 var(--font-body);
+  font: 500 1.02rem/1.55 var(--font-body);
   color: var(--fg-dim);
 }
 .gin-list li::before {
