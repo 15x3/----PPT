@@ -8,11 +8,33 @@
     <div class="grf-videos">
       <figure v-for="(v, i) in slots" :key="v.no" class="grf-slot" :style="{ '--i': i }">
         <div class="grf-frame">
-          <svg class="grf-play" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="21" />
-            <path d="M20 16 L34 24 L20 32 Z" />
-          </svg>
-          <span class="grf-tag">{{ v.no }} · 视频待剪辑</span>
+          <video
+            :ref="(el) => (videos[i] = el as HTMLVideoElement | null)"
+            class="grf-video"
+            :src="v.src"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            @click.stop="togglePlay(i)"
+          />
+          <button
+            class="grf-snd"
+            :class="{ on: !muted[i] }"
+            type="button"
+            :aria-label="muted[i] ? '开启声音' : '关闭声音'"
+            @click.stop="toggleSound(i)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9h3.5L12 5v14L7.5 15H4z" />
+              <path v-if="muted[i]" class="slash" d="M16 9.5l5 5M21 9.5l-5 5" />
+              <template v-else>
+                <path class="wave" d="M15.5 8.5a5 5 0 010 7" />
+                <path class="wave" d="M18.5 6a9 9 0 010 12" />
+              </template>
+            </svg>
+          </button>
+          <span class="grf-tag">{{ v.no }}</span>
         </div>
         <figcaption>{{ v.cap }}</figcaption>
       </figure>
@@ -26,13 +48,46 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, reactive, ref, watch } from 'vue'
 import { useIsSlideActive } from '@slidev/client'
+
 const isActive = useIsSlideActive()
 
 const slots = [
-  { no: '视频 01', cap: '夜间真火场景 · 识别过程' },
-  { no: '视频 02', cap: '夜间真火场景 · 实机表现' },
+  { no: '视频 01', src: '/media/p35-v1.mp4', cap: '夜间真火场景 · 识别过程' },
+  { no: '视频 02', src: '/media/p35-v2.mp4', cap: '夜间真火场景 · 实机表现' },
 ]
+
+const videos = ref<Array<HTMLVideoElement | null>>([null, null])
+const muted = reactive([true, true])
+
+function playAll() {
+  videos.value.forEach((v) => { if (v) { v.muted = true; v.play().catch(() => {}) } })
+  muted[0] = true
+  muted[1] = true
+}
+
+function pauseAll() {
+  videos.value.forEach((v) => v && v.pause())
+}
+
+function togglePlay(i: number) {
+  const v = videos.value[i]
+  if (!v) return
+  if (v.paused) v.play().catch(() => {})
+  else v.pause()
+}
+
+function toggleSound(i: number) {
+  const v = videos.value[i]
+  if (!v) return
+  muted[i] = !muted[i]
+  v.muted = muted[i]
+  if (!v.muted) v.play().catch(() => {})
+}
+
+watch(isActive, (on) => { if (on) playAll(); else pauseAll() })
+onMounted(() => { if (isActive.value) playAll() })
 </script>
 
 <style scoped>
@@ -86,6 +141,7 @@ const slots = [
 }
 .grf-frame {
   position: relative;
+  overflow: hidden;
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
@@ -96,14 +152,39 @@ const slots = [
     radial-gradient(120% 90% at 50% 110%, rgba(255, 90, 31, 0.14), transparent 70%),
     #12171a;
 }
-.grf-play {
-  width: 54px;
-  height: 54px;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.6;
+.grf-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0b0f12;
 }
-.grf-play path { fill: var(--accent); stroke: none; }
+
+.grf-snd {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  width: 30px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(10, 14, 17, 0.72);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.grf-snd svg {
+  width: 18px;
+  height: 18px;
+  fill: #eef1f2;
+  stroke: #eef1f2;
+  stroke-width: 1.6;
+  fill-rule: nonzero;
+}
+.grf-snd svg .slash,
+.grf-snd svg .wave { fill: none; stroke: var(--accent); }
+.grf-snd.on { border-color: var(--accent); }
 .grf-tag {
   position: absolute;
   left: 12px;
