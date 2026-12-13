@@ -3,41 +3,25 @@
     <p class="gfl-kicker"><i aria-hidden="true" /><b>03</b><span>实地调研</span></p>
 
     <div class="gfl-body">
-      <section class="gfl-gallery" aria-label="实地调研影像">
-        <div class="gfl-stage">
-          <img
-            v-for="(g, i) in photos"
-            :key="g.src"
-            class="gfl-frame"
-            :class="{ on: i === idx, past: i < idx }"
-            :src="g.src"
-            :alt="g.cap"
-          />
-          <span class="gfl-tag">{{ photos[idx] ? photos[idx].cap : '' }}</span>
-        </div>
-
-      </section>
+      <div class="gfl-grid">
+        <figure
+          v-for="(g, i) in photos"
+          :key="g.src"
+          class="gfl-cell"
+          :class="{ on: i < shown }"
+          :style="{ '--i': i }"
+        >
+          <img :src="g.src" :alt="g.cap">
+        </figure>
+      </div>
 
       <ol class="gfl-steps">
-        <li v-for="(s, i) in steps" :key="s.no" :style="{ '--i': i }">
-          <em>{{ s.no }}</em>
-          <div>
-            <b>{{ s.name }}</b>
-            <p>{{ s.desc }}</p>
-          </div>
+        <li v-for="(s2, i) in steps" :key="s2.no" :style="{ '--i': i }">
+          <em>{{ s2.no }}</em>
+          <b>{{ s2.name }}</b>
+          <p>{{ s2.desc }}</p>
         </li>
       </ol>
-    </div>
-
-    <div class="gfl-wall" aria-hidden="true">
-      <img
-        v-for="(g, i) in photos"
-        :key="`w-${g.src}`"
-        class="gfl-thumb"
-        :class="{ on: i < idx }"
-        :src="g.src"
-        alt=""
-      />
     </div>
   </div>
 </template>
@@ -63,15 +47,18 @@ const photos = [
   { src: '/media/p9-12.jpg', cap: '车间 · 现场讨论' },
 ]
 
-const idx = ref(0)
+const shown = ref(0)
 let timer: number | undefined
 
 function tick() {
   if (!isActive.value) return
-  if (idx.value < photos.length - 1) idx.value += 1
+  if (shown.value < photos.length) shown.value += 1
 }
 
-onMounted(() => { timer = window.setInterval(tick, 2200) })
+onMounted(() => {
+  if (isActive.value) shown.value = 1
+  timer = window.setInterval(tick, 420)
+})
 onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
 
 const steps = [
@@ -116,114 +103,101 @@ const steps = [
 .gfl-body {
   flex: 1;
   min-height: 0;
-  display: grid;
-  grid-template-columns: 448px minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  gap: 36px;
-  padding: 20px 0 22px;
-}
-
-.gfl-gallery {
-  min-height: 0;
   display: flex;
   flex-direction: column;
+  gap: 14px;
+  padding: 16px 0 6px;
 }
 
-.gfl-stage {
+/* all twelve photos live on the wall */
+.gfl-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.gfl-cell {
   position: relative;
-  flex: 1 1 auto;
+  margin: 0;
+  min-width: 0;
   min-height: 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   background: #12181c;
-}
-.gfl-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #0e1418;
   opacity: 0;
-  transform: scale(1.06);
-  transition: opacity 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-  filter: saturate(0.98) contrast(1.02);
+  transform: scale(1.12);
+  transition: opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
-.gfl-frame.on { opacity: 1; transform: none; }
-.gfl-frame.past { opacity: 0; }
-
-.gfl-tag {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 3;
-  padding: 5px 9px;
-  font: 600 0.78rem/1 var(--font-mono);
-  letter-spacing: 0.1em;
-  color: var(--ink);
-  background: var(--accent);
+.gfl-cell.on {
+  opacity: 1;
+  transform: none;
 }
-
-/* the wall of thumbnails the finished frames shrink into */
-.gfl-wall {
-  flex: none;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-rows: 46px;
-  gap: 4px;
-  margin-top: 10px;
-}
-.gfl-thumb {
+.gfl-cell img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  opacity: 0.12;
-  filter: saturate(0.6) brightness(0.7);
-  transform: scale(0.86);
-  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 1.2, 0.4, 1), filter 0.5s ease;
+  filter: saturate(0.97) contrast(1.02);
 }
-.gfl-thumb.on {
-  opacity: 0.86;
-  transform: none;
-  filter: saturate(0.95) brightness(0.95);
+.gfl-cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  pointer-events: none;
 }
 
+/* three steps stay as a compact legend under the wall */
 .gfl-steps {
+  flex: none;
   margin: 0;
-  padding: 0;
+  padding: 12px 0 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 26px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  border-top: 1px solid var(--line);
 }
 .gfl-steps li {
   display: grid;
-  grid-template-columns: 46px minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 4px 10px;
   align-items: baseline;
-  padding: 16px 0 14px;
-  border-top: 1px solid var(--line);
 }
-.gfl-steps li:last-child { border-bottom: 1px solid var(--line); }
 .gfl-steps em {
-  font: 700 0.9rem/1 var(--font-mono);
+  font: 700 0.8rem/1 var(--font-mono);
   font-style: normal;
   letter-spacing: 0.1em;
   color: var(--accent);
 }
 .gfl-steps b {
-  display: block;
-  font: 700 1.15rem/1.2 var(--font-body);
+  font: 700 1.02rem/1.2 var(--font-body);
   color: var(--fg);
+  white-space: nowrap;
 }
 .gfl-steps p {
-  margin: 6px 0 0;
-  font: 500 0.82rem/1.45 var(--font-body);
+  grid-column: 2;
+  margin: 0;
+  max-width: none;
+  font: 500 0.78rem/1.35 var(--font-body);
   color: var(--fg-dim);
+  white-space: nowrap;
 }
 
+.gfl.is-active .gfl-steps li {
+  animation: gfl-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.12s + var(--i) * 0.1s);
+}
+@keyframes gfl-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gfl-cell { opacity: 1 !important; transform: none !important; }
+  .gfl-steps li { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
 .gfl.is-active .gfl-shot {
   animation: gfl-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
