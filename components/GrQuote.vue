@@ -7,8 +7,6 @@
     <div class="gq-hairline" aria-hidden="true" />
 
     <div class="gq-main">
-      <div class="gq-kicker">07 / 07 · 成果总结</div>
-
       <h1 class="gq-title">
         <span class="gq-line"><span class="gq-inner">足下生<em>智</em></span></span>
         <span class="gq-line"><span class="gq-inner">慧眼巡<em>安</em></span></span>
