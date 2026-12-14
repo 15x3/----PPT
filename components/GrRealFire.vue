@@ -5,38 +5,37 @@
       <p class="grf-note">夜间 · 真火 · 实景</p>
     </header>
 
-    <div class="grf-videos">
-      <figure v-for="(v, i) in slots" :key="v.no" class="grf-slot" :style="{ '--i': i }">
+    <div class="grf-stage">
+      <figure class="grf-slot">
         <div class="grf-frame">
           <video
-            :ref="(el) => (videos[i] = el as HTMLVideoElement | null)"
+            :ref="(el) => (videos[0] = el as HTMLVideoElement | null)"
             class="grf-video"
-            :src="v.src"
+            :src="slots[0].src"
             muted
             loop
             playsinline
             preload="metadata"
-            @click.stop="togglePlay(i)"
+            @click.stop="togglePlay(0)"
           />
           <button
             class="grf-snd"
-            :class="{ on: !muted[i] }"
+            :class="{ on: !muted[0] }"
             type="button"
-            :aria-label="muted[i] ? '开启声音' : '关闭声音'"
-            @click.stop="toggleSound(i)"
+            :aria-label="muted[0] ? '开启声音' : '关闭声音'"
+            @click.stop="toggleSound(0)"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 9h3.5L12 5v14L7.5 15H4z" />
-              <path v-if="muted[i]" class="slash" d="M16 9.5l5 5M21 9.5l-5 5" />
+              <path v-if="muted[0]" class="slash" d="M16 9.5l5 5M21 9.5l-5 5" />
               <template v-else>
                 <path class="wave" d="M15.5 8.5a5 5 0 010 7" />
                 <path class="wave" d="M18.5 6a9 9 0 010 12" />
               </template>
             </svg>
           </button>
-          <span class="grf-tag">{{ v.no }}</span>
+          <span class="grf-tag">{{ slots[0].no }}</span>
         </div>
-        <figcaption>{{ v.cap }}</figcaption>
       </figure>
     </div>
 
@@ -54,8 +53,7 @@ import { useIsSlideActive } from '@slidev/client'
 const isActive = useIsSlideActive()
 
 const slots = [
-  { no: '视频 01', src: '/media/p35-v1.mp4', cap: '夜间真火场景 · 识别过程' },
-  { no: '视频 02', src: '/media/p35-v2.mp4', cap: '夜间真火场景 · 实机表现' },
+  { no: '· 夜间真火测试 · 实机表现', src: '/media/p35-v2.mp4', cap: '夜间真火场景 · 实机表现' },
 ]
 
 const videos = ref<Array<HTMLVideoElement | null>>([null, null])
@@ -123,13 +121,15 @@ onMounted(() => { if (isActive.value) playAll() })
   white-space: nowrap;
 }
 
-.grf-videos {
+.grf-stage {
   flex: 1;
   min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  display: flex;
   padding: 12px 0;
+}
+.grf-stage .grf-slot {
+  flex: 1;
+  min-width: 0;
 }
 
 .grf-slot {
