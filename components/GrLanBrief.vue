@@ -19,7 +19,7 @@
         <text x="20" y="196" class="glb-ip">G0 · 192.168.100.1</text>
 
         <!-- router -> switch link -->
-        <path d="M150 150 H296" stroke="#ff5a1f" stroke-opacity="0.55" marker-end="url(#glb-arrow)" />
+        <path d="M150 150 H296" stroke="#ff5a1f" stroke-opacity="0.55" />
 
         <!-- switch -->
         <g transform="translate(300,128)">
@@ -36,7 +36,7 @@
         <text x="330" y="118" class="glb-ip">G5 · 192.168.100.2</text>
 
         <!-- switch -> splitter -->
-        <path d="M431 150 H476" stroke="#ff5a1f" stroke-opacity="0.55" marker-end="url(#glb-arrow)" />
+        <path d="M431 150 H476" stroke="#ff5a1f" stroke-opacity="0.55" />
 
         <!-- splitter -->
         <rect x="480" y="132" width="90" height="36" rx="4" fill="#171e22" stroke="#ff5a1f" stroke-opacity="0.6" />
@@ -48,7 +48,7 @@
         <text x="522" y="154" class="glb-dev">分光器</text>
 
         <!-- splitter -> ap -->
-        <path d="M570 150 H606" stroke="#ff5a1f" stroke-opacity="0.55" marker-end="url(#glb-arrow)" />
+        <path d="M570 150 H606" stroke="#ff5a1f" stroke-opacity="0.55" />
 
         <!-- AP -->
         <rect x="610" y="132" width="90" height="36" rx="4" fill="#171e22" stroke="#ff5a1f" stroke-opacity="0.6" />
@@ -60,7 +60,7 @@
         <text x="652" y="155" class="glb-dev">无线 AP</text>
 
         <!-- ap -> lan -->
-        <path d="M700 150 H744" stroke="#ff5a1f" stroke-opacity="0.55" stroke-dasharray="4 4" marker-end="url(#glb-arrow)" />
+        <path d="M700 150 H744" stroke="#ff5a1f" stroke-opacity="0.55" stroke-dasharray="4 4" />
 
         <!-- LAN -->
         <rect x="746" y="30" width="116" height="228" rx="8" fill="rgba(255,90,31,0.05)" stroke="#ff5a1f" stroke-opacity="0.5" stroke-dasharray="6 5" />
@@ -87,18 +87,31 @@
           <rect x="34" y="3" width="10" height="22" rx="2" fill="#1b2328" />
         </g>
 
-        <!-- data flow: dog -> AP -> switch -> router -->
+        <!-- data flow, two ways: dog/PC -> AP -> splitter -> switch -> router,
+             and the return path router -> switch -> splitter -> AP -> dog/PC -->
         <circle r="3.4" fill="#ffb394" opacity="0.95">
-          <animateMotion dur="4s" repeatCount="indefinite" begin="0s"
+          <animateMotion dur="4.4s" repeatCount="indefinite" begin="0s"
             path="M 792 148 L 744 150 L 150 150" />
         </circle>
         <circle r="3.4" fill="#ffb394" opacity="0.95">
-          <animateMotion dur="4s" repeatCount="indefinite" begin="1.3s"
+          <animateMotion dur="4.4s" repeatCount="indefinite" begin="1.1s"
             path="M 792 148 L 744 150 L 150 150" />
         </circle>
         <circle r="3.4" fill="#ffb394" opacity="0.95">
-          <animateMotion dur="4s" repeatCount="indefinite" begin="2.6s"
+          <animateMotion dur="4.4s" repeatCount="indefinite" begin="2.2s"
             path="M 792 148 L 744 150 L 150 150" />
+        </circle>
+        <circle r="3.4" fill="#ffb394" opacity="0.95">
+          <animateMotion dur="4.4s" repeatCount="indefinite" begin="0.55s"
+            path="M 150 150 L 744 150 L 792 148" />
+        </circle>
+        <circle r="3.4" fill="#ffb394" opacity="0.95">
+          <animateMotion dur="4.4s" repeatCount="indefinite" begin="1.65s"
+            path="M 150 150 L 744 150 L 792 148" />
+        </circle>
+        <circle r="3.4" fill="#ffb394" opacity="0.95">
+          <animateMotion dur="4.4s" repeatCount="indefinite" begin="2.75s"
+            path="M 150 150 L 744 150 L 792 148" />
         </circle>
 
         <!-- callout 1: router -->
