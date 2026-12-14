@@ -25,10 +25,10 @@ import { useIsSlideActive } from '@slidev/client'
 const isActive = useIsSlideActive()
 
 const crew = [
-  { no: '01', name: '主讲', role: '路演与机械狗算法', color: '#ff5a1f' },
-  { no: '02', name: '二号', role: '仿真与实机迁移', color: '#c8f135' },
-  { no: '03', name: '三号', role: '模型训练', color: '#637b8b' },
-  { no: '04', name: '四号', role: '数据看板', color: '#eef1f2' },
+  { no: '01', name: '项目经理', role: '路演 · 机械狗算法', color: '#ff5a1f' },
+  { no: '02', name: '强化学习训练工程师', role: '仿真与实机迁移', color: '#c8f135' },
+  { no: '03', name: '人工智能训练师', role: '模型训练与调优', color: '#637b8b' },
+  { no: '04', name: '系统集成项目管理工程师', role: '数据看板与集成', color: '#eef1f2' },
 ]
 </script>
 
@@ -101,11 +101,11 @@ const crew = [
   opacity: 0.7;
 }
 .gcc-name {
-  font: 700 2.6rem/1.05 var(--font-display);
+  font: 700 1.7rem/1.15 var(--font-display);
   letter-spacing: -0.02em;
 }
 .gcc-role {
-  font: 700 1.02rem/1.3 var(--font-body);
+  font: 700 0.92rem/1.3 var(--font-body);
   letter-spacing: 0.02em;
   opacity: 0.82;
 }
