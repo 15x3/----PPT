@@ -14,6 +14,54 @@
               <span class="gr-node-no">{{ n.no }}</span>
               <span class="gr-node-stage">{{ n.stage }}</span>
             </div>
+            <div class="gr-anim">
+              <!-- 01 build the folder tree -->
+              <svg v-if="i === 0" viewBox="0 0 160 110" aria-hidden="true">
+                <g class="ga-tree-root">
+                  <path class="ga-folder" d="M10 34 v-16 h16 l7 8 h30 v22 h-53 z" />
+                  <text class="ga-txt" x="10" y="52">dataset</text>
+                </g>
+                <path class="ga-conn" d="M63 42 h10 M73 14 v66" />
+                <g v-for="(c, k) in ['images', 'labels', 'train', 'val']" :key="c" class="ga-child" :style="{ '--k': k }">
+                  <path class="ga-folder sm" :d="`M74 ${8 + k * 22} v-9 h9 l4 5 h17 v13 h-30 z`" />
+                  <text class="ga-txt sm" :x="98" :y="12 + k * 22">{{ c }}</text>
+                </g>
+              </svg>
+
+              <!-- 02 draw a bounding box around the flame -->
+              <svg v-else-if="i === 1" viewBox="0 0 160 110" aria-hidden="true">
+                <path class="ga-flame" d="M80 22 c14 16 18 26 14 38 c-3 9 -10 15 -18 15 c-10 0 -17 -7 -18 -16 c-1 -12 6 -18 12 -28 c3 6 6 9 10 11 c-3 -11 0 -20 0 -20 z" />
+                <rect class="ga-box" x="46" y="12" width="68" height="78" pathLength="100" />
+                <g class="ga-chip">
+                  <rect x="46" y="2" width="52" height="15" />
+                  <text class="ga-txt sm" x="51" y="13">fire 0.93</text>
+                </g>
+              </svg>
+
+              <!-- 03 training loss going down -->
+              <svg v-else-if="i === 2" viewBox="0 0 160 110" aria-hidden="true">
+                <path class="ga-axis" d="M22 12 v80 h118" />
+                <path class="ga-curve" d="M30 22 c22 2 24 18 34 30 c12 14 26 22 62 26" pathLength="100" />
+                <circle class="ga-dot" r="3.2">
+                  <animateMotion dur="3.2s" repeatCount="indefinite"
+                    path="M30 22 c22 2 24 18 34 30 c12 14 26 22 62 26" />
+                </circle>
+                <text class="ga-txt sm" x="24" y="8">loss</text>
+              </svg>
+
+              <!-- 04 RDK board running detection -->
+              <svg v-else viewBox="0 0 160 110" aria-hidden="true">
+                <g class="ga-board">
+                  <rect x="26" y="16" width="108" height="78" rx="3" />
+                  <rect class="ga-chip-sq" x="62" y="34" width="36" height="36" rx="2" />
+                  <path class="ga-pins" d="M70 16 v-8 M80 16 v-8 M90 16 v-8 M70 94 v8 M80 94 v8 M90 94 v8 M26 40 h-9 M26 52 h-9 M26 64 h-9 M134 40 h9 M134 52 h9 M134 64 h9" />
+                </g>
+                <rect class="ga-scan-box" x="58" y="30" width="44" height="44" />
+                <line class="ga-scan" x1="40" y1="20" x2="40" y2="92" />
+                <text class="ga-txt sm" x="100" y="106">RDK</text>
+              </svg>
+            </div>
+
             <div class="gr-node-main">
               <div class="gr-node-name">
                 <svg class="gr-node-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -168,6 +216,138 @@ const isHot = (i: number) => i === props.active
   border-color: var(--accent);
   color: var(--accent);
   font-weight: 700;
+}
+
+
+/* ---------- per-stage mini animation ---------- */
+.gr-anim {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 4px;
+}
+.gr-anim svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ga-txt {
+  font: 600 11px/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  fill: var(--fg-dim);
+}
+.ga-txt.sm { font-size: 10px; }
+
+.ga-folder {
+  fill: none;
+  stroke: #6d7a84;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.ga-child .ga-folder { stroke: var(--accent); opacity: 0.85; }
+.ga-conn {
+  fill: none;
+  stroke: #313b43;
+  stroke-width: 1.2;
+}
+.ga-tree-root { opacity: 0.9; }
+
+.ga-child {
+  opacity: 0;
+  animation: ga-child-in 4.4s infinite;
+  animation-delay: calc(0.5s + var(--k) * 0.45s);
+}
+@keyframes ga-child-in {
+  0%, 8% { opacity: 0; transform: translateX(-5px); }
+  18%, 82% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+.ga-flame {
+  fill: rgba(255, 90, 31, 0.85);
+  filter: drop-shadow(0 0 10px rgba(255, 90, 31, 0.55));
+  animation: ga-flicker 1.3s ease-in-out infinite;
+}
+@keyframes ga-flicker {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04, 0.97); }
+}
+
+.ga-box {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: ga-draw 4.4s infinite;
+}
+@keyframes ga-draw {
+  0% { stroke-dashoffset: 100; }
+  30%, 88% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 100; }
+}
+.ga-chip rect { fill: var(--accent); }
+.ga-chip text { fill: #15171a; }
+.ga-chip { opacity: 0; animation: ga-chip-in 4.4s infinite; }
+@keyframes ga-chip-in {
+  0%, 34% { opacity: 0; }
+  42%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.ga-axis {
+  fill: none;
+  stroke: #3b464e;
+  stroke-width: 1.2;
+}
+.ga-curve {
+  fill: none;
+  stroke: #c8f135;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: ga-loss 3.2s infinite;
+}
+@keyframes ga-loss {
+  0% { stroke-dashoffset: 100; }
+  80%, 100% { stroke-dashoffset: 0; }
+}
+.ga-dot { fill: #c8f135; }
+
+.ga-board rect {
+  fill: none;
+  stroke: #56636c;
+  stroke-width: 1.4;
+}
+.ga-board .ga-chip-sq { fill: rgba(255, 90, 31, 0.14); stroke: var(--accent); }
+.ga-pins { fill: none; stroke: #4a565f; stroke-width: 1.4; }
+.ga-scan-box {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  opacity: 0;
+  animation: ga-hit 3s infinite;
+}
+@keyframes ga-hit {
+  0%, 45% { opacity: 0; }
+  55%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.ga-scan {
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  opacity: 0.75;
+  animation: ga-sweep 3s infinite;
+}
+@keyframes ga-sweep {
+  0% { transform: translateX(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateX(84px); opacity: 0; }
 }
 
 /* ---------- pipeline: 4 equal columns, node + slot stacked ---------- */
