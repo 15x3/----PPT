@@ -4,10 +4,6 @@
       <div class="gr-yh-main">
         <h2 class="gr-yolo-title"><span class="gr-task-no">任务五</span> · 数据标注与 YOLO 模型训练<span class="gr-task-dot">.</span></h2>
       </div>
-      <div class="gr-yh-note">
-        <span class="tag">TASK 05</span>
-        <span>标准目录 + 单一类别「火」，模型文件留存，待部署 RDK</span>
-      </div>
     </header>
 
     <div class="gr-pipe">
@@ -35,15 +31,6 @@
       </div>
     </div>
 
-    <div class="gr-src">
-      <span class="gr-src-k">DATA SOURCE / 数据来源</span>
-      <ol class="gr-src-flow">
-        <li class="bad">网上图片 · 来源不明</li>
-        <li>实地采集图片与视频</li>
-        <li>清理模糊与重复</li>
-        <li class="good">专用数据集</li>
-      </ol>
-    </div>
   </div>
 </template>
 
