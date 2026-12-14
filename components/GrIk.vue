@@ -4,45 +4,43 @@
       <div class="gr-ik-headl">
         <h2 class="gr-ik-title"><span class="gr-task-no">任务三</span> · IK值的编写<span class="gr-task-dot">.</span></h2>
       </div>
-      <p class="gr-ik-why"><b>非线性 · 多解</b>不走解析公式，用数值迭代</p>
     </header>
 
     <div class="gr-ik-body">
-      <!-- code + vector figure: the evidence -->
-      <section class="gr-ik-main" aria-label="IK 迭代求解代码与示意">
-        <div class="gr-col-cap">关键代码</div>
-        <div class="gr-ik-code">
-          <GrCode :code="lines" file="ik_solver.py" meta="TASK 03 · IK / CORE LOOP" />
+      <section class="gr-ik-left">
+        <div class="gr-ik-intro">
+          <div class="gr-col-cap">什么是 IK 值</div>
+          <p>IK（逆运动学）：已知足端要去的目标位置，反推每条腿的关节角。双连杆末端位置对关节角是非线性、又多解的关系，所以不套解析公式，用数值迭代一步步逼近。</p>
         </div>
 
+        <div class="gr-ik-code-wrap">
+          <div class="gr-col-cap">关键代码</div>
+          <div class="gr-ik-code">
+            <GrCode :code="lines" file="ik_solver.py" meta="TASK 03 · IK / CORE LOOP" />
+          </div>
+        </div>
+      </section>
+
+      <section class="gr-ik-right">
         <div class="gr-ik-note">
           <div class="gr-col-cap">代码原理</div>
           <ul>
             <li>最多 8 轮，每轮先更新正运动学，取当前足端位置</li>
             <li>目标点减足端，得到三维误差 e</li>
-            <li>求雅可比 J，按阻尼最小二乘解出增量 &Delta;q</li>
+            <li>求雅可比 J，按阻尼最小二乘解出增量 Δq</li>
             <li>增量叠回关节角，误差小于容差即提前结束</li>
           </ul>
         </div>
-      </section>
 
-      <!-- the three steps: the point of the page -->
-      <section class="gr-ik-steps" aria-label="三步迭代">
-        <div class="gr-col-cap">重要变量</div>
-        <article
-          v-for="(s, i) in steps"
-          :key="s.no"
-          class="gr-step"
-          :class="{ on: active >= i, cur: active === i }"
-        >
-          <div class="gr-step-top">
-            <span class="gr-step-no">{{ s.no }}</span>
-            <b class="gr-step-name">{{ s.cn }}</b>
-            <em class="gr-step-en">{{ s.en }}</em>
-          </div>
-          <div class="gr-step-tex" v-html="tex(s.m)" />
-          <p class="gr-step-v">{{ s.v }}</p>
-        </article>
+        <div class="gr-ik-vars">
+          <div class="gr-col-cap">关键变量</div>
+          <ul>
+            <li v-for="(s, i) in steps" :key="s.no" :class="{ on: active >= i, cur: active === i }">
+              <b>{{ s.sym }}</b>
+              <span>{{ s.v }}</span>
+            </li>
+          </ul>
+        </div>
       </section>
     </div>
   </div>
@@ -50,12 +48,9 @@
 
 <script setup lang="ts">
 import { useIsSlideActive } from '@slidev/client'
-import katex from 'katex'
 
 defineProps({ active: { type: Number, default: 0 } })
 const isActive = useIsSlideActive()
-
-const tex = (s: string) => katex.renderToString(s, { throwOnError: false, displayMode: false })
 
 const lines = [
   { code: 'for _ in range(8):', note: '' },
@@ -66,27 +61,9 @@ const lines = [
 ]
 
 const steps = [
-  {
-    no: '01',
-    cn: '误差 e',
-    en: 'ERROR',
-    m: 'e = p^{*} - p_{\\mathrm{site}}',
-    v: '目标点减当前足端，得到三维误差',
-  },
-  {
-    no: '02',
-    cn: '雅可比 J',
-    en: 'JACOBIAN',
-    m: 'J = \\partial p_{\\mathrm{site}} / \\partial q',
-    v: '足端位置对关节角的偏导',
-  },
-  {
-    no: '03',
-    cn: '增量 Δq',
-    en: 'DELTA',
-    m: '\\Delta q = J^{\\top}(JJ^{\\top}+\\varepsilon I)^{-1} e',
-    v: '阻尼最小二乘，反推关节弧度',
-  },
+  { no: '01', sym: 'e', cn: '误差 e', v: '目标点 − 当前足端的三维误差' },
+  { no: '02', sym: 'J', cn: '雅可比 J', v: '足端位置对关节角的偏导' },
+  { no: '03', sym: 'Δq', cn: '增量 Δq', v: '阻尼最小二乘算出的关节增量' },
 ]
 </script>
 
@@ -145,6 +122,23 @@ const steps = [
   gap: 18px;
   padding-top: 10px;
 }
+
+.gr-ik-left,
+.gr-ik-right {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gr-ik-intro { flex: none; }
+.gr-ik-intro p {
+  margin: 0;
+  max-width: none;
+  font: 500 0.86rem/1.65 var(--font-body);
+  color: var(--fg);
+}
+.gr-ik-code-wrap { flex: 1 1 auto; min-height: 0; }
 
 /* ---------- left: code + figure ---------- */
 .gr-ik-main {
@@ -323,13 +317,44 @@ const steps = [
 .gr-fig-dq.lit .gr-fig-dq-t { fill: var(--accent); }
 
 /* ---------- right: three steps + result ---------- */
-.gr-ik-steps {
+.gr-ik-vars {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.gr-ik-vars ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  min-width: 0;
-  min-height: 0;
 }
+.gr-ik-vars li {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--line);
+  background: #171e22;
+  opacity: 0.6;
+  transition: opacity 0.22s ease, border-color 0.22s ease;
+}
+.gr-ik-vars li.on { opacity: 0.86; }
+.gr-ik[data-step='2'] .gr-ik-vars li { opacity: 1; }
+.gr-ik-vars li.cur { opacity: 1; border-left-color: var(--accent); }
+.gr-ik-vars b {
+  flex: none;
+  min-width: 34px;
+  font: 700 1rem/1 var(--font-mono);
+  color: var(--accent);
+}
+.gr-ik-vars span {
+  font: 500 0.82rem/1.4 var(--font-body);
+  color: var(--fg-dim);
+}
+.gr-ik-vars li.cur span { color: var(--fg); }
 .gr-step {
   flex: 1 1 0;
   min-height: 0;

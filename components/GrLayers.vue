@@ -143,7 +143,7 @@ const slabs = [
 const layers = [
   { cn: '仿真训练', desc: 'URDF：建立机器狗的模型；MuJoCo：搭建仿真场景；IK：解出关节角；PPO：训练步态' },
   { cn: '多模态边缘感知', desc: '采集：现场拍图；标注：整理成数据集；YOLO：训练识别模型；RDK：部署运行' },
-  { cn: '数据汇聚', desc: '局域网：连接各端；分光器：镜像流量；交换机：汇聚数据；看板：统一呈现' },
+  { cn: '数据汇聚', desc: '局域网：连接各端；交换机：汇聚数据；看板：统一呈现' },
 ]
 
 // Labels sit in a callout column on the right of the stack, so a 7-character
