@@ -15,7 +15,17 @@
       </section>
 
       <figure class="gr-ik-photo">
-        <img src="/media/p23-dog.png" alt="机器狗实机">
+        <video
+          ref="videoEl"
+          class="gr-ik-video"
+          src="/media/p22-dog.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          @click="togglePlay"
+        />
         <figcaption>机器狗前腿目标位姿</figcaption>
       </figure>
     </div>
@@ -23,6 +33,7 @@
 </template>
 
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useIsSlideActive } from '@slidev/client'
 
 defineProps({ active: { type: Number, default: 0 } })
@@ -125,13 +136,14 @@ const isActive = useIsSlideActive()
   background: radial-gradient(closest-side, rgba(255, 90, 31, 0.24), rgba(255, 90, 31, 0.05) 60%, transparent 80%);
   pointer-events: none;
 }
-.gr-ik-photo img {
+.gr-ik-video {
   position: relative;
   display: block;
   width: 100%;
   max-height: 100%;
   object-fit: contain;
-  filter: brightness(1.5) contrast(1.05) saturate(1.05) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+  background: transparent;
+  cursor: pointer;
 }
 .gr-ik-photo figcaption {
   position: relative;
