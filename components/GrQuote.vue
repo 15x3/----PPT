@@ -6,6 +6,7 @@
     <!-- P1 hairline: 12px band + 1px rule, 56px in from the top -->
     <div class="gq-hairline" aria-hidden="true" />
 
+
     <div class="gq-main">
       <h1 class="gq-title">
         <span class="gq-line"><span class="gq-inner">足下生<em>智</em></span></span>

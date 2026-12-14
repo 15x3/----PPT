@@ -49,6 +49,7 @@ PAGES = [
     "43-inno.md",
     "44-future.md",
     "45-quote.md",
+    "46-crew.md",
 ]
 
 HEAD = """---

@@ -2,41 +2,13 @@
   <div class="gr-algo" :class="{ 'is-active': isActive }" :data-active="active">
     <header class="ga-head">
       <h2 class="ga-title"><span class="gr-task-no">任务四</span> · PPO 奖励塑形<span class="gr-task-dot">.</span></h2>
-      <div class="ga-head-note">五项系数 · 统一乘 <b>dt</b></div>
     </header>
 
     <div class="ga-main">
-      <section class="ga-terms" aria-label="五项奖励塑形">
-        <div class="ga-terms-head">
-          <span class="ga-terms-head-l"><b>五项奖励</b><em>REWARD TERMS</em></span>
-          <span class="ga-total" v-html="render(totalTex)" />
-        </div>
-
-        <ul class="ga-list">
-          <li
-            v-for="(t, i) in terms"
-            :key="t.en"
-            class="ga-term"
-            :class="{ cur: active === i, done: active > i }"
-            :style="{ '--i': i }"
-          >
-            <span class="ga-no">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span class="ga-tex" v-html="render(t.tex)" />
-            <span class="ga-label">
-              <b>{{ t.cn }}</b>
-              <em>{{ t.en }}</em>
-            </span>
-          </li>
-        </ul>
-
-        <div class="ga-note">
-        </div>
-      </section>
-
       <section class="ga-code" aria-label="奖励函数代码">
         <div class="ga-code-bar">
           <i /><i /><i />
-          <span class="ga-file">reward_shaping.py</span>
+          <span class="ga-file">关键代码</span>
           <span class="ga-meta">PPO / TASK 04</span>
         </div>
 
@@ -58,6 +30,28 @@
           <span>RETURN r * dt</span>
         </div>
       </section>
+      <section class="ga-terms" aria-label="五项奖励塑形">
+        <div class="ga-terms-head">
+          <b>奖励与惩罚目标</b>
+        </div>
+
+        <ul class="ga-list">
+          <li
+            v-for="(t, i) in terms"
+            :key="t.en"
+            class="ga-term"
+            :class="{ cur: active === i, done: active > i }"
+            :style="{ '--i': i }"
+          >
+            <span class="ga-no">{{ String(i + 1).padStart(2, '0') }}</span>
+            <span class="ga-label">
+              <b>{{ t.cn }}</b>
+            </span>
+          </li>
+        </ul>
+
+      </section>
+
     </div>
 
     <div class="ga-status">
@@ -73,23 +67,17 @@
 </template>
 
 <script setup lang="ts">
-import katex from 'katex'
 import { useIsSlideActive } from '@slidev/client'
 
 defineProps({ active: { type: Number, default: 0 } })
 const isActive = useIsSlideActive()
 
-const render = (tex: string) =>
-  katex.renderToString(tex, { throwOnError: false, displayMode: false })
-
-const totalTex = 'R=\\left(\\sum_i w_i\\,f_i(s,a)\\right)\\cdot\\Delta t'
-
 const terms = [
-  { cn: '前进奖励', en: 'FORWARD', tex: '+1.5\\ \\mathrm{clip}(v_x,\\,-0.5,\\,1.0)' },
-  { cn: '直立姿态', en: 'UPRIGHT', tex: '+0.8\\,u' },
-  { cn: '速度偏移', en: 'VELOCITY', tex: '-0.35\\,|v-T|' },
-  { cn: '能量惩罚', en: 'ENERGY', tex: '-0.12\\,e' },
-  { cn: '动作幅度', en: 'ACTION', tex: '-0.025\\,|a|^2' },
+  { cn: '前进奖励' },
+  { cn: '直立姿态' },
+  { cn: '速度偏移' },
+  { cn: '能量惩罚' },
+  { cn: '动作幅度' },
 ]
 
 const code = [
@@ -160,7 +148,7 @@ const code = [
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 1.12fr 0.98fr;
+  grid-template-columns: 0.98fr 1.12fr;
   gap: 24px;
 }
 
@@ -179,21 +167,10 @@ const code = [
   padding-bottom: 6px;
   border-bottom: 1px solid var(--line);
 }
-.ga-terms-head-l {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  white-space: nowrap;
-}
-.ga-terms-head-l b {
-  font: 600 0.78rem/1 var(--font-body);
-  color: #cfd6da;
-}
-.ga-terms-head-l em {
-  font: 700 0.65rem/1 var(--font-mono);
-  font-style: normal;
-  letter-spacing: 0.12em;
-  color: var(--fg-dim);
+.ga-terms-head b {
+  font: 700 0.9rem/1 var(--font-body);
+  letter-spacing: 0.04em;
+  color: var(--accent);
 }
 .ga-total {
   flex: none;
@@ -210,9 +187,10 @@ const code = [
 }
 .ga-term {
   box-sizing: border-box;
-  height: 52px;
+  margin: 0;
+  height: 56px;
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) 116px;
+  grid-template-columns: 34px minmax(0, 1fr);
   align-items: center;
   gap: 10px;
   padding: 0 8px 0 6px;
@@ -231,35 +209,25 @@ const code = [
   color: #636f77;
 }
 .ga-term.cur .ga-no { color: var(--accent); }
-.ga-tex {
+.ga-coef {
   min-width: 0;
-  overflow: hidden;
-  font-size: 0.72rem;
-  line-height: 1;
+  font: 700 1.06rem/1 var(--font-mono);
+  letter-spacing: 0.02em;
   color: #cfd6da;
   white-space: nowrap;
+  text-align: right;
 }
-.ga-term.cur .ga-tex { color: var(--fg); }
+.ga-term.cur .ga-coef { color: var(--accent); }
 .ga-label {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-  text-align: right;
+  align-items: center;
   line-height: 1;
 }
 .ga-label b {
-  font: 600 0.82rem/1.2 var(--font-body);
+  font: 600 1rem/1.2 var(--font-body);
   color: var(--fg);
   white-space: nowrap;
 }
-.ga-label em {
-  font: 600 0.65rem/1.1 var(--font-mono);
-  font-style: normal;
-  letter-spacing: 0.1em;
-  color: #78848c;
-}
-.ga-term.cur .ga-label em { color: rgba(255, 90, 31, 0.85); }
 
 .ga-note {
   flex: 1;
@@ -304,6 +272,7 @@ const code = [
 .ga-code-bar i:first-child { background: var(--accent); }
 .ga-file {
   margin-left: 4px;
+  font-size: 0.78rem;
   color: var(--fg);
   text-transform: uppercase;
 }
