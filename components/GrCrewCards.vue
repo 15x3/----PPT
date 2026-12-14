@@ -25,7 +25,7 @@ import { useIsSlideActive } from '@slidev/client'
 const isActive = useIsSlideActive()
 
 const crew = [
-  { no: '01', name: '项目经理', role: '路演 · 机械狗算法', color: '#ff5a1f' },
+  { no: '01', name: '项目经理/机械狗算法工程师', role: '路演与统筹', color: '#ff5a1f' },
   { no: '02', name: '强化学习训练工程师', role: '仿真与实机迁移', color: '#c8f135' },
   { no: '03', name: '人工智能训练师', role: '模型训练与调优', color: '#637b8b' },
   { no: '04', name: '系统集成项目管理工程师', role: '数据看板与集成', color: '#eef1f2' },
