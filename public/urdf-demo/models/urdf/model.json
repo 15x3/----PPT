@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "id": "urdf",
+  "title": "PuppyPi（URDF 模型）",
+  "units": "m",
+  "up": "z",
+  "forward": [1, 0, 0],
+  "source": {
+    "kind": "urdf",
+    "file": "分段技能准备/1.编写URDF模型-王世博/puppypi_description/urdf/puppy (标准) .xacro",
+    "root": "base_footprint"
+  },
+  "root": {
+    "name": "base_footprint",
+    "joint": null,
+    "meshes": [],
+    "children": [
+      {
+        "name": "base_link",
+        "joint": {
+          "name": "base_joint",
+          "pos": [0, 0, 0.11],
+          "quat": [1, 0, 0, 0],
+          "type": "fixed"
+        },
+        "meshes": [],
+        "children": [
+          {
+            "name": "base_dummy",
+            "joint": {
+              "name": "dummy_joint",
+              "pos": [0, 0, 0],
+              "quat": [0.707388269167, 0, 0, 0.706825181105],
+              "type": "fixed"
+            },
+            "meshes": [
+              {
+                "file": "meshes/base_link.STL",
+                "pos": [0, 0, 0],
+                "quat": [1, 0, 0, 0],
+                "scale": 1,
+                "rgba": [0, 0, 0, 1]
+              }
+            ],
+            "children": [
+              {
+                "name": "lb_link1",
+                "joint": {
+                  "name": "lb_joint1",
+                  "pos": [0.0420105649539, 0.0778693100524, 0.0159880060021],
+                  "quat": [0.930140884191, -0.367202853417, 0, 0],
+                  "type": "revolute",
+                  "axis": [1, 0, 0],
+                  "range": [-2, 2]
+                },
+                "meshes": [
+                  {
+                    "file": "meshes/lb_link1.STL",
+                    "pos": [0, 0, 0],
+                    "quat": [1, 0, 0, 0],
+                    "scale": 1,
+                    "rgba": [0, 0, 0, 1]
+                  }
+                ],
+                "children": [
+                  {
+                    "name": "lb_link2",
+                    "joint": {
+                      "name": "lb_joint2",
+                      "pos": [0.012049890279, 0.0525235728371, -0.0528774652007],
+                      "quat": [1, 0, 0, 0],
+                      "type": "revolute",
+                      "axis": [1, 0, 0],
+                      "range": [-2, 2]
+                    },
+                    "meshes": [
+                      {
+                        "file": "meshes/lb_link2.STL",
+                        "pos": [0, 0, 0],
+                        "quat": [1, 0, 0, 0],
+                        "scale": 1,
+                        "rgba": [0, 0, 0, 1]
+                      }
+                    ],
+                    "children": [
+                      {
+                        "name": "lb_link3",
+                        "joint": {
+                          "name": "lb_joint3",
+                          "pos": [0, -0.053, -0.053],
+                          "quat": [0.924909059857, 0.380188415123, 0, 0],
+                          "type": "fixed"
+                        },
+                        "meshes": [],
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "rb_link1",
+                "joint": {
+                  "name": "rb_joint1",
+                  "pos": [-0.0420105649535, 0.0778693100524, 0.0159880060092],
+                  "quat": [0.930140884191, -0.367202853417, 0, 0],
+                  "type": "revolute",
+                  "axis": [1, 0, 0],
+                  "range": [-2, 2]
+                },
+                "meshes": [
+                  {
+                    "file": "meshes/rb_link1.STL",
+                    "pos": [0, 0, 0],
+                    "quat": [1, 0, 0, 0],
+                    "scale": 1,
+                    "rgba": [0, 0, 0, 1]
+                  }
+                ],
+                "children": [
+                  {
+                    "name": "rb_link2",
+                    "joint": {
+                      "name": "rb_joint2",
+                      "pos": [-0.018549890279, 0.0525235728371, -0.0528774652007],
+                      "quat": [1, 0, 0, 0],
+                      "type": "revolute",
+                      "axis": [1, 0, 0],
+                      "range": [-2, 2]
+                    },
+                    "meshes": [
+                      {
+                        "file": "meshes/rb_link2.STL",
+                        "pos": [0, 0, 0],
+                        "quat": [1, 0, 0, 0],
+                        "scale": 1,
+                        "rgba": [0, 0, 0, 1]
+                      }
+                    ],
+                    "children": [
+                      {
+                        "name": "rb_link3",
+                        "joint": {
+                          "name": "rb_joint3",
+                          "pos": [0, -0.053, -0.053],
+                          "quat": [0.924909059857, 0.380188415123, 0, 0],
+                          "type": "fixed"
+                        },
+                        "meshes": [],
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "rf_link1",
+                "joint": {
+                  "name": "rf_joint1",
+                  "pos": [-0.0420105469986, -0.0778692767711, 0.0106512951143],
+                  "quat": [0.930140884191, -0.367202853417, 0, 0],
+                  "type": "revolute",
+                  "axis": [1, 0, 0],
+                  "range": [-2, 2]
+                },
+                "meshes": [
+                  {
+                    "file": "meshes/rf_link1.STL",
+                    "pos": [0, 0, 0],
+                    "quat": [1, 0, 0, 0],
+                    "scale": 1,
+                    "rgba": [0, 0, 0, 1]
+                  }
+                ],
+                "children": [
+                  {
+                    "name": "rf_link2",
+                    "joint": {
+                      "name": "rf_joint2",
+                      "pos": [-0.018549890279, 0.0525235728371, -0.0528774652007],
+                      "quat": [1, 0, 0, 0],
+                      "type": "revolute",
+                      "axis": [1, 0, 0],
+                      "range": [-2, 2]
+                    },
+                    "meshes": [
+                      {
+                        "file": "meshes/rf_link2.STL",
+                        "pos": [0, 0, 0],
+                        "quat": [1, 0, 0, 0],
+                        "scale": 1,
+                        "rgba": [0, 0, 0, 1]
+                      }
+                    ],
+                    "children": [
+                      {
+                        "name": "rf_link3",
+                        "joint": {
+                          "name": "rf_joint3",
+                          "pos": [0, -0.053, -0.053],
+                          "quat": [0.924909059857, 0.380188415123, 0, 0],
+                          "type": "fixed"
+                        },
+                        "meshes": [],
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "lf_link1",
+                "joint": {
+                  "name": "lf_joint1",
+                  "pos": [0.0420105469982, -0.0778692767711, 0.0106512951073],
+                  "quat": [0.930140884191, -0.367202853417, 0, 0],
+                  "type": "revolute",
+                  "axis": [1, 0, 0],
+                  "range": [-2, 2]
+                },
+                "meshes": [
+                  {
+                    "file": "meshes/lf_link1.STL",
+                    "pos": [0, 0, 0],
+                    "quat": [1, 0, 0, 0],
+                    "scale": 1,
+                    "rgba": [0, 0, 0, 1]
+                  }
+                ],
+                "children": [
+                  {
+                    "name": "lf_link2",
+                    "joint": {
+                      "name": "lf_joint2",
+                      "pos": [0.012049890279, 0.0525235728371, -0.0528774652007],
+                      "quat": [1, 0, 0, 0],
+                      "type": "revolute",
+                      "axis": [1, 0, 0],
+                      "range": [-2, 2]
+                    },
+                    "meshes": [
+                      {
+                        "file": "meshes/lf_link2.STL",
+                        "pos": [0, 0, 0],
+                        "quat": [1, 0, 0, 0],
+                        "scale": 1,
+                        "rgba": [0, 0, 0, 1]
+                      }
+                    ],
+                    "children": [
+                      {
+                        "name": "lf_link3",
+                        "joint": {
+                          "name": "lf_joint3",
+                          "pos": [0, -0.053, -0.053],
+                          "quat": [0.924909059857, 0.380188415123, 0, 0],
+                          "type": "fixed"
+                        },
+                        "meshes": [],
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "camera_link",
+                "joint": {
+                  "name": "camera_joint",
+                  "pos": [0, -0.100686660929, 0.0171095433593],
+                  "quat": [0.999853338572, 0.0171260429235, 0, 0],
+                  "type": "fixed"
+                },
+                "meshes": [
+                  {
+                    "file": "meshes/camera_link.STL",
+                    "pos": [0, 0, 0],
+                    "quat": [1, 0, 0, 0],
+                    "scale": 1,
+                    "rgba": [0, 0, 0, 1]
+                  }
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "lidar_frame",
+            "joint": {
+              "name": "lidar_Joint",
+              "pos": [-0.012242, -0.00008533, 0.092501],
+              "quat": [1, 0, 0, 0],
+              "type": "fixed"
+            },
+            "meshes": [
+              {
+                "file": "meshes/lidar_Link.STL",
+                "pos": [0, 0, 0],
+                "quat": [1, 0, 0, 0],
+                "scale": 1,
+                "rgba": [0, 0, 0, 1]
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "legs": [
+    {
+      "name": "lb",
+      "hip": "lb_joint1",
+      "knee": "lb_joint2",
+      "foot": [0, -0.053, -0.053]
+    },
+    {
+      "name": "rb",
+      "hip": "rb_joint1",
+      "knee": "rb_joint2",
+      "foot": [0, -0.053, -0.053]
+    },
+    {
+      "name": "rf",
+      "hip": "rf_joint1",
+      "knee": "rf_joint2",
+      "foot": [0, -0.053, -0.053]
+    },
+    {
+      "name": "lf",
+      "hip": "lf_joint1",
+      "knee": "lf_joint2",
+      "foot": [0, -0.053, -0.053]
+    }
+  ]
+}
