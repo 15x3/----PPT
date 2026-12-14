@@ -8,7 +8,7 @@
       <section class="ga-code" aria-label="奖励函数代码">
         <div class="ga-code-bar">
           <i /><i /><i />
-          <span class="ga-file">reward_shaping.py</span>
+          <span class="ga-file">关键代码</span>
           <span class="ga-meta">PPO / TASK 04</span>
         </div>
 
@@ -44,10 +44,8 @@
             :style="{ '--i': i }"
           >
             <span class="ga-no">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span class="ga-coef">{{ t.w }}</span>
             <span class="ga-label">
               <b>{{ t.cn }}</b>
-              <em>{{ t.en }}</em>
             </span>
           </li>
         </ul>
@@ -75,11 +73,11 @@ defineProps({ active: { type: Number, default: 0 } })
 const isActive = useIsSlideActive()
 
 const terms = [
-  { cn: '前进奖励', en: 'FORWARD', w: '+1.5' },
-  { cn: '直立姿态', en: 'UPRIGHT', w: '+0.8' },
-  { cn: '速度偏移', en: 'VELOCITY', w: '−0.35' },
-  { cn: '能量惩罚', en: 'ENERGY', w: '−0.12' },
-  { cn: '动作幅度', en: 'ACTION', w: '−0.025' },
+  { cn: '前进奖励' },
+  { cn: '直立姿态' },
+  { cn: '速度偏移' },
+  { cn: '能量惩罚' },
+  { cn: '动作幅度' },
 ]
 
 const code = [
@@ -192,7 +190,7 @@ const code = [
   margin: 0;
   height: 56px;
   display: grid;
-  grid-template-columns: 26px 150px minmax(0, 1fr);
+  grid-template-columns: 34px minmax(0, 1fr);
   align-items: center;
   gap: 10px;
   padding: 0 8px 0 6px;
@@ -222,24 +220,14 @@ const code = [
 .ga-term.cur .ga-coef { color: var(--accent); }
 .ga-label {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-  text-align: right;
+  align-items: center;
   line-height: 1;
 }
 .ga-label b {
-  font: 600 0.82rem/1.2 var(--font-body);
+  font: 600 1rem/1.2 var(--font-body);
   color: var(--fg);
   white-space: nowrap;
 }
-.ga-label em {
-  font: 600 0.65rem/1.1 var(--font-mono);
-  font-style: normal;
-  letter-spacing: 0.1em;
-  color: #78848c;
-}
-.ga-term.cur .ga-label em { color: rgba(255, 90, 31, 0.85); }
 
 .ga-note {
   flex: 1;
@@ -284,6 +272,7 @@ const code = [
 .ga-code-bar i:first-child { background: var(--accent); }
 .ga-file {
   margin-left: 4px;
+  font-size: 0.78rem;
   color: var(--fg);
   text-transform: uppercase;
 }
