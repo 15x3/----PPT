@@ -6,16 +6,6 @@
     <!-- P1 hairline: 12px band + 1px rule, 56px in from the top -->
     <div class="gq-hairline" aria-hidden="true" />
 
-    <div class="gq-tags" aria-label="参赛选手">
-      <span
-        v-for="(m, i) in crew"
-        :key="m.no"
-        class="gq-tag"
-        :style="{ '--c': m.color, '--i': i }"
-      >
-        <em>{{ m.no }}</em>{{ m.name }}
-      </span>
-    </div>
 
     <div class="gq-main">
       <h1 class="gq-title">
@@ -45,14 +35,6 @@
 import { useIsSlideActive } from '@slidev/client'
 
 const isActive = useIsSlideActive()
-
-// one accent per contestant, same palette as the gantt page
-const crew = [
-  { no: '01', name: '主讲', color: '#ff5a1f' },
-  { no: '02', name: '二号', color: '#c8f135' },
-  { no: '03', name: '三号', color: '#637b8b' },
-  { no: '04', name: '四号', color: '#eef1f2' },
-]
 </script>
 
 <style scoped>
@@ -86,49 +68,6 @@ const crew = [
   background:
     linear-gradient(90deg, rgba(7, 9, 10, 0.96) 0%, rgba(7, 9, 10, 0.9) 30%, rgba(7, 9, 10, 0.45) 58%, rgba(7, 9, 10, 0.1) 100%),
     linear-gradient(180deg, rgba(7, 9, 10, 0.72) 0%, rgba(7, 9, 10, 0) 28%, rgba(7, 9, 10, 0.16) 62%, rgba(7, 9, 10, 0.86) 100%);
-}
-
-/* ---------- contestant stickers (always on top) ---------- */
-.gq-tags {
-  position: absolute;
-  top: 30px;
-  right: 40px;
-  z-index: 6;
-  display: grid;
-  grid-template-columns: repeat(2, auto);
-  gap: 10px 12px;
-  pointer-events: none;
-}
-.gq-tag {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  padding: 7px 12px 6px;
-  background: var(--c);
-  color: #15171a;
-  border: 2px solid #0b0f12;
-  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55);
-  font: 700 0.86rem/1 var(--font-body);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  transform: rotate(-1.6deg);
-}
-.gq-tag:nth-child(2) { transform: rotate(1.4deg); }
-.gq-tag:nth-child(3) { transform: rotate(1.2deg); }
-.gq-tag:nth-child(4) { transform: rotate(-1.2deg); }
-.gq-tag em {
-  font: 700 0.78rem/1 var(--font-mono);
-  font-style: normal;
-  letter-spacing: 0.08em;
-  opacity: 0.72;
-}
-.gq-page.is-active .gq-tag {
-  animation: gq-tag-in 0.42s cubic-bezier(0.2, 1.1, 0.4, 1) both;
-  animation-delay: calc(0.5s + var(--i) * 0.09s);
-}
-@keyframes gq-tag-in {
-  from { opacity: 0; transform: translateY(-10px) rotate(-1.6deg) scale(0.92); }
-  to { opacity: 1; }
 }
 
 /* ---------- top hairline ---------- */
