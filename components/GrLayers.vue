@@ -141,9 +141,9 @@ const slabs = [
 ]
 
 const layers = [
-  { cn: '仿真训练', desc: 'URDF 建模 → MuJoCo 场景 → IK 解出关节角 → PPO 训练步态，训练好的策略再下发实机' },
-  { cn: '多模态边缘感知', desc: '实地采图 → 标注成数据集 → 训练 YOLO → 量化部署到 RDK 与狗端摄像头，边端实时识别' },
-  { cn: '数据汇聚', desc: 'RDK、机器狗、操作端组局域网 → 分光器镜像流量 → 交换机汇聚 → 看板统一呈现' },
+  { cn: '仿真训练', desc: 'URDF：建立机器狗的模型；MuJoCo：搭建仿真场景；IK：解出关节角；PPO：训练步态' },
+  { cn: '多模态边缘感知', desc: '采集：现场拍图；标注：整理成数据集；YOLO：训练识别模型；RDK：部署运行' },
+  { cn: '数据汇聚', desc: '局域网：连接各端；分光器：镜像流量；交换机：汇聚数据；看板：统一呈现' },
 ]
 
 // Labels sit in a callout column on the right of the stack, so a 7-character
