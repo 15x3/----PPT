@@ -12,36 +12,12 @@
           <div class="gr-col-cap">什么是 IK 值</div>
           <p>IK（逆运动学）：已知足端要去的目标位置，反推每条腿的关节角。双连杆末端位置对关节角是非线性、又多解的关系，所以不套解析公式，用数值迭代一步步逼近。</p>
         </div>
-
-        <div class="gr-ik-code-wrap">
-          <div class="gr-col-cap">关键代码</div>
-          <div class="gr-ik-code">
-            <GrCode :code="lines" file="ik_solver.py" meta="TASK 03 · IK / CORE LOOP" />
-          </div>
-        </div>
       </section>
 
-      <section class="gr-ik-right">
-        <div class="gr-ik-note">
-          <div class="gr-col-cap">代码原理</div>
-          <ul>
-            <li>最多 8 轮，每轮先更新正运动学，取当前足端位置</li>
-            <li>目标点减足端，得到三维误差 e</li>
-            <li>求雅可比 J，按阻尼最小二乘解出增量 Δq</li>
-            <li>增量叠回关节角，误差小于容差即提前结束</li>
-          </ul>
-        </div>
-
-        <div class="gr-ik-vars">
-          <div class="gr-col-cap">关键变量</div>
-          <ul>
-            <li v-for="(s, i) in steps" :key="s.no" :class="{ on: active >= i, cur: active === i }">
-              <b>{{ s.sym }}</b>
-              <span>{{ s.v }}</span>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <figure class="gr-ik-photo">
+        <img src="/media/p23-dog.png" alt="机器狗实机">
+        <figcaption>机器狗前腿目标位姿</figcaption>
+      </figure>
     </div>
   </div>
 </template>
@@ -52,19 +28,6 @@ import { useIsSlideActive } from '@slidev/client'
 defineProps({ active: { type: Number, default: 0 } })
 const isActive = useIsSlideActive()
 
-const lines = [
-  { code: 'for _ in range(8):', note: '' },
-  { code: 'mujoco.mj_forward(m, d)', note: '' },
-  { code: "err = target - d.site_xpos[leg['site']]", note: '' },
-  { code: "jac = mujoco.mj_jacSite(m, d, jac, None, leg['site'])", note: '' },
-  { code: 'delta = j.T @ solve(j @ j.T + eye(3) * 1e-6, err)', note: '' },
-]
-
-const steps = [
-  { no: '01', sym: 'e', cn: '误差 e', v: '目标点 − 当前足端的三维误差' },
-  { no: '02', sym: 'J', cn: '雅可比 J', v: '足端位置对关节角的偏导' },
-  { no: '03', sym: 'Δq', cn: '增量 Δq', v: '阻尼最小二乘算出的关节增量' },
-]
 </script>
 
 <style scoped>
@@ -118,27 +81,65 @@ const steps = [
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
   gap: 18px;
   padding-top: 10px;
 }
 
-.gr-ik-left,
-.gr-ik-right {
+.gr-ik-left {
   min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 14px;
 }
 .gr-ik-intro { flex: none; }
 .gr-ik-intro p {
   margin: 0;
   max-width: none;
-  font: 500 0.86rem/1.65 var(--font-body);
+  font: 500 1.14rem/1.8 var(--font-body);
   color: var(--fg);
 }
 .gr-ik-code-wrap { flex: 1 1 auto; min-height: 0; }
+
+/* ---------- right: robot photo ---------- */
+.gr-ik-photo {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.gr-ik-photo::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 92%;
+  height: 82%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 90, 31, 0.24), rgba(255, 90, 31, 0.05) 60%, transparent 80%);
+  pointer-events: none;
+}
+.gr-ik-photo img {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: brightness(1.5) contrast(1.05) saturate(1.05) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+}
+.gr-ik-photo figcaption {
+  position: relative;
+  margin-top: 8px;
+  font: 500 0.78rem/1.3 var(--font-body);
+  color: var(--fg-dim);
+  text-align: center;
+}
 
 /* ---------- left: code + figure ---------- */
 .gr-ik-main {

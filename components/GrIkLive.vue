@@ -6,10 +6,24 @@
     </header>
 
     <div class="gil-body">
-      <figure class="gil-photo">
-        <img src="/media/p23-dog.png" alt="机器狗实机">
-        <figcaption>机器狗前腿目标位姿</figcaption>
-      </figure>
+      <section class="gil-left">
+        <div class="gil-block">
+          <div class="gil-cap">关键代码</div>
+          <div class="gil-code">
+            <GrCode :code="lines" file="ik_solver.py" meta="TASK 03 · IK / CORE LOOP" />
+          </div>
+        </div>
+
+        <div class="gil-block">
+          <div class="gil-cap">代码原理</div>
+          <ul class="gil-plist">
+            <li>最多 8 轮，每轮先更新正运动学，取当前足端位置</li>
+            <li>目标点减足端，得到三维误差 e</li>
+            <li>求雅可比 J，按阻尼最小二乘解出增量 Δq</li>
+            <li>增量叠回关节角，误差小于容差即提前结束</li>
+          </ul>
+        </div>
+      </section>
 
       <section class="gil-live">
         <div class="gil-cap">IK值的动态原理</div>
@@ -81,6 +95,14 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useIsSlideActive } from '@slidev/client'
 
 const isActive = useIsSlideActive()
+
+const lines = [
+  { code: 'for _ in range(8):', note: '' },
+  { code: 'mujoco.mj_forward(m, d)', note: '' },
+  { code: "err = target - d.site_xpos[leg['site']]", note: '' },
+  { code: "jac = mujoco.mj_jacSite(m, d, jac, None, leg['site'])", note: '' },
+  { code: 'delta = j.T @ solve(j @ j.T + eye(3) * 1e-6, err)', note: '' },
+]
 
 const L1 = 105
 const L2 = 105
@@ -223,46 +245,60 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
   gap: 22px;
   padding-top: 10px;
 }
 
-/* ---------- photo ---------- */
-.gil-photo {
-  position: relative;
-  margin: 0;
+/* ---------- left column: key code + principle ---------- */
+.gil-left {
+  min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
+  gap: 14px;
 }
-.gil-photo::before {
+.gil-block { min-width: 0; }
+.gil-block:last-child { flex: 1 1 auto; min-height: 0; }
+
+.gil-code :deep(.gr-ide-bar) {
+  padding: 6px 12px;
+  font-size: 0.65rem;
+}
+.gil-code :deep(.gr-ide-body) {
+  padding: 10px 12px;
+  font-size: 0.66rem;
+  line-height: 1.75;
+}
+.gil-code :deep(.gr-code-line) {
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 8px;
+}
+.gil-code :deep(.gr-code-note) { display: none; }
+
+.gil-plist {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.gil-plist li {
+  position: relative;
+  margin: 0;
+  padding-left: 14px;
+  font: 500 0.8rem/1.45 var(--font-body);
+  color: var(--fg-dim);
+}
+.gil-plist li::before {
   content: '';
   position: absolute;
-  left: 50%;
-  top: 48%;
-  width: 92%;
-  height: 82%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(255, 90, 31, 0.24), rgba(255, 90, 31, 0.05) 60%, transparent 80%);
-  pointer-events: none;
-}
-.gil-photo img {
-  position: relative;
-  display: block;
-  width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  filter: brightness(1.5) contrast(1.05) saturate(1.05) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
-}
-.gil-photo figcaption {
-  position: relative;
-  margin-top: 8px;
-  font: 500 0.78rem/1.3 var(--font-body);
-  color: var(--fg-dim);
-  text-align: center;
+  left: 0;
+  top: 0.58em;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
 }
 
 /* ---------- live demo ---------- */
