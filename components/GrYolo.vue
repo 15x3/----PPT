@@ -80,7 +80,7 @@
                 </svg>
                 {{ n.name }}
               </div>
-              <div class="gr-node-desc">{{ n.desc }}</div>
+              <div v-if="n.desc" class="gr-node-desc">{{ n.desc }}</div>
             </div>
           </div>
           <div v-if="i < nodes.length - 1" class="gr-arrow" :class="{ on: i < active || (active === 2 && i === 2) }" aria-hidden="true">
@@ -117,12 +117,12 @@ const nodes = [
   },
   {
     no: '04', stage: 'TRAIN', name: 'YOLO 训练', end: false,
-    desc: '轻量化 YOLO 迭代训练，自动提取火情特征，平衡识别精度与推理速度',
+    desc: '',
     icon: ['M4 19V5', 'M4 19h16', 'M7 15l4-5 3 3 5-7'],
   },
   {
     no: '05', stage: 'DEPLOY', name: '部署 RDK', end: true,
-    desc: '最优模型迁移、优化并部署至机器狗 RDK 开发板，实现端侧实时检测',
+    desc: '',
     icon: ['M7 7h10v10H7z', 'M10 10h4v4h-4z', 'M12 3v4', 'M12 17v4', 'M3 12h4', 'M17 12h4', 'M3 12h4'],
   },
 ]
