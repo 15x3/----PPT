@@ -101,17 +101,17 @@ const isActive = useIsSlideActive()
 
 const nodes = [
   {
-    no: '01', stage: 'COLLECT', name: '采集', end: false,
+    no: '01', stage: 'COLLECT', name: '数据采集', end: false,
     desc: '',
     icon: ['M3 7h6l2 2h10v10H3z'],
   },
   {
-    no: '02', stage: 'CLEAN', name: '清洗', end: false,
+    no: '02', stage: 'CLEAN', name: '数据清洗', end: false,
     desc: '',
     icon: ['M4 5h16l-6 7v6l-4 2v-8z'],
   },
   {
-    no: '03', stage: 'LABEL', name: '标注', end: false,
+    no: '03', stage: 'LABEL', name: '数据标注', end: false,
     desc: '',
     icon: ['M4 4h16v16H4z', 'M4 9h16', 'M11 4v5'],
   },
