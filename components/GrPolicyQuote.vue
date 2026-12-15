@@ -3,7 +3,7 @@
     <div v-if="bg" class="gr-pq-bg" :style="{ backgroundImage: `url(${bgUrl})` }" aria-hidden="true" />
     <div v-if="bg" class="gr-pq-veil" aria-hidden="true" />
 
-    <p class="gr-pq-kicker"><i aria-hidden="true" /><b>05</b><span>政策指引</span></p>
+    <p class="gr-pq-kicker"><i aria-hidden="true" /><b>01</b><span>政策指引</span></p>
 
     <div class="gr-pq-grid">
       <article

@@ -1,6 +1,6 @@
 <template>
   <div class="gfs" :class="{ 'is-active': isActive }">
-    <p class="gfl-kicker"><i aria-hidden="true" /><b>03</b><span>实地调研</span></p>
+    <p class="gfl-kicker"><i aria-hidden="true" /><b>03</b><span>火灾调研</span></p>
 
     <div class="gfs-grid">
       <section

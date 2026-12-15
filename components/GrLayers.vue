@@ -1,7 +1,7 @@
 <template>
   <div class="gr-layers" :class="{ 'is-active': isActive }" :data-active="active" :data-cur="cur">
     <header class="gr-layers-head">
-      <h1 class="gr-layer-title"><em>01</em>技术架构</h1>
+      <h1 class="gr-layer-title"><em>03</em>技术架构</h1>
     </header>
 
     <div class="gr-layers-stage">

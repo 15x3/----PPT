@@ -5,7 +5,7 @@
         <div class="gr-gantt-head-l">
           <div class="gr-eyebrow">WORKFLOW / REAL SCHEDULE</div>
           <h1 class="gr-gantt-title">
-            十一项任务<span>·</span><em>四人接力</em>
+            <em>06</em>十一项工作任务<span>.</span>
           </h1>
         </div>
       </header>
@@ -171,9 +171,11 @@ const laneRows = lanes.map(l => ({ ...l, tasks: placed.filter(t => t.laneId === 
 }
 
 .gr-gantt-title em {
+  margin-right: 14px;
+  font: 700 1.05rem/1 var(--font-mono);
   font-style: normal;
-  font-size: 1.15rem;
-  color: #b9c1c6;
+  letter-spacing: 0.12em;
+  color: var(--accent);
 }
 
 /* ---------- total chain ---------- */

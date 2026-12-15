@@ -3,7 +3,7 @@
     <div v-if="bg" class="gpn-bg" :style="{ backgroundImage: `url(${bgUrl})` }" aria-hidden="true" />
     <div v-if="bg" class="gpn-veil" aria-hidden="true" />
 
-    <h1 class="gpn-title"><i aria-hidden="true" /><em>04</em><span>痛点分析</span></h1>
+    <h1 class="gpn-title"><i aria-hidden="true" /><em>01</em><span>痛点分析</span></h1>
 
     <div class="gpn-grid">
       <article v-for="p in pains" :key="p.key" class="gpn-col">

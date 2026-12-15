@@ -1,7 +1,7 @@
 <template>
   <div class="gfe" :class="{ 'is-active': isActive }" :data-active="active">
     <header class="gfe-head">
-      <h2 class="gfe-title"><em>02</em>系统运行流程</h2>
+      <h2 class="gfe-title"><em>04</em>系统运行流程</h2>
       <p class="gfe-sub">从巡检到看板，一次完整的工作循环</p>
     </header>
 
