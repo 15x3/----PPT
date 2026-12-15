@@ -191,3 +191,7 @@ src: ./pages/45-quote.md
 ---
 src: ./pages/46-crew.md
 ---
+
+---
+src: ./pages/99-skills-gantt.md
+---
