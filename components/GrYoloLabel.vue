@@ -63,7 +63,7 @@ const steps = [
   { short: '分数据', detail: '两边各建 train 与 val，图片分好' },
   { short: '标注', detail: '打开标注软件，逐张框选火焰、烟雾' },
   { short: '训练', detail: '标注完成，开始训练' },
-  { short: '部署', detail: '训练完成，模型放入 JXG / fire-detect' },
+  { short: '部署 RDK', detail: '放进 JXG / fire-detect → 迁移上 RDK 开发板' },
 ]
 
 const step = ref(0)
