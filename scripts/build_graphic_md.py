@@ -23,7 +23,6 @@ PAGES = [
     "act3.md",
     "02-layers.md",
     "15-edge.md",
-    "act4.md",
     "19-stages.md",
     "20-gantt.md",
     "act5.md",

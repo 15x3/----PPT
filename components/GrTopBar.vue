@@ -26,10 +26,10 @@ defineProps({
 const chapters = [
   { no: '01', name: '项目背景', from: 1, to: 10 },
   { no: '02', name: '痛点分析', from: 11, to: 11 },
-  { no: '03', name: '项目设计', from: 12, to: 19 },
-  { no: '04', name: '核心技能', from: 20, to: 38 },
-  { no: '05', name: '成果总结', from: 39, to: 42 },
-  { no: '06', name: '创新与展望', from: 43, to: 45 },
+  { no: '03', name: '项目设计', from: 12, to: 18 },
+  { no: '04', name: '核心技能', from: 19, to: 37 },
+  { no: '05', name: '成果总结', from: 38, to: 41 },
+  { no: '06', name: '创新与展望', from: 42, to: 44 },
 ]
 
 const { $page } = useSlideContext()

@@ -81,10 +81,6 @@ src: ./pages/15-edge.md
 ---
 
 ---
-src: ./pages/act4.md
----
-
----
 src: ./pages/19-stages.md
 ---
 
