@@ -53,6 +53,10 @@ src: ./pages/07d-visit.md
 ---
 
 ---
+src: ./pages/07e-firestats.md
+---
+
+---
 src: ./pages/09-pains.md
 ---
 

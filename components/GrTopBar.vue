@@ -24,12 +24,12 @@ defineProps({
 
 // 六幕结构，参照参考稿：开场与背景 / 架构与流程 / 基础与建模 / 算法与感知 / 实机与演练 / 成果与展望
 const chapters = [
-  { no: '01', name: '开场与背景', from: 1, to: 12 },
-  { no: '02', name: '架构与流程', from: 13, to: 18 },
-  { no: '03', name: '基础与建模', from: 19, to: 24 },
-  { no: '04', name: '算法与感知', from: 25, to: 32 },
-  { no: '05', name: '实机与演练', from: 33, to: 35 },
-  { no: '06', name: '成果与展望', from: 36, to: 43 },
+  { no: '01', name: '开场与背景', from: 1, to: 13 },
+  { no: '02', name: '架构与流程', from: 14, to: 19 },
+  { no: '03', name: '基础与建模', from: 20, to: 25 },
+  { no: '04', name: '算法与感知', from: 26, to: 33 },
+  { no: '05', name: '实机与演练', from: 34, to: 36 },
+  { no: '06', name: '成果与展望', from: 37, to: 44 },
 ]
 
 const { $page } = useSlideContext()
