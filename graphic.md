@@ -195,11 +195,3 @@ src: ./pages/44-future.md
 ---
 src: ./pages/45-quote.md
 ---
-
----
-src: ./pages/46-crew.md
----
-
----
-src: ./pages/99-skills-gantt.md
----
