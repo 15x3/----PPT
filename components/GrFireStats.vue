@@ -32,7 +32,6 @@
 
     <footer class="gfs-foot">
       <span>数据来源：国家消防救援局全国火灾情况通报</span>
-      <span>2023 年为通报口径：87,954 起 · 4,569 人 · 7,923 人 · 1,246 亿元</span>
     </footer>
   </div>
 </template>
