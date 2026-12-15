@@ -26,20 +26,13 @@
             v-for="(p, i) in photos"
             :key="p.src"
             class="gyc-cell"
-            :class="{
-              on: shown > i,
-              bad: badSet.includes(i) && step >= 8,
-            }"
+            :class="{ on: shown > i }"
             :style="{ '--i': i }"
           >
             <img :src="p.src" :alt="p.cap" />
-            <span class="gyc-x" aria-hidden="true" />
           </figure>
 
-          <div class="gyc-cell gyc-sum" :class="{ on: step >= 7 }">
-            <b>清洗完成</b>
-            <em>剩余样本进入 dataset</em>
-          </div>
+
         </div>
         <div class="gyc-cap">
           <span>采集原始素材</span>
@@ -63,8 +56,9 @@ const photos = [
   { src: '/media/p28-3.jpg', cap: '模型调试' },
   { src: '/media/p28-4.jpg', cap: '现场采集' },
   { src: '/media/p28-5.jpg', cap: '实机联调' },
+  { src: '/media/p28-6.jpg', cap: '数据核验' },
 ]
-const badSet = [3]
+const badSet: number[] = []
 
 const step = ref(0)
 const shown = ref(0)
@@ -73,7 +67,7 @@ let timer: number | undefined
 function tick() {
   if (!isActive.value) return
   step.value += 1
-  shown.value = Math.min(5, step.value)
+  shown.value = Math.min(6, step.value)
   if (step.value >= 12) {
     step.value = 0
     shown.value = 0

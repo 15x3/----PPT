@@ -3,24 +3,6 @@
     <p class="gyl-kicker"><i aria-hidden="true" /><b>02</b><span>数据标注与 YOLO 模型训练</span></p>
 
     <div class="gyl-body">
-      <section class="gyl-left">
-        <p class="gyl-lead">
-          按目标检测规范框选火焰、烟雾并分类，生成 YOLO 格式标签文件，搭建项目专属火灾检测数据集。
-        </p>
-
-        <ol class="gyl-steps">
-          <li
-            v-for="(s, i) in steps"
-            :key="s.short"
-            :class="{ on: step === i, done: step > i }"
-            :style="{ '--i': i }"
-          >
-            <span class="gyl-no">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span>{{ s.detail }}</span>
-          </li>
-        </ol>
-      </section>
-
       <section class="gyl-right" aria-label="工作流程示意">
         <div class="gyl-flow">
           <i class="gyl-rail" aria-hidden="true" />
@@ -38,6 +20,32 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <section class="gyd" aria-label="模型部署到 RDK 与机器狗">
+        <div class="gyd-head">
+          <b>部署到 RDK · 狗端实时运行</b>
+          <em>DEPLOY / REAL-TIME</em>
+        </div>
+
+        <div class="gyd-board">
+          <svg viewBox="0 0 220 110" aria-hidden="true">
+            <rect class="b" x="18" y="16" width="184" height="78" rx="4" />
+            <rect class="c" x="82" y="38" width="56" height="36" rx="3" />
+            <path class="p" d="M92 16 v-9 M110 16 v-9 M128 16 v-9 M92 94 v9 M110 94 v9 M128 94 v9 M18 40 h-9 M18 56 h-9 M18 72 h-9 M202 40 h9 M202 56 h9 M202 72 h9" />
+            <circle class="led" cx="46" cy="40" r="4" />
+          </svg>
+          <span class="gyd-pt">best.pt → RDK</span>
+        </div>
+
+        <div class="gyd-link" aria-hidden="true"><i /></div>
+
+        <figure class="gyd-dog">
+          <img src="/media/p23-dog.png" alt="机器狗端侧实时检测" />
+          <span class="gyd-box" aria-hidden="true" />
+          <span class="gyd-scan" aria-hidden="true" />
+          <em>fire 0.94 · 实时</em>
+        </figure>
       </section>
     </div>
   </div>
@@ -105,56 +113,11 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
-  gap: 30px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 22px;
   padding-top: 16px;
 }
 
-.gyl-left {
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.gyl-lead {
-  margin: 0;
-  max-width: none;
-  font: 500 0.86rem/1.6 var(--font-body);
-  color: var(--fg-dim);
-}
-.gyl-steps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.gyl-steps li {
-  margin: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 7px 10px;
-  border-left: 2px solid transparent;
-  font: 500 0.8rem/1.4 var(--font-body);
-  color: var(--fg-dim);
-  opacity: 0.62;
-  transition: opacity 0.25s ease, border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
-}
-.gyl-steps li.done { opacity: 0.85; }
-.gyl-steps li.on {
-  opacity: 1;
-  border-left-color: var(--accent);
-  background: linear-gradient(90deg, rgba(255, 90, 31, 0.14), transparent 70%);
-  color: var(--fg);
-}
-.gyl-no {
-  flex: none;
-  font: 700 0.78rem/1 var(--font-mono);
-  color: var(--accent);
-}
 
 .gyl-right {
   min-width: 0;
@@ -240,4 +203,159 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
   text-overflow: ellipsis;
 }
 .gyl-node.on .gyl-node-body em { color: var(--fg); }
+</style>
+
+<style scoped>
+/* ---------- deployment scene ---------- */
+.gyd {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px 16px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #101518;
+}
+.gyd-head {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.gyd-head b {
+  font: 700 0.86rem/1.2 var(--font-display);
+  color: var(--fg);
+}
+.gyd-head em {
+  font: 600 0.65rem/1 var(--font-mono);
+  font-style: normal;
+  letter-spacing: 0.14em;
+  color: var(--fg-dim);
+}
+
+.gyd-board {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 6px;
+}
+.gyd-board svg { width: 46%; height: auto; overflow: visible; }
+.gyd-board .b { fill: none; stroke: #55626b; stroke-width: 1.4; }
+.gyd-board .c { fill: rgba(255, 90, 31, 0.14); stroke: var(--accent); stroke-width: 1.4; }
+.gyd-board .p { fill: none; stroke: #3d484f; stroke-width: 1.2; }
+.gyd-board .led {
+  fill: var(--accent);
+  animation: gyd-led 1.4s ease-in-out infinite;
+}
+@keyframes gyd-led {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.gyd-pt {
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translateX(-50%);
+  font: 600 0.72rem/1 var(--font-mono);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.gyd-link {
+  flex: none;
+  height: 26px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+.gyd-link::before {
+  content: '';
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255, 90, 31, 0.5), rgba(255, 90, 31, 0.1));
+}
+.gyd-link i {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px 3px rgba(255, 90, 31, 0.6);
+  animation: gyd-flow 1.8s linear infinite;
+}
+@keyframes gyd-flow {
+  from { transform: translateY(0); opacity: 0.2; }
+  30%, 70% { opacity: 1; }
+  to { transform: translateY(26px); opacity: 0.2; }
+}
+
+.gyd-dog {
+  position: relative;
+  margin: 0;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.gyd-dog img {
+  max-width: 86%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: brightness(1.15) contrast(1.05);
+}
+.gyd-box {
+  position: absolute;
+  left: 34%;
+  top: 20%;
+  width: 30%;
+  height: 54%;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+  animation: gyd-hit 3s ease-in-out infinite;
+}
+@keyframes gyd-hit {
+  0%, 38% { opacity: 0; }
+  48%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.gyd-scan {
+  position: absolute;
+  left: 28%;
+  top: 16%;
+  width: 2px;
+  height: 66%;
+  background: linear-gradient(180deg, transparent, #ffb394, transparent);
+  opacity: 0.85;
+  animation: gyd-sweep 3s ease-in-out infinite;
+}
+@keyframes gyd-sweep {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(64px); }
+  100% { transform: translateX(0); }
+}
+.gyd-dog em {
+  position: absolute;
+  left: 36%;
+  top: 16%;
+  font: 600 0.78rem/1 var(--font-mono);
+  font-style: normal;
+  color: var(--accent);
+  white-space: nowrap;
+  opacity: 0;
+  animation: gyd-hit 3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gyd-board .led, .gyd-link i, .gyd-box, .gyd-scan, .gyd-dog em { animation: none !important; }
+  .gyd-box, .gyd-dog em { opacity: 1; }
+}
 </style>
