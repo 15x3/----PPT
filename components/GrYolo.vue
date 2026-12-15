@@ -2,7 +2,7 @@
   <div class="gr-yolo" :class="{ 'is-active': isActive }" :data-active="active">
     <header class="gr-yh">
       <div class="gr-yh-main">
-        <h2 class="gr-yolo-title"><span class="gr-task-no">任务五</span> · 数据标注与 YOLO 模型训练<span class="gr-task-dot">.</span></h2>
+        <h2 class="gr-yolo-title"><span class="gr-task-no">任务五</span> · 人工智能视觉模型训练<span class="gr-task-dot">.</span></h2>
       </div>
     </header>
 
