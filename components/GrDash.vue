@@ -3,15 +3,11 @@
     <header class="d-head">
       <h2 class="d-title"><span class="gr-task-no">任务六</span> · 强化学习训练<span class="gr-task-dot">.</span></h2>
       <div class="d-meta">
-        <span>重算画面 8 路 · 175,000 步权重</span>
         <span>训练曲线 · 最近 20 个已完成回合滑动平均</span>
       </div>
     </header>
 
     <div class="d-body">
-      <figure class="d-left">
-        <img src="/media/p30-sim.png" alt="PuppyPi PPO 重算画面 8 路">
-      </figure>
 
       <div class="d-charts">
         <figure
@@ -116,8 +112,7 @@ const charts = [
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 356px minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
   padding-top: 10px;
 }
 

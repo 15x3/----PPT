@@ -35,6 +35,11 @@
             <img :src="p.src" :alt="p.cap" />
             <span class="gyc-x" aria-hidden="true" />
           </figure>
+
+          <div class="gyc-cell gyc-sum" :class="{ on: step >= 7 }">
+            <b>清洗完成</b>
+            <em>剩余样本进入 dataset</em>
+          </div>
         </div>
         <div class="gyc-cap">
           <span>采集原始素材</span>
@@ -53,16 +58,13 @@ import { useIsSlideActive } from '@slidev/client'
 const isActive = useIsSlideActive()
 
 const photos = [
-  { src: '/media/p9-6.jpg', cap: '厂区走访' },
-  { src: '/media/p9-7.jpg', cap: '仓库通道' },
-  { src: '/media/p9-8.jpg', cap: '货架堆放' },
-  { src: '/media/p9-9.jpg', cap: '后整车间' },
-  { src: '/media/p9-10.jpg', cap: '车间设备' },
-  { src: '/media/p9-11.jpg', cap: '车间人员' },
-  { src: '/media/p9-12.jpg', cap: '现场讨论' },
-  { src: '/media/p9-5.jpg', cap: '实验室' },
+  { src: '/media/p28-1.jpg', cap: '训练过程' },
+  { src: '/media/p28-2.jpg', cap: '标注与采集' },
+  { src: '/media/p28-3.jpg', cap: '模型调试' },
+  { src: '/media/p28-4.jpg', cap: '现场采集' },
+  { src: '/media/p28-5.jpg', cap: '实机联调' },
 ]
-const badSet = [2, 5]
+const badSet = [3]
 
 const step = ref(0)
 const shown = ref(0)
@@ -71,8 +73,8 @@ let timer: number | undefined
 function tick() {
   if (!isActive.value) return
   step.value += 1
-  shown.value = Math.min(8, step.value)
-  if (step.value >= 13) {
+  shown.value = Math.min(5, step.value)
+  if (step.value >= 12) {
     step.value = 0
     shown.value = 0
   }
@@ -188,7 +190,7 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
@@ -208,6 +210,26 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
 .gyc-cell.bad {
   filter: grayscale(0.9) brightness(0.55);
 }
+.gyc-sum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  background: rgba(255, 90, 31, 0.08);
+  border-color: rgba(255, 90, 31, 0.35);
+}
+.gyc-sum b {
+  font: 700 0.94rem/1.2 var(--font-display);
+  color: var(--accent);
+}
+.gyc-sum em {
+  font: 500 0.78rem/1.3 var(--font-body);
+  font-style: normal;
+  color: var(--fg-dim);
+}
+
 .gyc-cell img {
   display: block;
   width: 100%;

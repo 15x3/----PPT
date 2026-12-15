@@ -11,57 +11,31 @@
         <ol class="gyl-steps">
           <li
             v-for="(s, i) in steps"
-            :key="s"
+            :key="s.short"
             :class="{ on: step === i, done: step > i }"
             :style="{ '--i': i }"
           >
             <span class="gyl-no">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span>{{ s }}</span>
+            <span>{{ s.detail }}</span>
           </li>
         </ol>
       </section>
 
-      <section class="gyl-right" aria-label="标注与训练流程示意">
-        <div class="gyl-tree">
-          <div class="gyl-tree-h">dataset</div>
-          <div class="gyl-row" :class="{ on: step >= 1 }"><i class="dir" />images</div>
-          <div class="gyl-row sub" :class="{ on: step >= 2 }"><i class="dir" />train <em>训练图片</em></div>
-          <div class="gyl-row sub" :class="{ on: step >= 2 }"><i class="dir" />val <em>测试图片</em></div>
-          <div class="gyl-row" :class="{ on: step >= 1 }"><i class="dir" />labels</div>
-          <div class="gyl-row sub" :class="{ on: step >= 3 }"><i class="dir" />train <em>txt 标签</em></div>
-          <div class="gyl-row sub" :class="{ on: step >= 3 }"><i class="dir" />val <em>txt 标签</em></div>
-        </div>
-
-        <div class="gyl-screen">
-          <div v-if="step <= 1" class="gyl-file">
-            <i class="file" />fire_01.jpg
-            <i class="file" />fire_02.jpg
-            <i class="file" />fire_03.jpg
-          </div>
-
-          <div v-else-if="step <= 3" class="gyl-anno">
-            <svg viewBox="0 0 240 130" aria-hidden="true">
-              <rect class="ph" x="8" y="8" width="224" height="114" />
-              <path class="flame" d="M120 26 c22 24 30 40 24 58 c-4 13 -15 22 -27 22 c-15 0 -26 -11 -27 -25 c-1 -18 9 -27 18 -42 c4 9 9 13 15 16 c-5 -16 -3 -29 -3 -29 z" />
-              <rect class="box" x="76" y="16" width="90" height="96" pathLength="100" />
-              <text x="82" y="12">fire 0.93</text>
-            </svg>
-            <span class="gyl-tag">框选火焰 / 烟雾 → 生成 labels</span>
-          </div>
-
-          <div v-else-if="step === 4" class="gyl-train">
-            <div class="gyl-bar"><i /></div>
-            <div class="gyl-train-meta">
-              <b>training</b>
-              <span>epoch <em>60 / 100</em></span>
-              <span>loss <em>0.043</em></span>
+      <section class="gyl-right" aria-label="工作流程示意">
+        <div class="gyl-flow">
+          <i class="gyl-rail" aria-hidden="true" />
+          <i class="gyl-pulse" :style="{ top: `${(step + 0.5) * (100 / steps.length)}%` }" aria-hidden="true" />
+          <div
+            v-for="(s, i) in steps"
+            :key="s.short"
+            class="gyl-node"
+            :class="{ on: step === i, done: step > i }"
+          >
+            <span class="gyl-node-no">{{ String(i + 1).padStart(2, '0') }}</span>
+            <div class="gyl-node-body">
+              <b>{{ s.short }}</b>
+              <em>{{ s.detail }}</em>
             </div>
-          </div>
-
-          <div v-else class="gyl-deploy">
-            <div class="gyl-path">JXG / fire-detect</div>
-            <div class="gyl-model"><i class="file" />best.pt</div>
-            <span class="gyl-ok">模型训练完成</span>
           </div>
         </div>
       </section>
@@ -76,12 +50,12 @@ import { useIsSlideActive } from '@slidev/client'
 const isActive = useIsSlideActive()
 
 const steps = [
-  '打开文件夹，找到火焰图片',
-  '新建 dataset，建 images 与 labels',
-  '两边各建 train 与 val，图片分好',
-  '打开标注软件，逐张框选火焰、烟雾',
-  '标注完成，开始训练',
-  '训练完成，模型放入 JXG / fire-detect',
+  { short: '找图', detail: '打开文件夹，找到火焰图片' },
+  { short: '建目录', detail: '新建 dataset，建 images 与 labels' },
+  { short: '分数据', detail: '两边各建 train 与 val，图片分好' },
+  { short: '标注', detail: '打开标注软件，逐张框选火焰、烟雾' },
+  { short: '训练', detail: '标注完成，开始训练' },
+  { short: '部署', detail: '训练完成，模型放入 JXG / fire-detect' },
 ]
 
 const step = ref(0)
@@ -187,161 +161,83 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-.gyl-tree {
-  flex: none;
-  padding: 12px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #141a1e;
-}
-.gyl-tree-h {
-  font: 700 0.8rem/1 var(--font-mono);
-  letter-spacing: 0.04em;
-  color: var(--fg);
-  margin-bottom: 6px;
-}
-.gyl-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 3px 0;
-  font: 500 0.78rem/1.3 var(--font-mono);
-  color: var(--fg-dim);
-  opacity: 0.35;
-  transition: opacity 0.3s ease, color 0.3s ease;
-}
-.gyl-row.on { opacity: 1; color: var(--fg); }
-.gyl-row.sub { padding-left: 18px; }
-.gyl-row em {
-  font-style: normal;
-  font-size: 0.78rem;
-  color: var(--fg-dim);
-}
-.gyl-row i.dir {
-  width: 12px;
-  height: 9px;
-  background: var(--accent);
-  opacity: 0.75;
-  flex: none;
-}
-
-.gyl-screen {
-  flex: 1;
-  min-height: 0;
-  position: relative;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: #101518;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  padding: 14px 18px;
 }
 
-.gyl-file {
+/* ---------- animated workflow ---------- */
+.gyl-flow {
+  position: relative;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font: 500 0.8rem/1.3 var(--font-mono);
-  color: var(--fg);
-}
-.gyl-file i.file, .gyl-model i.file {
-  display: inline-block;
-  width: 10px;
-  height: 12px;
-  margin-right: 8px;
-  background: currentColor;
-  clip-path: polygon(0 0, 70% 0, 100% 30%, 100% 100%, 0 100%);
-  flex: none;
-}
-
-.gyl-anno {
-  height: 100%;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-.gyl-anno svg { width: 62%; max-height: 78%; }
-.gyl-anno .ph { fill: #0c1114; stroke: rgba(255, 255, 255, 0.1); stroke-width: 1; }
-.gyl-anno .flame { fill: rgba(255, 90, 31, 0.82); }
-.gyl-anno .box {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: gyl-draw 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
-}
-@keyframes gyl-draw {
-  0% { stroke-dashoffset: 100; }
-  70%, 100% { stroke-dashoffset: 0; }
-}
-.gyl-anno text {
-  font: 700 9px/1 var(--font-mono);
-  fill: var(--accent);
-}
-.gyl-tag {
-  font: 500 0.78rem/1.3 var(--font-body);
-  color: var(--fg-dim);
-}
-
-.gyl-train {
-  width: 78%;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.gyl-bar {
-  height: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: #0b0f12;
-}
-.gyl-bar i {
-  display: block;
-  height: 100%;
-  background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 12px);
-  width: 0;
-  animation: gyl-fill 3.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
-}
-@keyframes gyl-fill {
-  0% { width: 0; }
-  80%, 100% { width: 100%; }
-}
-.gyl-train-meta {
-  display: flex;
   justify-content: space-between;
-  gap: 12px;
-  font: 500 0.78rem/1.3 var(--font-mono);
-  color: var(--fg-dim);
+  padding-left: 26px;
 }
-.gyl-train-meta b { color: var(--fg); }
-.gyl-train-meta em { font-style: normal; color: var(--accent); }
+.gyl-rail {
+  position: absolute;
+  left: 5px;
+  top: 8%;
+  bottom: 8%;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(255, 90, 31, 0.15), rgba(255, 90, 31, 0.55), rgba(255, 90, 31, 0.15));
+}
+.gyl-pulse {
+  position: absolute;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px 4px rgba(255, 90, 31, 0.55);
+  transition: top 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
 
-.gyl-deploy {
+.gyl-node {
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 10px;
+  padding: 5px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  opacity: 0.5;
+  transform: translateX(6px);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease, background 0.35s ease;
 }
-.gyl-path {
-  font: 700 0.82rem/1 var(--font-mono);
-  letter-spacing: 0.04em;
-  color: var(--fg);
+.gyl-node.done { opacity: 0.78; transform: none; }
+.gyl-node.on {
+  opacity: 1;
+  transform: none;
+  border-color: rgba(255, 90, 31, 0.75);
+  background: linear-gradient(90deg, rgba(255, 90, 31, 0.16), rgba(255, 90, 31, 0.02) 75%);
 }
-.gyl-model {
-  display: flex;
-  align-items: center;
-  padding: 8px 14px;
-  border: 1px solid rgba(255, 90, 31, 0.5);
-  background: rgba(255, 90, 31, 0.08);
-  font: 600 0.82rem/1 var(--font-mono);
-  color: var(--fg);
-}
-.gyl-ok {
-  font: 700 0.86rem/1.2 var(--font-body);
+.gyl-node-no {
+  flex: none;
+  font: 700 0.84rem/1 var(--font-mono);
   color: var(--accent);
 }
+.gyl-node-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.gyl-node-body b {
+  font: 700 0.86rem/1.2 var(--font-display);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.gyl-node-body em {
+  font: 500 0.78rem/1.28 var(--font-body);
+  font-style: normal;
+  color: var(--fg-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gyl-node.on .gyl-node-body em { color: var(--fg); }
 </style>
