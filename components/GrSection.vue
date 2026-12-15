@@ -9,9 +9,9 @@
       <div class="gr-section-veil" aria-hidden="true" />
     </template>
     <GrTopBar :act="act" />
-    <div class="gr-section-ghost">{{ pad(act) }}</div>
+    <div v-if="numbered" class="gr-section-ghost">{{ pad(act) }}</div>
     <div class="gr-section-body">
-      <div class="gr-eyebrow">ACT {{ pad(act) }} / 07</div>
+      <div v-if="numbered" class="gr-eyebrow">ACT {{ pad(act) }} / 06</div>
       <h1 class="gr-section-title">{{ title }}</h1>
       <div class="gr-sub">{{ subtitle }}</div>
     </div>
@@ -29,6 +29,7 @@ const props = defineProps({
   bg: { type: String, default: '' },
   bgVideo: { type: String, default: '' },
   grey: { type: Boolean, default: false },
+  numbered: { type: Boolean, default: true },
 })
 
 const bgUrl = computed(() => props.bg ? `${import.meta.env.BASE_URL}media/${props.bg}` : '')

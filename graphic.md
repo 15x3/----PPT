@@ -57,6 +57,10 @@ src: ./pages/07e-firestats.md
 ---
 
 ---
+src: ./pages/act-pains.md
+---
+
+---
 src: ./pages/09-pains.md
 ---
 
@@ -178,6 +182,10 @@ src: ./pages/41-score.md
 
 ---
 src: ./pages/42-crew.md
+---
+
+---
+src: ./pages/act-inno.md
 ---
 
 ---

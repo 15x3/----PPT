@@ -1,7 +1,7 @@
 ---
 layout: gr
 chrome: false
-kicker: '03 / 07 · 项目设计'
+kicker: '03 / 06 · 项目设计'
 ---
 
 <GrSection bg="legacy-bg-b.png" :act="3" title="项目设计" subtitle="仿真训练 — 边缘感知 — 数据汇聚" />
