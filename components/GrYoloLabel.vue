@@ -42,22 +42,8 @@
 
         <figure class="gyd-dog">
           <div class="gyd-detect">
-            <svg class="gyd-flame" viewBox="0 0 100 120" aria-hidden="true">
-              <defs>
-                <radialGradient id="gyd-glow" cx="50%" cy="70%" r="60%">
-                  <stop offset="0%" stop-color="#ffb394" stop-opacity="0.55" />
-                  <stop offset="60%" stop-color="#ff5a1f" stop-opacity="0.22" />
-                  <stop offset="100%" stop-color="#ff5a1f" stop-opacity="0" />
-                </radialGradient>
-                <linearGradient id="gyd-flame-g" x1="0" y1="1" x2="0" y2="0">
-                  <stop offset="0%" stop-color="#ff5a1f" />
-                  <stop offset="55%" stop-color="#ff9a4d" />
-                  <stop offset="100%" stop-color="#ffd9a8" />
-                </linearGradient>
-              </defs>
-              <rect x="0" y="0" width="100" height="120" fill="url(#gyd-glow)" />
-              <path class="f1" d="M50 14 C 68 38, 80 56, 72 78 C 66 96, 54 108, 40 108 C 22 108, 10 92, 14 72 C 18 56, 34 42, 44 24 C 47 32, 50 36, 54 40 C 52 28, 50 20, 50 14 Z" />
-              <path class="f2" d="M50 46 C 60 60, 66 72, 60 86 C 55 98, 46 102, 38 98 C 28 92, 26 80, 32 68 C 36 60, 44 54, 50 46 Z" />
+            <svg class="gyd-flame" viewBox="0 0 160 110" aria-hidden="true">
+              <path class="ga-flame" d="M80 22 c14 16 18 26 14 38 c-3 9 -10 15 -18 15 c-10 0 -17 -7 -18 -16 c-1 -12 6 -18 12 -28 c3 6 6 9 10 11 c-3 -11 0 -20 0 -20 z" />
             </svg>
             <span class="gyd-box" aria-hidden="true" />
             <span class="gyd-scan" aria-hidden="true" />
@@ -339,21 +325,16 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
   height: 100%;
   overflow: visible;
 }
-.gyd-flame .f1 {
-  fill: url(#gyd-flame-g);
-  transform-origin: 50% 92%;
-  animation: gyd-flick 1.5s ease-in-out infinite;
-}
-.gyd-flame .f2 {
-  fill: #ffd9a8;
-  opacity: 0.85;
-  transform-origin: 50% 92%;
-  animation: gyd-flick 1.1s ease-in-out infinite reverse;
+.gyd-flame .ga-flame {
+  fill: rgba(255, 90, 31, 0.85);
+  filter: drop-shadow(0 0 10px rgba(255, 90, 31, 0.55));
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: gyd-flick 1.3s ease-in-out infinite;
 }
 @keyframes gyd-flick {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  35% { transform: scale(1.04, 0.96) rotate(-1.6deg); }
-  70% { transform: scale(0.97, 1.05) rotate(1.4deg); }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04, 0.97); }
 }
 
 .gyd-box {
