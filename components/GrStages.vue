@@ -3,7 +3,7 @@
     <header class="gr-stages-head">
       <div class="gr-stages-heading">
         <div class="gr-eyebrow">WORKFLOW / FIVE STAGES</div>
-        <h1 class="gr-stages-title"><em>05</em>工作流程<span>.</span></h1>
+        <h1 class="gr-stages-title"><em>01</em>工作流程<span>.</span></h1>
       </div>
     </header>
 

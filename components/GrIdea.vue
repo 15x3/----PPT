@@ -1,6 +1,5 @@
 <template>
   <div class="gpi" :class="{ 'is-active': isActive }">
-    <p class="gpi-kicker"><i aria-hidden="true" /><b>02</b><span>事故警醒</span></p>
     <div class="gpi-q">
       <p class="gpi-q-text">
         能否让机器先行一步，<br />

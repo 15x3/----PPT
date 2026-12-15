@@ -5,7 +5,7 @@
         <div class="gr-gantt-head-l">
           <div class="gr-eyebrow">WORKFLOW / REAL SCHEDULE</div>
           <h1 class="gr-gantt-title">
-            <em>06</em>十一项工作任务<span>.</span>
+            <em>02</em>十一项工作任务<span>.</span>
           </h1>
         </div>
       </header>
