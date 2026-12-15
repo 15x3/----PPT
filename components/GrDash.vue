@@ -3,7 +3,7 @@
     <header class="d-head">
       <h2 class="d-title"><span class="gr-task-no">任务六</span> · 强化学习训练<span class="gr-task-dot">.</span></h2>
       <div class="d-meta">
-        <span>训练曲线 · 最近 20 个已完成回合滑动平均</span>
+        <span>训练曲线 · 横轴为累计训练步数，纵轴为指标值 · 最近 20 个已完成回合滑动平均</span>
       </div>
     </header>
 
@@ -31,6 +31,12 @@
             </svg>
             <span class="d-axis max">{{ c.max }}</span>
             <span class="d-axis min">{{ c.min }}</span>
+          </div>
+          <div class="d-x" aria-hidden="true">
+            <span>0</span>
+            <span>50k</span>
+            <span>100k</span>
+            <span>150k</span>
           </div>
         </figure>
       </div>
@@ -206,6 +212,15 @@ const charts = [
 }
 .d-axis.max { left: 0; top: 0; }
 .d-axis.min { left: 0; bottom: 0; }
+
+.d-x {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 4px 0 10px;
+  font: 600 0.65rem/1 var(--font-mono);
+  color: #6b7880;
+}
 
 .gr-dash.is-active .curve {
   stroke-dasharray: 700;
