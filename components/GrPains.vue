@@ -196,12 +196,17 @@ const pains = [
   margin: 10px 0 0;
   font: 700 2.2rem/1 var(--font-display);
   letter-spacing: -0.045em;
-  color: var(--fg);
+  color: var(--accent);
+  text-shadow: 0 0 26px rgba(255, 90, 31, 0.38);
 }
 .gpn-sub {
   margin: 10px 0 0;
+  display: inline-block;
+  padding: 3px 8px 4px;
+  border-left: 2px solid var(--accent);
+  background: rgba(255, 90, 31, 0.12);
   font: 600 0.86rem/1.35 var(--font-body);
-  color: var(--fg-dim);
+  color: var(--fg);
 }
 .gpn-cause {
   margin: 14px 0 0;

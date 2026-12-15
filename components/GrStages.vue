@@ -22,10 +22,6 @@
             <div class="gr-stage-node-rule" aria-hidden="true" />
             <h2>{{ stage.title }}</h2>
 
-            <div class="gr-stage-output">
-              <span class="gr-stage-out-label">产出</span>
-              <strong><i aria-hidden="true" />{{ stage.out }}</strong>
-            </div>
           </article>
         </div>
 
