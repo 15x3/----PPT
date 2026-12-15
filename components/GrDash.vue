@@ -38,6 +38,7 @@
             <span>100k</span>
             <span>150k</span>
           </div>
+          <div class="d-xlab">步数</div>
         </figure>
       </div>
     </div>
@@ -220,6 +221,13 @@ const charts = [
   padding: 2px 4px 0 10px;
   font: 600 0.65rem/1 var(--font-mono);
   color: #6b7880;
+}
+.d-xlab {
+  flex: none;
+  padding-top: 3px;
+  text-align: center;
+  font: 600 0.78rem/1 var(--font-body);
+  color: var(--fg-dim);
 }
 
 .gr-dash.is-active .curve {
