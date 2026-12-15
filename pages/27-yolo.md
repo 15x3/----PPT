@@ -2,7 +2,7 @@
 layout: gr
 chrome: true
 kicker: '05 / 07 · 核心技能'
-clicks: 3
+clicks: 4
 ---
 
 <GrYolo :active="$clicks" />

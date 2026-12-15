@@ -15,41 +15,53 @@
               <span class="gr-node-stage">{{ n.stage }}</span>
             </div>
             <div class="gr-anim">
-              <!-- 01 build the folder tree -->
+              <!-- 01 collect: camera captures frames -->
               <svg v-if="i === 0" viewBox="0 0 160 110" aria-hidden="true">
-                <g class="ga-tree-root">
-                  <path class="ga-folder" d="M10 34 v-16 h16 l7 8 h30 v22 h-53 z" />
-                  <text class="ga-txt" x="10" y="52">dataset</text>
+                <g class="ga-cam">
+                  <rect x="12" y="22" width="46" height="32" rx="3" />
+                  <path d="M30 22 l5 -7 h9 l5 7" />
+                  <circle cx="35" cy="38" r="9" />
+                  <circle class="ga-shutter" cx="35" cy="38" r="13" />
                 </g>
-                <path class="ga-conn" d="M63 42 h10 M73 14 v66" />
-                <g v-for="(c, k) in ['images', 'labels', 'train', 'val']" :key="c" class="ga-child" :style="{ '--k': k }">
-                  <path class="ga-folder sm" :d="`M74 ${8 + k * 22} v-9 h9 l4 5 h17 v13 h-30 z`" />
-                  <text class="ga-txt sm" :x="98" :y="12 + k * 22">{{ c }}</text>
+                <g v-for="k in 3" :key="k" class="ga-shot" :style="{ '--s': k - 1 }">
+                  <rect :x="66 + (k - 1) * 36" y="16" width="32" height="26" />
+                  <path :d="`M${82 + (k - 1) * 36} 21 c5 6 7 10 5 14 c-1 3 -4 5 -7 5 c-4 0 -7 -3 -7 -7 c0 -3 3 -6 5 -9 c1 2 2 3 4 4 c-1 -4 0 -7 0 -7 z`" />
+                </g>
+                <g class="ga-shot wide" style="--s: 1.5">
+                  <rect x="66" y="56" width="68" height="30" />
+                  <path class="ga-shot-line" d="M74 78 h52" />
                 </g>
               </svg>
 
-              <!-- 02 draw a bounding box around the flame -->
+              <!-- 02 clean: drop blurry / duplicate / risky frames -->
               <svg v-else-if="i === 1" viewBox="0 0 160 110" aria-hidden="true">
+                <g v-for="k in 4" :key="k" class="ga-thumb" :class="{ bad: k === 2 || k === 4 }" :style="{ '--t': k - 1 }">
+                  <rect :x="14 + ((k - 1) % 2) * 68" :y="k <= 2 ? 16 : 60" width="58" height="34" />
+                  <path class="ga-thumb-frame" :d="`M${20 + ((k - 1) % 2) * 68} ${k <= 2 ? 26 : 70} l12 10 l10 -8 l12 14 l8 -9`" />
+                  <path class="ga-thumb-x" :d="`M${(k === 2 || k === 4) ? 14 + ((k - 1) % 2) * 68 : 0} ${k <= 2 ? 16 : 60} l58 34 M${(k === 2 || k === 4) ? 72 + ((k - 1) % 2) * 68 : 0} ${k <= 2 ? 16 : 60} l-58 34`" />
+                </g>
+              </svg>
+
+              <!-- 03 label: draw a box around the flame -->
+              <svg v-else-if="i === 2" viewBox="0 0 160 110" aria-hidden="true">
                 <path class="ga-flame" d="M80 22 c14 16 18 26 14 38 c-3 9 -10 15 -18 15 c-10 0 -17 -7 -18 -16 c-1 -12 6 -18 12 -28 c3 6 6 9 10 11 c-3 -11 0 -20 0 -20 z" />
                 <rect class="ga-box" x="46" y="12" width="68" height="78" pathLength="100" />
                 <g class="ga-chip">
-                  <rect x="46" y="2" width="52" height="15" />
-                  <text class="ga-txt sm" x="51" y="13">fire 0.93</text>
+                  <rect x="46" y="2" width="34" height="13" />
                 </g>
               </svg>
 
-              <!-- 03 training loss going down -->
-              <svg v-else-if="i === 2" viewBox="0 0 160 110" aria-hidden="true">
+              <!-- 04 train: loss curve going down -->
+              <svg v-else-if="i === 3" viewBox="0 0 160 110" aria-hidden="true">
                 <path class="ga-axis" d="M22 12 v80 h118" />
                 <path class="ga-curve" d="M30 22 c22 2 24 18 34 30 c12 14 26 22 62 26" pathLength="100" />
                 <circle class="ga-dot" r="3.2">
                   <animateMotion dur="3.2s" repeatCount="indefinite"
                     path="M30 22 c22 2 24 18 34 30 c12 14 26 22 62 26" />
                 </circle>
-                <text class="ga-txt sm" x="24" y="8">loss</text>
               </svg>
 
-              <!-- 04 RDK board running detection -->
+              <!-- 05 deploy: board running detection -->
               <svg v-else viewBox="0 0 160 110" aria-hidden="true">
                 <g class="ga-board">
                   <rect x="26" y="16" width="108" height="78" rx="3" />
@@ -58,7 +70,6 @@
                 </g>
                 <rect class="ga-scan-box" x="58" y="30" width="44" height="44" />
                 <line class="ga-scan" x1="40" y1="20" x2="40" y2="92" />
-                <text class="ga-txt sm" x="100" y="106">RDK</text>
               </svg>
             </div>
 
@@ -90,28 +101,33 @@ const isActive = useIsSlideActive()
 
 const nodes = [
   {
-    no: '01', stage: 'DATASET', name: '建目录', desc: 'images / labels 下分 train 与 val', end: false,
-    slot: '截图位 · 数据集目录',
+    no: '01', stage: 'COLLECT', name: '采集', end: false,
+    desc: '实景实拍采集，合规公开火灾素材，火灾开源数据集',
     icon: ['M3 7h6l2 2h10v10H3z'],
   },
   {
-    no: '02', stage: 'LABEL', name: '做标注', desc: '框选火焰，生成 classes.txt 与 txt 坐标', end: false,
-    slot: '截图位 · 标注结果',
+    no: '02', stage: 'CLEAN', name: '清洗', end: false,
+    desc: '筛选原始样本，剔除模糊、曝光异常、重复与无效图片，移除版权风险素材',
+    icon: ['M4 5h16l-6 7v6l-4 2v-8z'],
+  },
+  {
+    no: '03', stage: 'LABEL', name: '标注', end: false,
+    desc: '按目标检测规范框选火焰、烟雾并分类，生成 YOLO 标签，搭建专属火灾检测数据集',
     icon: ['M4 4h16v16H4z', 'M4 9h16', 'M11 4v5'],
   },
   {
-    no: '03', stage: 'TRAIN', name: '跑训练', desc: '产出模型文件', end: false,
-    slot: '截图位 · 训练日志',
+    no: '04', stage: 'TRAIN', name: 'YOLO 训练', end: false,
+    desc: '轻量化 YOLO 迭代训练，自动提取火情特征，平衡识别精度与推理速度',
     icon: ['M4 19V5', 'M4 19h16', 'M7 15l4-5 3 3 5-7'],
   },
   {
-    no: '04', stage: 'DEPLOY', name: 'RDK 开发板', desc: '模型文件留存待部署', end: true,
-    slot: '截图位 · RDK 运行识别',
-    icon: ['M7 7h10v10H7z', 'M10 10h4v4h-4z', 'M12 3v4', 'M12 17v4', 'M3 12h4', 'M17 12h4'],
+    no: '05', stage: 'DEPLOY', name: '部署 RDK', end: true,
+    desc: '最优模型迁移、优化并部署至机器狗 RDK 开发板，实现端侧实时检测',
+    icon: ['M7 7h10v10H7z', 'M10 10h4v4h-4z', 'M12 3v4', 'M12 17v4', 'M3 12h4', 'M17 12h4', 'M3 12h4'],
   },
 ]
 
-// three states: draw the tree → label it → ship the weights
+// five states, one per stage of the data pipeline
 const isHot = (i: number) => i === props.active
 </script>
 
@@ -222,7 +238,7 @@ const isHot = (i: number) => i === props.active
 /* ---------- per-stage mini animation ---------- */
 .gr-anim {
   flex: 1 1 auto;
-  min-height: 0;
+  min-height: 72px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -350,12 +366,68 @@ const isHot = (i: number) => i === props.active
   100% { transform: translateX(84px); opacity: 0; }
 }
 
+
+/* ---------- collect / clean animations ---------- */
+.ga-cam rect, .ga-cam path, .ga-cam circle {
+  fill: none;
+  stroke: #6d7a84;
+  stroke-width: 1.4;
+}
+.ga-cam .ga-shutter {
+  stroke: var(--accent);
+  opacity: 0;
+  animation: ga-shutter 2.4s infinite;
+}
+@keyframes ga-shutter {
+  0%, 55% { opacity: 0; transform: scale(0.85); }
+  60% { opacity: 0.9; }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+.ga-shot rect, .ga-shot path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.3;
+  opacity: 0.85;
+}
+.ga-shot .ga-shot-line { stroke: #4d5a63; }
+.ga-shot g, .ga-shot.wide { opacity: 0; animation: ga-shot-in 4s infinite; animation-delay: calc(var(--s) * 0.45s); }
+.ga-shot { opacity: 0; animation: ga-shot-in 4s infinite; animation-delay: calc(var(--s) * 0.45s); }
+@keyframes ga-shot-in {
+  0%, 6% { opacity: 0; transform: translateY(6px); }
+  18%, 84% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+.ga-thumb rect {
+  fill: #161d21;
+  stroke: #3d474f;
+  stroke-width: 1.1;
+}
+.ga-thumb path {
+  fill: none;
+  stroke: #66727b;
+  stroke-width: 1.1;
+}
+.ga-thumb .ga-thumb-x { stroke: #ff5a1f; stroke-width: 1.8; opacity: 0; }
+.ga-thumb.bad { animation: ga-bad 3.6s infinite; animation-delay: calc(var(--t) * 0.2s); }
+.ga-thumb.bad .ga-thumb-x { animation: ga-cross 3.6s infinite; animation-delay: calc(var(--t) * 0.2s); }
+@keyframes ga-bad {
+  0%, 30% { opacity: 1; }
+  45%, 88% { opacity: 0.32; }
+  100% { opacity: 1; }
+}
+@keyframes ga-cross {
+  0%, 34% { opacity: 0; }
+  48%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 /* ---------- pipeline: 4 equal columns, node + slot stacked ---------- */
 .gr-pipe {
   flex: 1;
   min-height: 0;
   display: flex;
-  gap: 22px;
+  gap: 12px;
 }
 .gr-col {
   flex: 1 1 0;
@@ -459,7 +531,7 @@ const isHot = (i: number) => i === props.active
 .gr-node-desc {
   margin-top: 8px;
   min-height: 2.48rem;
-  font: 500 0.86rem/1.55 var(--font-body);
+  font: 500 0.78rem/1.45 var(--font-body);
   color: var(--fg-dim);
   transition: color 0.28s ease;
 }
@@ -468,15 +540,15 @@ const isHot = (i: number) => i === props.active
 .gr-arrow {
   position: absolute;
   top: 50%;
-  right: -22px;
-  width: 22px;
+  right: -12px;
+  width: 12px;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .gr-arrow svg {
-  width: 22px;
+  width: 12px;
   height: 5px;
   overflow: visible;
   fill: none;
