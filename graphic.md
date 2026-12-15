@@ -125,6 +125,14 @@ src: ./pages/27-yolo.md
 ---
 
 ---
+src: ./pages/27b-collect.md
+---
+
+---
+src: ./pages/27c-label.md
+---
+
+---
 src: ./pages/28-dash.md
 ---
 

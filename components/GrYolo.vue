@@ -102,17 +102,17 @@ const isActive = useIsSlideActive()
 const nodes = [
   {
     no: '01', stage: 'COLLECT', name: '采集', end: false,
-    desc: '实景实拍采集，合规公开火灾素材，火灾开源数据集',
+    desc: '',
     icon: ['M3 7h6l2 2h10v10H3z'],
   },
   {
     no: '02', stage: 'CLEAN', name: '清洗', end: false,
-    desc: '筛选原始样本，剔除模糊、曝光异常、重复与无效图片，移除版权风险素材',
+    desc: '',
     icon: ['M4 5h16l-6 7v6l-4 2v-8z'],
   },
   {
     no: '03', stage: 'LABEL', name: '标注', end: false,
-    desc: '按目标检测规范框选火焰、烟雾并分类，生成 YOLO 标签，搭建专属火灾检测数据集',
+    desc: '',
     icon: ['M4 4h16v16H4z', 'M4 9h16', 'M11 4v5'],
   },
   {

@@ -1,6 +1,10 @@
 <template>
-  <div class="gr-section">
-    <template v-if="bg">
+  <div class="gr-section" :class="{ 'is-grey': grey, 'has-video': !!bgVideo }">
+    <template v-if="bgVideo">
+      <video class="gr-section-video" :src="videoUrl" autoplay muted loop playsinline preload="metadata" />
+      <div class="gr-section-veil" aria-hidden="true" />
+    </template>
+    <template v-else-if="bg">
       <div class="gr-section-bg" :style="{ backgroundImage: `url(${bgUrl})` }" aria-hidden="true" />
       <div class="gr-section-veil" aria-hidden="true" />
     </template>
@@ -23,9 +27,12 @@ const props = defineProps({
   title: { type: String, required: true },
   subtitle: { type: String, default: '' },
   bg: { type: String, default: '' },
+  bgVideo: { type: String, default: '' },
+  grey: { type: Boolean, default: false },
 })
 
 const bgUrl = computed(() => props.bg ? `${import.meta.env.BASE_URL}media/${props.bg}` : '')
+const videoUrl = computed(() => props.bgVideo ? `${import.meta.env.BASE_URL}media/${props.bgVideo}` : '')
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const act = computed(() => props.act)
