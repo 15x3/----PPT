@@ -22,14 +22,14 @@ defineProps({
   kicker: { type: String, default: '' },
 })
 
-// 六幕结构，参照参考稿：开场与背景 / 架构与流程 / 基础与建模 / 算法与感知 / 实机与演练 / 成果与展望
+// 六幕结构：项目背景 / 痛点分析 / 项目设计 / 核心技能 / 成果总结 / 创新与展望
 const chapters = [
-  { no: '01', name: '开场与背景', from: 1, to: 12 },
-  { no: '02', name: '架构与流程', from: 13, to: 18 },
-  { no: '03', name: '基础与建模', from: 19, to: 24 },
-  { no: '04', name: '算法与感知', from: 25, to: 32 },
-  { no: '05', name: '实机与演练', from: 33, to: 35 },
-  { no: '06', name: '成果与展望', from: 36, to: 43 },
+  { no: '01', name: '项目背景', from: 1, to: 10 },
+  { no: '02', name: '痛点分析', from: 11, to: 12 },
+  { no: '03', name: '项目设计', from: 13, to: 19 },
+  { no: '04', name: '核心技能', from: 20, to: 38 },
+  { no: '05', name: '成果总结', from: 39, to: 42 },
+  { no: '06', name: '创新与展望', from: 43, to: 46 },
 ]
 
 const { $page } = useSlideContext()

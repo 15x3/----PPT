@@ -53,6 +53,14 @@ src: ./pages/07d-visit.md
 ---
 
 ---
+src: ./pages/07e-firestats.md
+---
+
+---
+src: ./pages/act-pains.md
+---
+
+---
 src: ./pages/09-pains.md
 ---
 
@@ -74,10 +82,6 @@ src: ./pages/02-layers.md
 
 ---
 src: ./pages/15-edge.md
----
-
----
-src: ./pages/act4.md
 ---
 
 ---
@@ -118,6 +122,14 @@ src: ./pages/03b-ppo-end.md
 
 ---
 src: ./pages/27-yolo.md
+---
+
+---
+src: ./pages/27b-collect.md
+---
+
+---
+src: ./pages/27c-label.md
 ---
 
 ---
@@ -173,6 +185,10 @@ src: ./pages/42-crew.md
 ---
 
 ---
+src: ./pages/act-inno.md
+---
+
+---
 src: ./pages/43-inno.md
 ---
 
@@ -182,8 +198,4 @@ src: ./pages/44-future.md
 
 ---
 src: ./pages/45-quote.md
----
-
----
-src: ./pages/46-crew.md
 ---

@@ -1,6 +1,6 @@
 <template>
   <div class="gr-req" :class="{ 'is-active': isActive }">
-    <p class="gr-req-kicker"><i aria-hidden="true" /><b>06</b><span>设计目标</span></p>
+    <p class="gr-req-kicker"><i aria-hidden="true" /><b>02</b><span>设计目标</span></p>
 
     <div class="gr-req-grid">
       <article

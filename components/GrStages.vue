@@ -3,7 +3,7 @@
     <header class="gr-stages-head">
       <div class="gr-stages-heading">
         <div class="gr-eyebrow">WORKFLOW / FIVE STAGES</div>
-        <h1 class="gr-stages-title">五步完成智能巡检系统<span>.</span></h1>
+        <h1 class="gr-stages-title"><em>01</em>工作流程<span>.</span></h1>
       </div>
     </header>
 
@@ -22,10 +22,6 @@
             <div class="gr-stage-node-rule" aria-hidden="true" />
             <h2>{{ stage.title }}</h2>
 
-            <div class="gr-stage-output">
-              <span class="gr-stage-out-label">产出</span>
-              <strong><i aria-hidden="true" />{{ stage.out }}</strong>
-            </div>
           </article>
         </div>
 
@@ -119,6 +115,13 @@ const stages = [
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.045em;
+}
+.gr-stages-title em {
+  margin-right: 16px;
+  font: 700 1.05rem/1 var(--font-mono);
+  font-style: normal;
+  letter-spacing: 0.12em;
+  color: var(--accent);
 }
 .gr-stages-title span { color: var(--accent); }
 

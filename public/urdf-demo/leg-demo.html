@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>左前小腿建模 — lf 腿演示</title>
+  <style>
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      background: #12171a;
+    }
+
+    body {
+      background: transparent;
+      overflow: hidden;
+      font: 12px/1.5 Consolas, "JetBrains Mono", "Courier New", monospace;
+    }
+
+    #view {
+      position: fixed;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #lines {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #labels {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 8px;
+      color: #dfe7ee;
+      background: rgba(10, 14, 18, 0.72);
+      border: 1px solid rgba(223, 231, 238, 0.35);
+      border-radius: 4px;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .label.joint {
+      font-weight: 700;
+    }
+
+    #hint {
+      display: none;
+      position: fixed;
+      left: 12px;
+      bottom: 10px;
+      z-index: 4;
+      margin: 0;
+      color: #6c7884;
+    }
+
+    #error {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 9;
+      padding: 10px 14px;
+      color: #a8071a;
+      background: #fff1f0;
+      border: 1px solid #ffa39e;
+      border-radius: 8px;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="error" role="alert" hidden></div>
+  <main><canvas id="view"></canvas></main>
+  <svg id="lines"></svg>
+  <div id="labels"></div>
+  <p id="hint">拖动旋转 · 滚轮缩放 · 膝关节持续摆动演示</p>
+
+  <script>
+    // 兜底：先于主模块执行，加载失败/运行出错时显示提示条，避免白屏
+    (() => {
+      const show = (message) => {
+        const banner = document.getElementById('error');
+        banner.textContent = message;
+        banner.hidden = false;
+      };
+      window.addEventListener('error', (event) => {
+        const target = event.target;
+        if (target instanceof HTMLScriptElement || target instanceof HTMLLinkElement) {
+          show(`有文件没能加载：${target.src || target.href}。请确认 vendor/three/ 与 models/ 目录完整。`);
+        } else if (event.message) {
+          show(`页面脚本出错：${event.message}（${event.filename}:${event.lineno}）`);
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', (event) => {
+        show(`页面脚本出错：${event.reason?.message ?? event.reason}`);
+      });
+    })();
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+    import { makeLeg, solveLeg, standTarget } from './web/kinematics.js';
+
+    const KNEE_SWING = 0.3; // 膝摆幅（rad）
+    const KNEE_PERIOD = 2; // 摆动周期（秒）
+    const YELLOW = 0xffd400;
+    const ORANGE = 0xff8000;
+
+    // 膝关节角：站立角 + ±KNEE_SWING 正弦（周期 KNEE_PERIOD）
+    function kneeAngleAt(t, standKnee) {
+      return standKnee + KNEE_SWING * Math.sin((2 * Math.PI * t) / KNEE_PERIOD);
+    }
+
+    const showError = (message) => {
+      const banner = document.getElementById('error');
+      banner.textContent = message;
+      banner.hidden = false;
+    };
+
+    async function fetchOk(url, kind) {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`加载${kind}失败：${url}（HTTP ${response.status}）`);
+      return response;
+    }
+
+    // model.json 的四元数是 [w, x, y, z]，three.js 的 set() 是 (x, y, z, w)
+    const setQuat = (target, [w, x, y, z]) => target.set(x, y, z, w).normalize();
+
+    async function boot() {
+      const response = await fetchOk('./models/urdf/model.json', '模型描述');
+      const model = await response.json();
+      const entry = model.legs.find((leg) => leg.name === 'lf');
+      const leg = makeLeg(model, entry);
+      const [hipStand, kneeStand] = solveLeg(leg, standTarget(leg));
+
+      // 场景（全息材质不受光照影响，无需灯光）
+      const canvas = document.getElementById('view');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x12171a);
+
+      // 全息材质（CC0 参考：菲涅尔边缘辉光 + 橙色染色；按需求去掉扫描线与故障抖动）
+      const uniforms = {
+        uTint: { value: new THREE.Color().setRGB(1.0, 0.5, 0.0) }, // 橙 #FF8000；setRGB 直出，不做 sRGB→linear 转换
+        uTintAlpha: { value: 0.5 },
+        uEdgeColor: { value: new THREE.Color().setRGB(1.0, 0.5, 0.0) },
+        uEdgePower: { value: 0.5 },
+        uEdgeSize: { value: 1.0 },
+        uEdgeIntensity: { value: 0.9 },
+      };
+      const material = new THREE.ShaderMaterial({
+        uniforms,
+        vertexShader: `
+          varying vec3 vNormalView;
+          varying vec3 vViewDir;
+
+          void main() {
+            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+            vNormalView = normalize(normalMatrix * normal);
+            vViewDir = normalize(-mvPosition.xyz);
+            gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uTint;
+          uniform float uTintAlpha;
+          uniform vec3 uEdgeColor;
+          uniform float uEdgePower;
+          uniform float uEdgeSize;
+          uniform float uEdgeIntensity;
+          varying vec3 vNormalView;
+          varying vec3 vViewDir;
+
+          void main() {
+            vec3 color = mix(vec3(1.0), uTint, uTintAlpha);
+            float alpha = uTintAlpha;
+            // 边缘辉光：视空间菲涅尔，越侧越亮
+            float edge = 1.0 - clamp(dot(normalize(vNormalView), normalize(vViewDir)), 0.0, 1.0);
+            edge = pow(edge, mix(8.0, 2.0, uEdgePower));
+            edge = smoothstep(0.5 - uEdgeSize * 0.1, 0.5 + uEdgeSize * 0.1, edge);
+            color += uEdgeColor * edge * uEdgeIntensity;
+            alpha = max(alpha, edge * uEdgeIntensity);
+            gl_FragColor = vec4(color, alpha);
+          }
+        `,
+        transparent: true,
+      });
+
+      // 装配左前腿：髋（lf_joint1，站立角）→ 大腿 → 膝（lf_joint2，动画角）→ 小腿 → 足端（lf_joint3 原点）
+      const loader = new STLLoader();
+      const meshOf = async (file) => loader.parse(await (await fetchOk(`./models/urdf/meshes/${file}`, '网格')).arrayBuffer());
+      const linkByName = new Map();
+      const findLeg = (node) => {
+        linkByName.set(node.name, node);
+        for (const child of node.children) findLeg(child);
+      };
+      findLeg(model.root);
+
+      const legRoot = new THREE.Group();
+      const hip = new THREE.Group();
+      const knee = new THREE.Group();
+      const joint1 = linkByName.get('lf_link1').joint;
+      const joint2 = linkByName.get('lf_link2').joint;
+      hip.position.fromArray(joint1.pos);
+      setQuat(hip.quaternion, joint1.quat);
+      hip.rotateOnAxis(new THREE.Vector3(...joint1.axis), hipStand);
+      knee.position.fromArray(joint2.pos);
+      setQuat(knee.quaternion, joint2.quat);
+      hip.add(knee);
+      legRoot.add(hip);
+
+      // 膝关节角每帧绝对设置（不用增量累加，避免 renderNow 任意时刻调用产生漂移）
+      const kneeBase = new THREE.Quaternion();
+      setQuat(kneeBase, joint2.quat);
+      const kneeAxis = new THREE.Vector3(...joint2.axis);
+      const applyKnee = (t) => {
+        knee.quaternion.copy(kneeBase).multiply(new THREE.Quaternion().setFromAxisAngle(kneeAxis, kneeAngleAt(t, kneeStand)));
+      };
+
+      const link1Mesh = new THREE.Mesh(await meshOf('lf_link1.STL'), material);
+      link1Mesh.name = 'lf_link1';
+      hip.add(link1Mesh);
+      const link2Mesh = new THREE.Mesh(await meshOf('lf_link2.STL'), material);
+      link2Mesh.name = 'lf_link2';
+      knee.add(link2Mesh);
+
+      // 关节标记球：膝（黄）、足端/腕（橙）、髋（青白，辅助平衡画面）
+      const marker = (color) => new THREE.Mesh(
+        new THREE.SphereGeometry(0.006, 16, 12),
+        new THREE.MeshBasicMaterial({ color }),
+      );
+      const kneeMarker = marker(YELLOW);
+      knee.add(kneeMarker);
+      const footLocal = linkByName.get('lf_link3').joint.pos; // [0, -0.053, -0.053]
+      const footMarker = marker(ORANGE);
+      footMarker.position.fromArray(footLocal);
+      knee.add(footMarker);
+      const hipMarker = marker(0x9fd8ff);
+      hip.add(hipMarker);
+
+      // 摆正到场景坐标（模型 Z 向上 → 场景 Y 向上；腿从髋部原点向下悬垂，绕向仅影响观感），居中
+      const holder = new THREE.Group();
+      holder.quaternion.setFromRotationMatrix(
+        new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0)),
+      );
+      holder.add(legRoot);
+      scene.add(holder);
+
+      const center = new THREE.Box3().setFromObject(holder).getCenter(new THREE.Vector3());
+      const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 50);
+      camera.position.set(center.x + 0.17, center.y + 0.09, center.z + 0.22);
+      const controls = new OrbitControls(camera, canvas);
+      controls.target.copy(center);
+      controls.enableDamping = true;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 1.0;
+      controls.minDistance = 0.1;
+      controls.maxDistance = 2;
+
+      // 标注：5 个标签 + SVG 指示线，每帧按相机投影更新
+      const labelsLayer = document.getElementById('labels');
+      const linesSvg = document.getElementById('lines');
+      const worldOf = {
+        lf_joint1: () => hip.getWorldPosition(new THREE.Vector3()),
+        lf_link1: () => hip.getWorldPosition(new THREE.Vector3()).lerp(knee.getWorldPosition(new THREE.Vector3()), 0.5),
+        lf_joint2: () => knee.getWorldPosition(new THREE.Vector3()),
+        lf_link2: () => knee.getWorldPosition(new THREE.Vector3()).lerp(knee.localToWorld(new THREE.Vector3(...footLocal)), 0.5),
+        lf_link3: () => knee.localToWorld(new THREE.Vector3(...footLocal)),
+      };
+      const LABELS = [
+        { text: 'lf_joint1', color: '#9fd8ff', key: 'lf_joint1', dx: -78, dy: -56, joint: true },
+        { text: 'lf_link1', color: '#dfe7ee', key: 'lf_link1', dx: 66, dy: -44 },
+        { text: 'lf_joint2', color: '#ffd400', key: 'lf_joint2', dx: -86, dy: 44, joint: true },
+        { text: 'lf_link2', color: '#dfe7ee', key: 'lf_link2', dx: 78, dy: 30 },
+        { text: 'lf_link3', color: '#ff8000', key: 'lf_link3', dx: -56, dy: 58 },
+      ];
+      const lines = {};
+      for (const spec of LABELS) {
+        const div = document.createElement('div');
+        div.className = spec.joint ? 'label joint' : 'label';
+        div.style.color = spec.color;
+        div.style.borderColor = spec.color;
+        div.textContent = spec.text;
+        labelsLayer.append(div);
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('stroke', spec.color);
+        line.setAttribute('stroke-opacity', '0.55');
+        line.setAttribute('stroke-width', '1');
+        linesSvg.append(line);
+        lines[spec.text] = { div, line, spec };
+      }
+
+      const project = (world) => {
+        const v = world.clone().project(camera);
+        return { x: (v.x * 0.5 + 0.5) * innerWidth, y: (-v.y * 0.5 + 0.5) * innerHeight, behind: v.z > 1 };
+      };
+      const updateLabels = () => {
+        camera.updateMatrixWorld(); // 标签投影要用最新的相机逆矩阵（渲染前手动刷新）
+        for (const { div, line, spec } of Object.values(lines)) {
+          const { x, y, behind } = project(worldOf[spec.key]());
+          if (behind) {
+            div.style.display = 'none';
+            line.style.display = 'none';
+            continue;
+          }
+          div.style.display = 'block';
+          line.style.display = 'inline';
+          const k = Math.min(1, Math.min(innerWidth / 520, innerHeight / 420));
+          const lx = x + spec.dx * k;
+          const ly = y + spec.dy * k;
+          div.style.left = `${lx}px`;
+          div.style.top = `${ly}px`;
+          line.setAttribute('x1', lx);
+          line.setAttribute('y1', ly);
+          line.setAttribute('x2', x);
+          line.setAttribute('y2', y);
+        }
+      };
+
+      const resize = () => {
+        renderer.setSize(innerWidth, innerHeight);
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+        linesSvg.setAttribute('width', innerWidth);
+        linesSvg.setAttribute('height', innerHeight);
+      };
+      window.addEventListener('resize', resize);
+      resize();
+
+      const clock = new THREE.Clock();
+      renderer.setAnimationLoop(() => {
+        applyKnee(clock.getElapsedTime());
+        controls.update();
+        updateLabels();
+        renderer.render(scene, camera);
+      });
+
+      // 调试句柄：只读 + 测试辅助 renderNow（自动化环境的渲染循环可能被节流）
+      window.__legDemo = {
+        kneeAngleAt: (t) => kneeAngleAt(t, kneeStand),
+        labels: () => document.querySelectorAll('.label').length,
+        renderNow: () => {
+          applyKnee(clock.getElapsedTime());
+          controls.update();
+          updateLabels();
+          renderer.render(scene, camera);
+        },
+      };
+    }
+
+    boot().catch((err) => showError(`演示没有启动成功：${err.message}`));
+  </script>
+</body>
+</html>

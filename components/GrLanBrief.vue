@@ -90,27 +90,27 @@
         <!-- data flow, two ways: dog/PC -> AP -> splitter -> switch -> router,
              and the return path router -> switch -> splitter -> AP -> dog/PC -->
         <circle r="3.4" fill="#ffb394" opacity="0.95">
-          <animateMotion dur="4.4s" repeatCount="indefinite" begin="0s"
+          <animateMotion dur="7s" repeatCount="indefinite" begin="0s"
             path="M 792 148 L 744 150 L 150 150" />
         </circle>
         <circle r="3.4" fill="#ffb394" opacity="0.95">
-          <animateMotion dur="4.4s" repeatCount="indefinite" begin="1.1s"
+          <animateMotion dur="7s" repeatCount="indefinite" begin="1.75s"
             path="M 792 148 L 744 150 L 150 150" />
         </circle>
         <circle r="3.4" fill="#ffb394" opacity="0.95">
-          <animateMotion dur="4.4s" repeatCount="indefinite" begin="2.2s"
+          <animateMotion dur="7s" repeatCount="indefinite" begin="3.5s"
             path="M 792 148 L 744 150 L 150 150" />
         </circle>
         <circle r="3.4" fill="#ffb394" opacity="0.95">
-          <animateMotion dur="4.4s" repeatCount="indefinite" begin="0.55s"
+          <animateMotion dur="7s" repeatCount="indefinite" begin="0.875s"
             path="M 150 150 L 744 150 L 792 148" />
         </circle>
         <circle r="3.4" fill="#ffb394" opacity="0.95">
-          <animateMotion dur="4.4s" repeatCount="indefinite" begin="1.65s"
+          <animateMotion dur="7s" repeatCount="indefinite" begin="2.6s"
             path="M 150 150 L 744 150 L 792 148" />
         </circle>
         <circle r="3.4" fill="#ffb394" opacity="0.95">
-          <animateMotion dur="4.4s" repeatCount="indefinite" begin="2.75s"
+          <animateMotion dur="7s" repeatCount="indefinite" begin="4.4s"
             path="M 150 150 L 744 150 L 792 148" />
         </circle>
 

@@ -622,6 +622,24 @@
   background-repeat: no-repeat;
   filter: saturate(0.95) brightness(0.92);
 }
+.gr-section-bgwrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.gr-section-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.55) brightness(0.74) contrast(1.06);
+}
+.gr-section-video + .gr-section-veil {
+  background:
+    linear-gradient(90deg, rgba(58, 62, 66, 0.94) 0%, rgba(58, 62, 66, 0.6) 46%, rgba(58, 62, 66, 0.14) 100%),
+    linear-gradient(180deg, rgba(58, 62, 66, 0.88) 0%, rgba(58, 62, 66, 0.3) 22%, rgba(58, 62, 66, 0.1) 46%, rgba(58, 62, 66, 0.62) 100%);
+}
 .gr-section-veil {
   position: absolute;
   inset: 0;

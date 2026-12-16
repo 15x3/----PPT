@@ -9,67 +9,12 @@
       <section class="gr-joint" aria-label="关节示意">
         <div class="gr-col-cap">左前小腿的建模</div>
 
-        <svg class="gr-joint-svg" viewBox="0 0 240 292" role="img" aria-label="大腿、小腿两段连杆，膝关节绕 X 轴转动">
-          <!-- origin frame -->
-          <g class="gr-j-origin" :class="{ lit: active === 1 }">
-            <line x1="40" y1="144" x2="102" y2="144" stroke-dasharray="2 3" />
-            <line x1="70" y1="112" x2="70" y2="176" stroke-dasharray="2 3" />
-            <rect x="66" y="140" width="8" height="8" />
-            <text class="gr-j-tx" x="100" y="126">xyz / rpy</text>
-          </g>
-
-          <!-- links -->
-          <g class="gr-j-link" :class="{ lit: active === 2 }">
-            <line class="gr-j-seg" x1="100" y1="36" x2="70" y2="142" />
-          </g>
-          <g class="gr-j-swing">
-            <line class="gr-j-seg" x1="70" y1="146" x2="118" y2="248" />
-            <text class="gr-j-tx gr-j-link" :class="{ lit: active === 2 }" x="122" y="228">lf_link2</text>
-            <animateTransform
-              attributeName="transform"
-              type="rotate"
-              values="-15 70 144; 15 70 144; -15 70 144"
-              dur="3.4s"
-              repeatCount="indefinite"
-              calcMode="spline"
-              keyTimes="0; 0.5; 1"
-              keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
-            />
-          </g>
-
-          <!-- link labels -->
-          <text class="gr-j-tx gr-j-link" :class="{ lit: active === 2 }" x="104" y="74">lf_link1</text>
-          <!-- joint name -->
-          <text class="gr-j-tx gr-j-name" :class="{ lit: active === 0 }" x="4" y="96">lf_joint2</text>
-
-          <!-- angle arc -->
-          <g class="gr-j-limit" :class="{ lit: active === 4 }">
-            <path d="M76.4 120.9 A24 24 0 0 1 80.2 165.7" fill="none" stroke-dasharray="3 3" />
-            <text class="gr-j-tx" x="92" y="158">q2</text>
-            <text class="gr-j-tx gr-j-tiny" x="4" y="200">-2 / +2</text>
-          </g>
-
-          <!-- knee + axis -->
-          <circle class="gr-j-knee" cx="70" cy="144" r="9" />
-          <g class="gr-j-axis" :class="{ lit: active === 3 }">
-            <circle cx="70" cy="144" r="3" />
-            <line x1="70" y1="132" x2="70" y2="138" />
-            <line x1="70" y1="150" x2="70" y2="156" />
-            <line x1="58" y1="144" x2="64" y2="144" />
-            <line x1="76" y1="144" x2="82" y2="144" />
-          </g>
-          <text class="gr-j-tx gr-j-axis" :class="{ lit: active === 3 }" x="4" y="172">axis X</text>
-
-          <!-- motor -->
-          <g class="gr-j-motor" :class="{ lit: active >= 5 }">
-            <rect x="92" y="14" width="16" height="14" />
-            <text class="gr-j-tx" x="96" y="24">M</text>
-            <line x1="100" y1="28" x2="100" y2="34" />
-          </g>
-
-          <!-- ground -->
-          <line class="gr-j-ground" x1="96" y1="256" x2="140" y2="256" />
-        </svg>
+        <iframe
+          class="gr-joint-3d"
+          src="/urdf-demo/leg-demo.html"
+          title="左前小腿 3D 模型演示"
+          loading="eager"
+        />
 
         <div class="gr-joint-foot">
           <span>lf_joint2</span>
@@ -176,6 +121,17 @@ const fields = [
   flex-direction: column;
   min-width: 0;
 }
+.gr-joint-3d {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #12171a;
+  display: block;
+  /* clicks fall through to Slidev so advancing still works over the panel */
+  pointer-events: none;
+}
+
 .gr-joint-svg {
   display: block;
   max-height: 392px;
@@ -373,7 +329,11 @@ const fields = [
 .gr-urdf.is-active .gr-urdf-head {
   animation: gr-urdf-head-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.gr-urdf.is-active .gr-joint-svg {
+.gr-urdf.is-active .gr-joint-3d {
+  animation: gr-urdf-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.16s both;
+}
+
+.gr-joint-svg {
   animation: gr-urdf-draw 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.16s both;
 }
 .gr-urdf.is-active .gr-fields {
