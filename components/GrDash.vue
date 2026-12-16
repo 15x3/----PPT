@@ -2,9 +2,6 @@
   <div class="gr-dash" :class="{ 'is-active': isActive }">
     <header class="d-head">
       <h2 class="d-title"><span class="gr-task-no">任务六</span> · 强化学习训练<span class="gr-task-dot">.</span></h2>
-      <div class="d-meta">
-        <span>训练曲线 · 横轴为累计训练步数，纵轴为指标值 · 最近 20 个已完成回合滑动平均</span>
-      </div>
     </header>
 
     <div class="d-body">
@@ -105,15 +102,6 @@ const charts = [
   white-space: nowrap;
 }
 .gr-task-no, .gr-task-dot { color: var(--accent); }
-.d-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-  font: 500 0.78rem/1.3 var(--font-body);
-  color: var(--fg-dim);
-  white-space: nowrap;
-}
 
 .d-body {
   flex: 1;
