@@ -58,24 +58,27 @@ const photos = [
   { src: '/media/p28-5.jpg', cap: '实机联调' },
   { src: '/media/p28-6.jpg', cap: '数据核验' },
 ]
-const badSet: number[] = []
-
-const step = ref(0)
 const shown = ref(0)
 let timer: number | undefined
 
+// 只播放一次：逐张出现，出满之后停下，画面保持静态
 function tick() {
   if (!isActive.value) return
-  step.value += 1
-  shown.value = Math.min(6, step.value)
-  if (step.value >= 12) {
-    step.value = 0
-    shown.value = 0
+  if (shown.value >= photos.length) {
+    if (timer) { window.clearInterval(timer); timer = undefined }
+    return
   }
+  shown.value += 1
 }
 
-watch(isActive, (on) => { if (on) { step.value = 0; shown.value = 0 } })
-onMounted(() => { timer = window.setInterval(tick, 420) })
+function start() {
+  if (timer) window.clearInterval(timer)
+  shown.value = 0
+  timer = window.setInterval(tick, 420)
+}
+
+watch(isActive, (on) => { if (on) start() })
+onMounted(() => { if (isActive.value) start() })
 onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
 </script>
 
