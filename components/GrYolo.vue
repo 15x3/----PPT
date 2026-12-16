@@ -445,12 +445,14 @@ const isHot = (i: number) => i === props.active
 
 .gr-node {
   position: relative;
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 18px 18px 20px;
+  padding: 18px 14px 20px;
   background: var(--ink-2);
   border: 1px solid var(--line);
   transition: border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
@@ -481,7 +483,7 @@ const isHot = (i: number) => i === props.active
   gap: 8px;
 }
 .gr-node-no {
-  font: 700 3.1rem/0.9 var(--font-display);
+  font: 700 2.7rem/0.9 var(--font-display);
   letter-spacing: -0.04em;
   color: #414c54;
   transition: color 0.28s ease;
@@ -490,7 +492,7 @@ const isHot = (i: number) => i === props.active
 .gr-node-stage {
   margin-left: auto;
   font: 600 0.65rem/1 var(--font-mono);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   color: #616d76;
 }
 .gr-node.hot .gr-node-stage { color: rgba(255, 154, 118, 0.85); }
@@ -514,7 +516,7 @@ const isHot = (i: number) => i === props.active
   border-top: 1px solid #2d353b;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.24rem;
+  font-size: 1.1rem;
   line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--fg);
