@@ -34,11 +34,6 @@
 
 
         </div>
-        <div class="gyc-cap">
-          <span>采集原始素材</span>
-          <i aria-hidden="true" />
-          <span>剔除模糊 / 重复 / 侵权 → 进入数据集</span>
-        </div>
       </section>
     </div>
   </div>
@@ -243,19 +238,4 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
     linear-gradient(-45deg, transparent 46%, #ff5a1f 46% 54%, transparent 54%);
 }
 .gyc-cell.bad .gyc-x { opacity: 0.95; }
-
-.gyc-cap {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font: 500 0.78rem/1.4 var(--font-body);
-  color: var(--fg-dim);
-  white-space: nowrap;
-}
-.gyc-cap i {
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
 </style>

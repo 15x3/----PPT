@@ -42,6 +42,8 @@
         />
 
         <span class="gr-stage-scan" aria-hidden="true" />
+
+        <figcaption class="gr-stage-cap">机械狗动态位姿</figcaption>
       </figure>
     </div>
 
@@ -52,8 +54,8 @@
         <li>实际测量</li>
         <li>参数回填</li>
       </ol>
-      <span class="gr-loop3-note">零位 / 增益 / 摩擦 / 限位</span>
     </footer>
+
   </div>
 </template>
 
@@ -212,6 +214,29 @@ const metrics = [
 }
 
 /* ---------- stage ---------- */
+.gr-stage-cap {
+  position: absolute;
+  left: 32px;
+  top: 12px;
+  z-index: 3;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: none;
+  font: 700 0.8rem/1 var(--font-body);
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+}
+.gr-stage-cap::before {
+  content: '';
+  width: 14px;
+  height: 2px;
+  background: var(--accent);
+}
+
 .gr-stage {
   position: relative;
   margin: 0;
@@ -350,12 +375,6 @@ const metrics = [
 .gr-loop3-steps li:last-child {
   border-color: var(--accent);
   background: rgba(255, 90, 31, 0.16);
-}
-.gr-loop3-note {
-  margin-left: auto;
-  font: 500 0.78rem/1.3 var(--font-body);
-  color: var(--fg-dim);
-  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
