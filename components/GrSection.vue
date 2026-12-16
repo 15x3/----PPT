@@ -1,7 +1,18 @@
 <template>
   <div class="gr-section" :class="{ 'is-grey': grey, 'has-video': !!bgVideo }">
     <template v-if="bgVideo">
-      <video class="gr-section-video" :src="videoUrl" autoplay muted loop playsinline preload="metadata" />
+      <div class="gr-section-bgwrap">
+        <video
+          class="gr-section-video"
+          :src="videoUrl"
+          :style="zoom > 1 ? { transform: `scale(${zoom})`, transformOrigin: 'top left' } : null"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        />
+      </div>
       <div class="gr-section-veil" aria-hidden="true" />
     </template>
     <template v-else-if="bg">
@@ -30,6 +41,7 @@ const props = defineProps({
   bgVideo: { type: String, default: '' },
   grey: { type: Boolean, default: false },
   numbered: { type: Boolean, default: true },
+  zoom: { type: Number, default: 1 },
 })
 
 const bgUrl = computed(() => props.bg ? `${import.meta.env.BASE_URL}media/${props.bg}` : '')

@@ -622,6 +622,11 @@
   background-repeat: no-repeat;
   filter: saturate(0.95) brightness(0.92);
 }
+.gr-section-bgwrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
 .gr-section-video {
   position: absolute;
   inset: 0;
