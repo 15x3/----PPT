@@ -2,7 +2,6 @@
   <div class="gil" :class="{ 'is-active': isActive }">
     <header class="gil-head">
       <h2 class="gil-title"><span class="gil-no">任务三</span> · IK值的编写<span class="gil-dot">.</span></h2>
-      <p class="gil-note"><b>数值迭代</b>误差 → 雅可比 → 增量，一轮轮逼近目标点</p>
     </header>
 
     <div class="gil-body">
@@ -233,14 +232,6 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
   white-space: nowrap;
 }
 .gil-no, .gil-dot { color: var(--accent); }
-.gil-note {
-  margin: 0;
-  font: 500 0.78rem/1.3 var(--font-body);
-  color: var(--fg-dim);
-  white-space: nowrap;
-}
-.gil-note b { color: var(--fg); margin-right: 8px; }
-
 .gil-body {
   flex: 1;
   min-height: 0;

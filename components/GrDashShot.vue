@@ -2,8 +2,9 @@
   <div class="gds" :class="{ 'is-active': isActive }">
     <header class="gds-head">
       <h2 class="gds-title"><span class="gds-no">任务十一</span> · 数据看板的呈现与测试<span class="gds-dot">.</span></h2>
-      <p class="gds-sub">四区各有数据来源，看板只做汇总</p>
     </header>
+
+    <p class="gds-cap">数据看板图</p>
 
     <figure class="gds-shot">
       <img src="/media/p33-dashboard.png" alt="机器狗数据看板实时界面">
@@ -20,7 +21,7 @@ const isActive = useIsSlideActive()
 .gds {
   height: 100%;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
   gap: 8px;
   padding: 12px 56px 10px;
   box-sizing: border-box;
@@ -42,11 +43,20 @@ const isActive = useIsSlideActive()
   white-space: nowrap;
 }
 .gds-no, .gds-dot { color: var(--accent); }
-.gds-sub {
+.gds-cap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
-  font: 500 0.78rem/1.3 var(--font-body);
-  color: var(--fg-dim);
-  white-space: nowrap;
+  font: 700 0.8rem/1 var(--font-body);
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.gds-cap::before {
+  content: '';
+  width: 14px;
+  height: 2px;
+  background: var(--accent);
 }
 
 .gds-shot {

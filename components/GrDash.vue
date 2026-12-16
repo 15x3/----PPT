@@ -23,7 +23,7 @@
                 <path d="M10 12H244 M10 38H244 M10 64H244" />
                 <path d="M10 10V80H244" />
               </g>
-              <path class="curve" :d="c.path" />
+              <path v-if="c.path" class="curve" :d="c.path" />
               <path v-if="c.path2" class="curve alt" :d="c.path2" />
             </svg>
             <span class="d-axis max">{{ c.max }}</span>
@@ -70,8 +70,8 @@ const fall = [[0, 0.05], [0.18, 0.05], [0.22, 0.3], [0.26, 0.06], [0.4, 0.05], [
 
 const charts = [
   { title: '越障成功率', unit: '%', max: '100%', min: '0%', path: P(rise) },
-  { title: '平均前进速度', unit: 'm/s', max: '0.4', min: '−0.3', path: P(flatV), path2: P(stepV) },
-  { title: '回合总回报', unit: 'RETURN', max: '0', min: '−12', path: P(flatR), path2: P(stepR) },
+  { title: '平均前进速度', unit: 'm/s', max: '0.4', min: '−0.3', path: '' },
+  { title: '回合总回报', unit: 'RETURN', max: '0', min: '−12', path: '' },
   { title: '跌倒率', unit: '%', max: '10%', min: '0%', path: P(fall) },
 ]
 </script>
@@ -176,7 +176,7 @@ const charts = [
   width: 100%;
   height: 100%;
 }
-.grid path {
+g.grid > path {
   fill: none;
   stroke: #2a3238;
   stroke-width: 0.6;

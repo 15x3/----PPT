@@ -5,11 +5,9 @@
         <div class="gr-eyebrow">TASK 09 / RDK STREAM</div>
         <h2 class="gr-stream-title"><span class="gr-task-no">任务九</span> · 推流服务配置<span class="gr-task-dot">.</span></h2>
       </div>
-      <div class="gr-stream-meta">
-        <i />
-        <span>SSH / CAMERA → RDK</span>
-      </div>
     </header>
+
+    <p class="gr-stream-cap">整体数据走向图</p>
 
     <svg class="gr-stream-svg" viewBox="0 0 868 300" role="img" aria-label="摄像头全部接入 RDK 开发板，电脑通过 SSH 连接 RDK">
       <defs>
@@ -94,7 +92,7 @@ const cams = [
 .gr-stream {
   height: 100%;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
   gap: 8px;
   padding: 10px 56px 10px;
   box-sizing: border-box;
@@ -114,19 +112,19 @@ const cams = [
   letter-spacing: -0.035em;
 }
 .gr-task-no, .gr-task-dot { color: var(--accent); }
-.gr-stream-meta {
+.gr-stream-cap {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-bottom: 3px;
-  font: 700 0.65rem/1 var(--font-mono);
-  letter-spacing: 0.16em;
-  color: var(--fg-dim);
-  white-space: nowrap;
+  margin: 0;
+  font: 700 0.8rem/1 var(--font-body);
+  letter-spacing: 0.04em;
+  color: var(--accent);
 }
-.gr-stream-meta i {
-  width: 6px;
-  height: 6px;
+.gr-stream-cap::before {
+  content: '';
+  width: 14px;
+  height: 2px;
   background: var(--accent);
 }
 
