@@ -1,0 +1,16 @@
+{
+  "sessionId": "session-8fe84489-25f6-4dc8-a288-6facf106e435",
+  "cwd": "/home/ubuntu/技能竞赛",
+  "createdAt": "2026-11-30 19:42:05",
+  "lastEventAt": "2026-12-29 10:55:21",
+  "eventCount": 29584,
+  "userMessages": 501,
+  "assistantTextMessages": 227,
+  "toolCalls": 3752,
+  "compactionSummaries": 11,
+  "model": "deepseek-flash",
+  "redacted": [
+    "github token"
+  ],
+  "generatedAt": "2026-12-29 10:55:24"
+}

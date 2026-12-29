@@ -1,3 +1,5 @@
+> 注：本文件是制作过程中的部署笔记，内容停在 43 页阶段；最终状态、运行方式与存档见 [`README.md`](README.md) 与 [`archive/README.md`](archive/README.md)。
+
 # 部署说明
 
 上游仓库：<https://github.com/15x3/----PPT>（侦火驰援 · 基于多模态的厂区火灾防控与救灾平台，Slidev v53 + slidev-theme-tahta）。
