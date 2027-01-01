@@ -2,11 +2,10 @@
   <div class="gr-mj" :class="{ 'is-active': isActive }">
     <header class="gr-mjh">
       <div>
-        <div class="gr-eyebrow">MUJOCO SIMULATION / WHY FIRST</div>
         <h2 class="gr-mjh-title"><span class="gr-task-no">任务八</span> · MuJoCo 仿真验证<span class="gr-task-dot">.</span></h2>
       </div>
       <div class="gr-mjh-meta">
-        <span class="badge">STEP 2 ms</span>
+        <span class="badge">步长 2 ms</span>
         <span>先仿真，后实机</span>
       </div>
     </header>
@@ -16,16 +15,14 @@
         <img src="/media/s30-3d189e16cd.png" alt="MuJoCo 仿真界面中的四足机器狗">
         <span class="ck tl" /><span class="ck tr" /><span class="ck bl" /><span class="ck br" />
         <figcaption>
-          <span class="tag">SIM</span>
-          <span>MuJoCo 工厂模拟环境 · 步态与 URDF 模型加载成功</span>
+          <span>MuJoCo 仿真截图</span>
         </figcaption>
       </figure>
 
       <div class="gr-mj-side">
         <div class="gr-mj-term">
           <div class="gr-mj-term-head">
-            <span>TERMINAL / CONDA</span>
-            <em>puppypi-mujoco</em>
+            <span>关键指令</span>
           </div>
           <div class="gr-mj-term-body">
             <p class="note"># 把笔记本环境切到机器狗专用虚拟仿真环境</p>
@@ -39,7 +36,7 @@
         </div>
 
         <div class="gr-mj-checks">
-          <div class="checks-head"><b>四项测试</b><em>GAIT TESTS</em></div>
+          <div class="checks-head"><b>四项测试</b></div>
           <div
             v-for="(t, i) in tests"
             :key="t.cn"
@@ -57,7 +54,6 @@
     <div class="gr-mj-foot">
       <span class="bar" />
       <span class="txt">先仿真后实机：<b>舵机烧毁与结构损坏的代价，不该在真机上付</b></span>
-      <span class="en">COST / ACCURACY / REPLAY / SPEED</span>
     </div>
   </div>
 </template>
@@ -111,11 +107,11 @@ const tests = [
   color: var(--fg-dim);
 }
 .badge {
-  padding: 3px 6px;
+  padding: 3px 7px;
   background: var(--accent);
   color: #15171a;
-  font: 700 0.65rem/1.2 var(--font-mono);
-  letter-spacing: 0.1em;
+  font: 700 0.78rem/1.2 var(--font-body);
+  letter-spacing: 0.02em;
 }
 
 /* ---------- main ---------- */
@@ -169,13 +165,6 @@ const tests = [
   background: rgba(7, 9, 10, 0.84);
   font: 500 0.78rem/1.2 var(--font-body);
   color: #cfd6da;
-}
-.gr-mj-shot figcaption .tag {
-  padding: 2px 5px;
-  background: var(--accent);
-  color: #15171a;
-  font: 700 0.65rem/1.2 var(--font-mono);
-  letter-spacing: 0.12em;
 }
 .ck {
   position: absolute;
@@ -274,15 +263,9 @@ const tests = [
   padding: 5px 11px;
   border-bottom: 1px solid #2d373d;
   background: #1b2328;
-  font: 600 0.65rem/1 var(--font-mono);
-  letter-spacing: 0.12em;
-  color: var(--fg-dim);
-}
-.gr-mj-term-head em {
-  margin-left: auto;
-  font-style: normal;
-  color: var(--accent);
-  letter-spacing: 0.06em;
+  font: 700 0.82rem/1 var(--font-body);
+  letter-spacing: 0.02em;
+  color: var(--fg);
 }
 .gr-mj-term-body {
   flex: 1;
@@ -341,12 +324,6 @@ const tests = [
   font: 700 0.78rem/1 var(--font-display);
   color: var(--accent);
 }
-.checks-head em {
-  font: 500 0.65rem/1 var(--font-mono);
-  font-style: normal;
-  letter-spacing: 0.12em;
-  color: #7d8a93;
-}
 .check-row {
   display: flex;
   align-items: center;
@@ -398,12 +375,6 @@ const tests = [
 .gr-mj-foot .txt b {
   color: var(--fg);
   font-weight: 500;
-}
-.gr-mj-foot .en {
-  margin-left: auto;
-  font: 500 0.65rem/1 var(--font-mono);
-  letter-spacing: 0.12em;
-  color: #7d8a93;
 }
 
 @media (prefers-reduced-motion: reduce) {

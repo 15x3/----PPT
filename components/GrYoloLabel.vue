@@ -22,41 +22,52 @@
         </div>
       </section>
 
-      <section class="gyd" aria-label="模型部署到 RDK 与机器狗">
+      <section class="gyd" aria-label="YOLO 模型训练">
         <div class="gyd-head">
-          <b>部署到 RDK · 狗端实时运行</b>
-          <em>DEPLOY / REAL-TIME</em>
+          <b>YOLO 模型训练 · 实时指标</b>
+          <em>训练中</em>
         </div>
 
-        <div class="gyd-board">
-          <svg viewBox="0 0 220 110" aria-hidden="true">
-            <rect class="b" x="18" y="16" width="184" height="78" rx="4" />
-            <rect class="c" x="82" y="38" width="56" height="36" rx="3" />
-            <path class="p" d="M92 16 v-9 M110 16 v-9 M128 16 v-9 M92 94 v9 M110 94 v9 M128 94 v9 M18 40 h-9 M18 56 h-9 M18 72 h-9 M202 40 h9 M202 56 h9 M202 72 h9" />
-            <circle class="led" cx="46" cy="40" r="4" />
-          </svg>
-          <span class="gyd-pt">best.pt → RDK</span>
-        </div>
-
-        <div class="gyd-link" aria-hidden="true"><i /></div>
-
-        <figure class="gyd-dog">
-          <div class="gyd-detect">
-            <svg class="gyd-flame" viewBox="0 0 160 110" aria-hidden="true">
-              <path class="ga-flame" d="M80 22 c14 16 18 26 14 38 c-3 9 -10 15 -18 15 c-10 0 -17 -7 -18 -16 c-1 -12 6 -18 12 -28 c3 6 6 9 10 11 c-3 -11 0 -20 0 -20 z" />
-            </svg>
-            <span class="gyd-box" aria-hidden="true" />
-            <span class="gyd-scan" aria-hidden="true" />
-            <em>fire 0.94 · 实时</em>
+        <div class="gyd-plot">
+          <div class="gyd-legend">
+            <span><i class="loss" />损失 <b>{{ lossVal }}</b></span>
+            <span><i class="map" />mAP50 <b>{{ mapVal }}</b></span>
           </div>
-        </figure>
+          <svg viewBox="0 0 380 150" preserveAspectRatio="none" aria-hidden="true">
+            <g class="grid">
+              <path d="M6 16H374" /><path d="M6 43.5H374" /><path d="M6 71H374" /><path d="M6 98.5H374" /><path d="M6 126H374" />
+            </g>
+            <path class="loss" :d="lossPath" pathLength="100" :style="{ 'stroke-dashoffset': 100 - epoch }" />
+            <path class="map" :d="mapPath" pathLength="100" :style="{ 'stroke-dashoffset': 100 - epoch }" />
+            <line class="cursor" :x1="cursorX" :x2="cursorX" y1="10" y2="132" />
+            <circle class="dot loss" :cx="cursorX" :cy="lossY" r="3.2" />
+            <circle class="dot map" :cx="cursorX" :cy="mapY" r="3.2" />
+          </svg>
+        </div>
+
+        <div class="gyd-x" aria-hidden="true">
+          <span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span>
+        </div>
+
+        <div class="gyd-epoch">
+          <span class="k">Epoch</span>
+          <b>{{ String(epoch).padStart(3, '0') }}</b>
+          <span class="tot">/ 100</span>
+          <div class="bar"><i :style="{ width: epoch + '%' }" /></div>
+        </div>
+
+        <div class="gyd-foot">
+          <span>精确率 <b>{{ prec }}</b></span>
+          <span>召回率 <b>{{ recall }}</b></span>
+          <em :class="{ on: epoch >= 90 }">best.pt 已保存</em>
+        </div>
       </section>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useIsSlideActive } from '@slidev/client'
 
 const isActive = useIsSlideActive()
@@ -78,9 +89,66 @@ function tick() {
   step.value = (step.value + 1) % steps.length
 }
 
-watch(isActive, (on) => { if (on) step.value = 0 })
-onMounted(() => { timer = window.setInterval(tick, 1900) })
-onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
+/* ---------- training panel: 100 epochs, loss falls, mAP rises ---------- */
+const PX0 = 6
+const PX1 = 374
+const PY0 = 16
+const PY1 = 126
+
+const lossPts = [[0, 1], [0.08, 0.84], [0.16, 0.7], [0.25, 0.58], [0.35, 0.47], [0.46, 0.37], [0.58, 0.29], [0.7, 0.24], [0.82, 0.2], [0.92, 0.17], [1, 0.15]]
+const mapPts = [[0, 0.06], [0.1, 0.15], [0.2, 0.28], [0.3, 0.44], [0.42, 0.59], [0.55, 0.72], [0.68, 0.83], [0.8, 0.9], [0.9, 0.93], [1, 0.94]]
+
+const cpx = (t: number) => PX0 + t * (PX1 - PX0)
+const cpy = (v: number) => PY1 - v * (PY1 - PY0)
+const toPath = (pts: number[][]) =>
+  pts.map(([t, v], i) => `${i ? 'L' : 'M'}${cpx(t).toFixed(1)} ${cpy(v).toFixed(1)}`).join(' ')
+const interp = (pts: number[][], t: number) => {
+  if (t <= pts[0][0]) return pts[0][1]
+  for (let i = 1; i < pts.length; i++) {
+    if (t <= pts[i][0]) {
+      const [t0, v0] = pts[i - 1]
+      const [t1, v1] = pts[i]
+      return v0 + (v1 - v0) * (t - t0) / (t1 - t0)
+    }
+  }
+  return pts[pts.length - 1][1]
+}
+
+const lossPath = toPath(lossPts)
+const mapPath = toPath(mapPts)
+
+const epoch = ref(0)
+let hold = 0
+const p = computed(() => epoch.value / 100)
+const cursorX = computed(() => cpx(p.value).toFixed(1))
+const lossY = computed(() => cpy(interp(lossPts, p.value)).toFixed(1))
+const mapY = computed(() => cpy(interp(mapPts, p.value)).toFixed(1))
+const lossVal = computed(() => interp(lossPts, p.value).toFixed(2))
+const mapVal = computed(() => interp(mapPts, p.value).toFixed(2))
+const prec = computed(() => (0.92 * Math.pow(p.value, 0.6)).toFixed(2))
+const recall = computed(() => (0.9 * Math.pow(p.value, 0.65)).toFixed(2))
+
+function trainTick() {
+  if (!isActive.value) return
+  if (epoch.value >= 100) {
+    hold += 1
+    if (hold >= 60) { hold = 0; epoch.value = 0 }
+    return
+  }
+  epoch.value += 1
+}
+
+let trainTimer: number | undefined
+
+watch(isActive, (on) => { if (on) { step.value = 0; epoch.value = 0; hold = 0 } })
+onMounted(() => {
+  timer = window.setInterval(tick, 1900)
+  trainTimer = window.setInterval(trainTick, 80)
+})
+onBeforeUnmount(() => {
+  if (timer) window.clearInterval(timer)
+  if (trainTimer) window.clearInterval(trainTimer)
+})
 </script>
 
 <style scoped>
@@ -210,7 +278,7 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
 </style>
 
 <style scoped>
-/* ---------- deployment scene ---------- */
+/* ---------- training panel ---------- */
 .gyd {
   min-width: 0;
   min-height: 0;
@@ -235,148 +303,138 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
   color: var(--fg);
 }
 .gyd-head em {
-  font: 600 0.65rem/1 var(--font-mono);
+  font: 600 0.78rem/1 var(--font-body);
   font-style: normal;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   color: var(--fg-dim);
 }
 
-.gyd-board {
+.gyd-plot {
   position: relative;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 6px;
-}
-.gyd-board svg { width: 46%; height: auto; overflow: visible; }
-.gyd-board .b { fill: none; stroke: #55626b; stroke-width: 1.4; }
-.gyd-board .c { fill: rgba(255, 90, 31, 0.14); stroke: var(--accent); stroke-width: 1.4; }
-.gyd-board .p { fill: none; stroke: #3d484f; stroke-width: 1.2; }
-.gyd-board .led {
-  fill: var(--accent);
-  animation: gyd-led 1.4s ease-in-out infinite;
-}
-@keyframes gyd-led {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
-}
-.gyd-pt {
-  position: absolute;
-  left: 50%;
-  bottom: -2px;
-  transform: translateX(-50%);
-  font: 600 0.72rem/1 var(--font-mono);
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-.gyd-link {
-  flex: none;
-  height: 26px;
-  display: flex;
-  justify-content: center;
-  position: relative;
-}
-.gyd-link::before {
-  content: '';
-  width: 2px;
-  height: 100%;
-  background: linear-gradient(180deg, rgba(255, 90, 31, 0.5), rgba(255, 90, 31, 0.1));
-}
-.gyd-link i {
-  position: absolute;
-  top: 0;
-  width: 8px;
-  height: 8px;
-  margin-top: -4px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 10px 3px rgba(255, 90, 31, 0.6);
-  animation: gyd-flow 1.8s linear infinite;
-}
-@keyframes gyd-flow {
-  from { transform: translateY(0); opacity: 0.2; }
-  30%, 70% { opacity: 1; }
-  to { transform: translateY(26px); opacity: 0.2; }
-}
-
-.gyd-dog {
-  position: relative;
-  margin: 0;
   flex: 1;
   min-height: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  padding-top: 8px;
 }
-
-.gyd-detect {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  height: 92%;
-  max-width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.gyd-flame {
+.gyd-plot svg {
+  flex: 1;
   width: 100%;
-  height: 100%;
+  min-height: 0;
   overflow: visible;
 }
-.gyd-flame .ga-flame {
-  fill: rgba(255, 90, 31, 0.85);
-  filter: drop-shadow(0 0 10px rgba(255, 90, 31, 0.55));
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: gyd-flick 1.3s ease-in-out infinite;
+.gyd-plot .grid path {
+  fill: none;
+  stroke: #232c32;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
 }
-@keyframes gyd-flick {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.04, 0.97); }
+.gyd-plot .loss,
+.gyd-plot .map {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  vector-effect: non-scaling-stroke;
+}
+.gyd-plot .loss { stroke: var(--accent); }
+.gyd-plot .map { stroke: #39d0c3; }
+.gyd-plot .cursor {
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.gyd-plot .dot.loss { fill: var(--accent); }
+.gyd-plot .dot.map { fill: #39d0c3; }
+
+.gyd-legend {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 0.78rem/1 var(--font-body);
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+.gyd-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.gyd-legend i { width: 10px; height: 2px; }
+.gyd-legend i.loss { background: var(--accent); }
+.gyd-legend i.map { background: #39d0c3; }
+.gyd-legend b {
+  font: 700 0.78rem/1 var(--font-mono);
+  color: var(--fg);
+  min-width: 2.2em;
 }
 
-.gyd-box {
-  position: absolute;
-  inset: 6%;
-  border: 1.5px solid var(--accent);
-  box-shadow: 0 0 14px rgba(255, 90, 31, 0.35) inset;
-  opacity: 0;
-  animation: gyd-hit 3s ease-in-out infinite;
+.gyd-x {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 2px 0;
+  font: 600 0.65rem/1 var(--font-mono);
+  color: #6b7880;
 }
-@keyframes gyd-hit {
-  0%, 38% { opacity: 0; }
-  48%, 88% { opacity: 1; }
-  100% { opacity: 0; }
+
+.gyd-epoch {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-top: 10px;
 }
-.gyd-scan {
-  position: absolute;
-  top: 6%;
-  bottom: 6%;
-  left: 6%;
-  width: 2px;
-  background: linear-gradient(180deg, transparent, #ffb394, transparent);
-  opacity: 0.9;
-  animation: gyd-sweep 3s ease-in-out infinite;
+.gyd-epoch .k {
+  font: 600 0.78rem/1 var(--font-body);
+  color: var(--fg-dim);
 }
-@keyframes gyd-sweep {
-  0%, 100% { left: 6%; }
-  50% { left: calc(94% - 2px); }
+.gyd-epoch b {
+  font: 700 1.16rem/1 var(--font-mono);
+  color: var(--accent);
+  letter-spacing: 0.02em;
 }
-.gyd-detect em {
-  position: absolute;
-  left: 6%;
-  top: -2%;
-  font: 600 0.78rem/1 var(--font-mono);
+.gyd-epoch .tot { font: 600 0.65rem/1 var(--font-mono); color: #6b7880; }
+.gyd-epoch .bar {
+  flex: 1;
+  height: 4px;
+  margin-left: 6px;
+  align-self: center;
+  background: #1b242a;
+  overflow: hidden;
+}
+.gyd-epoch .bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255, 90, 31, 0.5), var(--accent));
+  transition: width 0.12s linear;
+}
+
+.gyd-foot {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font: 500 0.78rem/1.2 var(--font-body);
+  color: var(--fg-dim);
+}
+.gyd-foot b {
+  margin-left: 4px;
+  font: 700 0.84rem/1.2 var(--font-mono);
+  color: var(--fg);
+}
+.gyd-foot em {
+  margin-left: auto;
+  font: 600 0.78rem/1.2 var(--font-body);
   font-style: normal;
   color: var(--accent);
-  white-space: nowrap;
   opacity: 0;
-  animation: gyd-hit 3s ease-in-out infinite;
+  transition: opacity 0.4s ease;
 }
+.gyd-foot em.on { opacity: 1; }
+
 @media (prefers-reduced-motion: reduce) {
-  .gyd-board .led, .gyd-link i, .gyd-box, .gyd-scan, .gyd-dog em { animation: none !important; }
-  .gyd-box, .gyd-dog em { opacity: 1; }
+  .gyd-epoch .bar i { transition: none; }
 }
 </style>
